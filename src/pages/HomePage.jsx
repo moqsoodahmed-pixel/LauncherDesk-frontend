@@ -3,7 +3,6 @@ import logoImg from '../assets/launcherdesk-logo-transparent.png'
 import { Link } from 'react-router-dom'
 import SEO, { organizationSchema, websiteSchema } from '../components/SEO'
 import HeroVisual from '../components/HeroVisual'
-import heroBgImg from '../assets/hero_executive_bg.png'
 import { CaseStudiesSection } from '../components/trust/ProofSection'
 import ContextualCta from '../components/trust/ContextualCta'
 import { CTA_EVENTS, trackCta } from '../data/cta'
@@ -37,71 +36,82 @@ const S = `
   .hp-cta-row { margin-bottom: 22px !important; }
 }
 
-/* ── Explicit Tablet Breakpoint: 768px - 1024px (Clear proportional 2-column layout) ── */
-@media (min-width: 768px) and (max-width: 1024px) {
-  .hp-hero-inner {
-    padding: 0 28px !important;
-    text-align: left !important;
-  }
+/* ── Tablet Landscape (960px - 1024px) ── */
+@media (min-width: 960px) and (max-width: 1024px) {
+  .hp-hero-inner { padding: 0 28px !important; text-align: left !important; }
   .hp-hero-grid {
     display: grid !important;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) !important;
     gap: 24px !important;
     align-items: center !important;
     min-height: 480px !important;
     padding: 36px 0 28px !important;
   }
+  .hp-hero h1 { font-size: clamp(30px, 3.4vw, 40px) !important; margin-bottom: 14px !important; }
+  .hp-hero-desc { font-size: 14.5px !important; margin-bottom: 18px !important; }
+}
+
+/* ── Tablet Portrait (768px - 959px) ── */
+@media (min-width: 768px) and (max-width: 959px) {
+  .hp-hero-inner { padding: 0 24px !important; text-align: center !important; }
+  .hp-hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+    padding: 36px 0 28px !important;
+    min-height: unset !important;
+  }
   .hp-hero-grid > div:first-child {
     display: flex !important;
     flex-direction: column !important;
-    align-items: flex-start !important;
-    text-align: left !important;
-    z-index: 2 !important;
+    align-items: center !important;
+    text-align: center !important;
+    max-width: 680px !important;
+    margin: 0 auto !important;
   }
   .hp-eyebrow {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    justify-content: flex-start !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-content: center !important;
     margin-bottom: 14px !important;
   }
   .hp-hero h1 {
-    font-size: clamp(28px, 3.4vw, 38px) !important;
-    text-align: left !important;
+    font-size: clamp(30px, 4.2vw, 42px) !important;
+    text-align: center !important;
     margin-bottom: 14px !important;
     line-height: 1.12 !important;
   }
   .hp-hero-desc {
-    font-size: 14.5px !important;
-    margin-bottom: 18px !important;
-    text-align: left !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    max-width: 100% !important;
-    line-height: 1.55 !important;
+    font-size: 15px !important;
+    margin-bottom: 20px !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 580px !important;
+    line-height: 1.6 !important;
   }
   .hp-cta-row {
-    margin-bottom: 18px !important;
-    justify-content: flex-start !important;
+    margin-bottom: 20px !important;
+    justify-content: center !important;
     gap: 12px !important;
   }
   .hp-btn-wa, .hp-btn-secondary {
     height: 46px !important;
-    padding: 0 20px !important;
+    padding: 0 22px !important;
     font-size: 14px !important;
   }
   .hp-trust-pills {
     display: flex !important;
     flex-wrap: wrap !important;
-    gap: 6px !important;
-    justify-content: flex-start !important;
+    gap: 8px !important;
+    justify-content: center !important;
     width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
+    max-width: 640px !important;
+    margin: 0 auto !important;
     padding: 0 !important;
   }
   .hp-trust-pill {
-    font-size: 11px !important;
-    padding: 4px 10px !important;
+    font-size: 11.5px !important;
+    padding: 5px 12px !important;
   }
 }
 
