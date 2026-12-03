@@ -91,6 +91,7 @@ const CSS = `
   backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
   border-radius: 18px; padding: 24px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   transition: transform .2s ease, border-color .2s ease;
+  min-width: 0; overflow-wrap: anywhere;
 }
 .trp-card:hover { border-color: rgba(33, 150, 243, 0.3); transform: translateY(-2px); }
 .trp-card h3 { margin: 0 0 10px; font-size: 16px; color: #FFFFFF; font-weight: 800; }
@@ -143,10 +144,10 @@ const CSS = `
 .trp-dl { margin: 0; display: grid; gap: 10px; }
 .trp-dl > div { display: grid; grid-template-columns: 200px minmax(0,1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; }
 .trp-dl dt { color: var(--text-3, #8A98AA); font-weight: 600; }
-.trp-dl dd { margin: 0; color: #FFFFFF; font-weight: 700; }
-.trp-dl dd a { color: #2F80FF; text-decoration: none; }
+.trp-dl dd { margin: 0; color: #FFFFFF; font-weight: 700; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+.trp-dl dd a { color: #2F80FF; text-decoration: none; overflow-wrap: anywhere; }
 .trp-dl dd a:hover { text-decoration: underline; }
-@media (max-width: 600px) { .trp-dl > div { grid-template-columns: minmax(0,1fr); gap: 4px; } }
+@media (max-width: 1120px) { .trp-dl > div { grid-template-columns: minmax(0,1fr); gap: 4px; } }
 
 .trp-cta {
   display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; border-radius: 22px;

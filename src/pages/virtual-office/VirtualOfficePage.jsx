@@ -318,13 +318,13 @@ const S = `
   .vo-why-grid { grid-template-columns:1fr 1fr }
   .vo-steps { grid-template-columns:1fr 1fr;gap:20px }
   .vo-steps::before { display:none }
-  .vo-ct-head.vo-ct-row { grid-template-columns:2fr 1fr 1fr }
 }
 @media(max-width:768px){
   .vo-plans-grid { grid-template-columns:1fr }
   .vo-locs-grid  { grid-template-columns:1fr 1fr }
   .vo-docs-grid  { grid-template-columns:1fr }
-  .vo-compare-table { overflow-x:auto }
+  .vo-compare-table { overflow-x:auto;-webkit-overflow-scrolling:touch }
+  .vo-ct-head, .vo-ct-row { min-width:560px }
 }
 @media(max-width:640px){
   .vo-hero { padding:56px 0 48px }
@@ -334,7 +334,6 @@ const S = `
   .vo-steps     { grid-template-columns:1fr }
   .vo-cta-btns  { flex-direction:column;align-items:center }
   .vo-mrow { grid-template-columns:1fr }
-  .vo-ct-head.vo-ct-row { grid-template-columns:1.5fr 1fr 1fr }
 }
 @media(max-width:480px){
   .vo-why-grid { grid-template-columns:1fr }

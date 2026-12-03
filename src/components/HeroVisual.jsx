@@ -8,9 +8,9 @@ const CONSTELLATION_STYLES = `
   position: relative;
   width: 100%;
   max-width: 620px;
-  height: 480px;
   margin: 0 auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   perspective: 1000px;
@@ -33,7 +33,7 @@ const CONSTELLATION_STYLES = `
 .ld-constellation-stage {
   position: relative;
   width: 100%;
-  height: 100%;
+  height: 460px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -253,10 +253,8 @@ const CONSTELLATION_STYLES = `
 
 /* Real Trust Strip Underneath */
 .ld-constellation-trust {
-  position: absolute;
-  bottom: -28px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
+  margin: 10px auto 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -311,18 +309,49 @@ const CONSTELLATION_STYLES = `
 }
 
 /* ─── Responsive Breakpoints ─── */
-@media (max-width: 1024px) {
+@media (max-width: 1199px) {
   .ld-constellation-wrap {
-    max-width: 560px;
-    height: 440px;
+    max-width: 540px;
+  }
+  .ld-constellation-stage {
+    height: 430px;
   }
   .ld-orbit-node {
-    width: 180px;
-    padding: 10px 12px;
+    width: 172px;
+    padding: 10px 11px;
+  }
+  .ld-node-title {
+    font-size: 11.5px;
+  }
+  .ld-node-badge {
+    font-size: 8px;
+    padding: 2px 5px;
+  }
+  .ld-node-services {
+    font-size: 9.5px;
   }
   .ld-center-hub {
-    width: 136px;
-    height: 136px;
+    width: 128px;
+    height: 128px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .ld-constellation-wrap {
+    max-width: 520px;
+  }
+  .ld-constellation-stage {
+    height: 420px;
+  }
+  .ld-orbit-node {
+    width: 162px;
+    padding: 9px 10px;
+  }
+  .ld-center-hub {
+    width: 122px;
+    height: 122px;
+    padding: 8px;
   }
 }
 
@@ -332,12 +361,14 @@ const CONSTELLATION_STYLES = `
     height: auto;
     min-height: unset;
     margin-top: 14px;
-    padding-bottom: 20px;
+    padding-bottom: 12px;
     flex-direction: column !important;
   }
   .ld-constellation-stage {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    height: auto;
     gap: 10px;
     width: 100%;
   }
@@ -347,17 +378,19 @@ const CONSTELLATION_STYLES = `
   .ld-center-hub {
     position: relative;
     width: 100%;
-    max-width: 320px;
+    max-width: 360px;
     height: auto;
     border-radius: 14px;
-    padding: 12px 16px;
+    padding: 14px 16px;
     margin-bottom: 4px;
-    flex-direction: row;
-    gap: 12px;
-    text-align: left;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+    box-sizing: border-box;
   }
   .ld-center-logo-pill {
-    margin-bottom: 0;
+    margin-bottom: 2px;
     flex-shrink: 0;
   }
   .ld-orbit-node {

@@ -724,9 +724,9 @@ export default function Navbar({ activePage = '' }) {
         }
       }
 
-      const onEnter = () => { clearTimeout(t); drops.forEach(x => { if (x !== d) x.classList.remove('open') }); positionMega(); d.classList.add('open') }
+      const onEnter = () => { clearTimeout(t); drops.forEach(x => { if (x !== d) x.classList.remove('open') }); d.classList.add('open'); positionMega() }
       const onLeave = () => { t = setTimeout(() => d.classList.remove('open'), 140) }
-      const onBtnClick = e => { e.preventDefault(); const o = d.classList.contains('open'); drops.forEach(x => x.classList.remove('open')); if (!o) { positionMega(); d.classList.add('open') } }
+      const onBtnClick = e => { e.preventDefault(); const o = d.classList.contains('open'); drops.forEach(x => x.classList.remove('open')); if (!o) { d.classList.add('open'); positionMega() } }
 
       d.addEventListener('mouseenter', onEnter)
       d.addEventListener('mouseleave', onLeave)
@@ -1167,6 +1167,8 @@ export default function Navbar({ activePage = '' }) {
                   height: 38,
                   fontSize: 13.5,
                   fontWeight: 700,
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
                   background: 'linear-gradient(135deg, #1E90FF 0%, #8B5CF6 100%)',
                   color: '#FFFFFF',
                   boxShadow: '0 4px 18px rgba(30,144,255,0.38), 0 0 12px rgba(139,92,246,0.22)',
