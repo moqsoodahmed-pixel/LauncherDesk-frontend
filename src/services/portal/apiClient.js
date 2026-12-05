@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { PORTAL_API_BASE } from '../../config/api';
+import { getPortalApiBase, PORTAL_API_BASE } from '../../config/api';
 
 /**
  * Central axios instance. All frontend API calls should go through this
@@ -59,6 +59,7 @@ function onRefreshed(newToken) {
 }
 
 apiClient.interceptors.request.use((config) => {
+  config.baseURL = getPortalApiBase();
   const token = getAccessToken();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;

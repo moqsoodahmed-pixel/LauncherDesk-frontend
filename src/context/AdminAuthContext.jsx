@@ -1,8 +1,7 @@
 import { createContext, useContext, useState, useCallback } from 'react'
+import { fetchApi, getApiBase } from '../config/api'
 
 const AdminAuthContext = createContext(null)
-
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 export function AdminAuthProvider({ children }) {
   const [token, setToken]   = useState(() => localStorage.getItem('ld_admin_token') || null)
@@ -16,7 +15,7 @@ export function AdminAuthProvider({ children }) {
     // Map username → email (admin username "moqsood" → stored email)
     const email = username === 'moqsood' ? 'moqsood@launcherdesk.com' : username
     try {
-      const res  = await fetch(`${API_BASE}/auth/login`, {
+      const res  = await fetchApi('/auth/login', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ email, password }),
@@ -54,7 +53,7 @@ export function AdminAuthProvider({ children }) {
 
   /* Authenticated fetch helper */
   const apiFetch = useCallback(async (path, opts = {}) => {
-    const res = await fetch(`${API_BASE}${path}`, {
+    const res = await fetch(`${getApiBase()}${path}`, {
       ...opts,
       headers: {
         'Content-Type': 'application/json',

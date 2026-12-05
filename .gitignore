@@ -60,14 +60,21 @@ desktop.ini
 *.7z
 *.tar.gz
 scratch/
+/scratch_*/
+/scratch_*
 verify_*.js
 check_*.js
 audit_*.js
 inspect_*.js
 __tmp_*
 *_scratch.*
+test_*.js
 test_*.mjs
 test_*.cjs
+playwright-report/
+test-results/
+audit-results/
+.playwright-mcp/
 # NOTE: this does NOT match a real, tracked test suite under src/ — only
 # loose, ad-hoc one-off scripts dropped at the repo root during manual
 # verification, never meant to be committed.

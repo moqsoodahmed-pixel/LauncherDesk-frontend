@@ -5,10 +5,10 @@ import { usePortalAuth } from '../../context/PortalAuthContext'
 import { useAdminAuth } from '../../context/AdminAuthContext'
 import { useSalesAuth } from '../../context/SalesAuthContext'
 import { usePartnerAuth } from '../../context/PartnerAuthContext'
-import { canRoleOpen } from '../../routes/guards'
+import { canRoleOpen, normalizeRole } from '../../routes/guards'
+import { fetchApi } from '../../config/api'
 import logoImg from '../../assets/launcherdesk-logo-transparent.png'
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
 const MICROSOFT_CLIENT_ID = import.meta.env.VITE_MICROSOFT_CLIENT_ID || ''
 
@@ -323,7 +323,7 @@ const Spinner = ({ color = '#fff' }) => (
 async function socialLogin(provider, payload, setLocalErr, openSessionFn) {
   try {
     const body = typeof payload === 'string' ? { token: payload } : payload
-    const res = await fetch(`${API}/auth/${provider}-token`, {
+    const res = await fetchApi(`/auth/${provider}-token`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -468,10 +468,11 @@ export default function UserLoginPage() {
   function openSession(res) {
     const rawUser = res.user || res.data?.user
     const role = res.role || rawUser?.role || res.data?.role
-    const isPortal = res.userType === 'portal' || ['SUPER_ADMIN', 'ADMIN', 'CLIENT', 'user', 'admin', 'super_admin'].includes(role)
+    const normalized = normalizeRole(role)
+    const isPortal = res.userType === 'portal' || ['SUPER_ADMIN', 'ADMIN', 'CLIENT'].includes(normalized)
 
     if (isPortal) {
-      const portalRole = (role === 'admin' ? 'ADMIN' : (role === 'user' ? 'CLIENT' : (role === 'super_admin' ? 'SUPER_ADMIN' : role)))
+      const portalRole = normalized
       const mappedUser = { ...rawUser, role: portalRole }
       const portalToken = res.accessToken || res.data?.accessToken || res.token || res.data?.token
       const refreshToken = res.refreshToken || res.data?.refreshToken
@@ -592,7 +593,7 @@ export default function UserLoginPage() {
     if (!emailRegex.test(emailVal)) return setFpErr('Please enter a valid email address (e.g. you@example.com)')
     setFpLoading(true)
     try {
-      const res = await fetch(`${API}/auth/forgot-password`, {
+      const res = await fetchApi('/auth/forgot-password', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: emailVal }),
       })

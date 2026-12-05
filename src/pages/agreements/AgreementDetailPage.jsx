@@ -1,12 +1,13 @@
-import { useState } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import SEO from '../../components/SEO'
 import {
-  agreementBySlug, AGREEMENT_PRICING, AGREEMENT_DOCUMENTS, DRAFT_PREVIEWS, LD_WA,
+  agreementBySlug, AGREEMENT_PRICING, AGREEMENT_DOCUMENTS, LD_WA,
   agreementOverview, agreementPurpose, agreementWhenToUse, AGREEMENT_BENEFITS, AGREEMENT_FEATURES,
-  agreementEligibility, AGREEMENT_PROCESS, agreementFaqs, relatedAgreements,
+  agreementEligibility, AGREEMENT_PROCESS, agreementFaqs, relatedAgreements, getDraftPreview,
 } from '../../data/agreements'
 import { EAccordion } from '../estamp/estampKit'
+import { CERT_CSS, rupeesInWords } from '../estamp/StampCertificate'
 
 const inr = n => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -28,7 +29,7 @@ const CSS = `
 .agd-badge { padding:6px 14px; border-radius:99px; background:rgba(255, 255, 255, 0.05); color:#FFFFFF; font-size:13px; font-weight:700; border:1px solid var(--line); }
 
 .agd-body { padding:clamp(32px,4vw,48px) 0 clamp(48px,6vw,72px); }
-.agd-body.has-draft .agd-wrap { display:grid; grid-template-columns:1fr 480px; gap:clamp(24px,3vw,40px); align-items:start; }
+.agd-body.has-draft .agd-wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,500px); gap:clamp(24px,3vw,40px); align-items:start; }
 
 .agd-sec { margin-bottom:clamp(32px,4vw,44px); }
 .agd-sec:last-child { margin-bottom:0; }
@@ -60,23 +61,60 @@ const CSS = `
 .agd-cta a { background:linear-gradient(135deg, #1E88E5 0%, #7C4DFF 100%); color:#fff; font-weight:800; padding:14px 24px; border-radius:11px; text-decoration:none; white-space:nowrap; box-shadow:0 4px 16px rgba(30,136,229,0.35); }
 .agd-cta a:hover { transform:translateY(-1px); }
 
-/* Sample draft — sticky, internally scrollable panel to the right, filling the empty space */
-.agd-draft-col { position:sticky; top:96px; }
-.agd-draft-col h2 { font-size:16px; margin:0 0 12px; color:#FFFFFF; }
-.agd-draft-note { display:flex; gap:10px; align-items:center; background:rgba(245, 158, 11, 0.12); border:1px solid rgba(245, 158, 11, 0.25); color:#FBBF24;
-  border-radius:10px; padding:10px 14px; font-size:13px; margin-bottom:14px; }
-.agd-doc { background:rgba(12, 23, 38, 0.9); border:1px solid var(--line); border-radius:14px; padding:clamp(18px,2.4vw,26px); font-family:Georgia, 'Times New Roman', serif;
-  max-height:72vh; overflow-y:auto; overscroll-behavior:contain; color:#CBD5E1; }
-.agd-doc h4 { text-align:center; font-size:16px; letter-spacing:.02em; margin:0 0 16px; color:#FFFFFF; }
-.agd-doc p { font-size:13.5px; line-height:1.65; color:#CBD5E1; margin:0 0 11px; }
-.agd-doc mark { background:rgba(245, 158, 11, 0.2); color:#FDE68A; padding:0 2px; }
-.agd-doc .clause { margin:0 0 13px; }
-.agd-doc .clause b { display:block; font-size:13.5px; color:#FFFFFF; margin-bottom:3px; }
-.agd-doc .clause span { font-size:13px; line-height:1.6; color:var(--text-2); }
-.agd-doc hr { border:0; border-top:1px dashed var(--line); margin:16px 0; }
+/* White Paper e-Stamp + Agreement Draft — sticky, internally scrollable, anti-screenshot & anti-copy protected */
+.agd-draft-col { position:sticky; top:96px; min-width:0; }
 
-@media (max-width:1024px) { .agd-body.has-draft .agd-wrap { grid-template-columns:1fr; } .agd-draft-col { position:static; } .agd-doc { max-height:520px; } }
-@media (max-width:700px) { .agd-tiers { grid-template-columns:1fr; } }
+.agd-paper-shell {
+  position:relative; border-radius:14px; overflow:hidden;
+  background:#FFFFFF;
+  border:1px solid rgba(255,255,255,0.25);
+  box-shadow:0 24px 64px rgba(0,0,0,0.55), 0 0 0 1px rgba(15,23,42,0.08);
+  user-select:none; -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none;
+  -webkit-touch-callout:none; -webkit-user-drag:none;
+}
+.agd-doc {
+  position:relative; background:#FFFFFF; padding:14px 14px 24px;
+  font-family:Georgia, 'Times New Roman', serif;
+  max-height:74vh; overflow-y:auto; overscroll-behavior:contain;
+  color:#1E293B;
+  user-select:none; -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none;
+  -webkit-touch-callout:none;
+}
+.agd-doc.is-shielded { filter:blur(18px); opacity:0.25; transition:filter 0.12s ease, opacity 0.12s ease; }
+
+.agd-paper-sheet {
+  position:relative; margin-top:14px; padding:22px 20px;
+  background:#FFFFFF; border:1px solid #E2E8F0; border-radius:4px;
+  box-shadow:0 1px 4px rgba(15,23,42,0.06);
+}
+.agd-doc h4 { text-align:center; font-size:15.5px; letter-spacing:.03em; margin:0 0 14px; color:#0F172A; font-weight:800; text-decoration:underline; text-underline-offset:4px; }
+.agd-doc p { font-size:13px; line-height:1.68; color:#1E293B; margin:0 0 10px; }
+.agd-doc mark { background:rgba(29, 93, 184, 0.12); color:#1D4ED8; border-bottom:1px dashed #60A5FA; padding:0 4px; border-radius:2px; font-weight:600; }
+.agd-doc .clause { margin:0 0 12px; }
+.agd-doc .clause b { display:block; font-size:13px; color:#0F172A; margin-bottom:3px; }
+.agd-doc .clause span { font-size:12.5px; line-height:1.62; color:#334155; }
+.agd-doc hr { border:0; border-top:1px dashed #CBD5E1; margin:14px 0; }
+
+/* Privacy shield overlay shown on PrintScreen / focus loss / capture shortcut */
+.agd-privacy-shield {
+  position:absolute; inset:0; z-index:10;
+  background:rgba(10, 14, 20, 0.92); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:24px; color:#F8FAFC;
+}
+.agd-privacy-shield svg { width:34px; height:34px; stroke:#38BDF8; margin-bottom:10px; }
+.agd-privacy-shield strong { font-family:'Manrope', system-ui, sans-serif; font-size:14.5px; font-weight:800; margin-bottom:6px; color:#FFFFFF; }
+.agd-privacy-shield span { font-family:'Manrope', system-ui, sans-serif; font-size:12.5px; color:#94A3B8; max-width:30ch; line-height:1.5; }
+
+.agd-print-blocked { display:none; padding:24px; text-align:center; color:#0F172A; font-weight:700; }
+
+@media print {
+  .agd-draft-col, .agd-paper-shell, .agd-doc { display:none !important; visibility:hidden !important; }
+  .agd-print-blocked { display:block !important; }
+}
+
+@media (max-width:1024px) { .agd-body.has-draft .agd-wrap { grid-template-columns:minmax(0,1fr); } .agd-draft-col { position:static; } .agd-doc { max-height:560px; } }
+@media (max-width:700px) { .agd-tiers { grid-template-columns:1fr; } .agd-paper-sheet { padding:16px 14px; } }
 
 .agd-sec p.lead { font-size:15px; line-height:1.65; color:var(--text-2); max-width:70ch; margin:0; }
 .agd-benefits { list-style:none; margin:0; padding:0; display:grid; gap:10px; max-width:60ch; }
@@ -119,18 +157,85 @@ export default function AgreementDetailPage() {
   const navigate = useNavigate()
   const agreement = agreementBySlug(slug)
   const [tier, setTier] = useState('standard')
+  const [shielded, setShielded] = useState(false)
+  const [shieldReason, setShieldReason] = useState('Window inactive.')
+  const draftColRef = useRef(null)
+
+  const triggerShield = useCallback((reason) => {
+    setShieldReason(reason)
+    setShielded(true)
+  }, [])
+
+  useEffect(() => {
+    const onBlur = () => triggerShield('Document hidden while window is inactive.')
+    const onFocus = () => setShielded(false)
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        triggerShield('Document hidden while tab is inactive.')
+      } else {
+        setShielded(false)
+      }
+    }
+    const onKeyDown = (e) => {
+      const k = (e.key || '').toLowerCase()
+      const mod = e.ctrlKey || e.metaKey
+      const isPrintScreen = e.key === 'PrintScreen' || e.keyCode === 44
+      const isSnipCombo = (e.metaKey && e.shiftKey && ['s', '3', '4', '5'].includes(k)) || (e.ctrlKey && e.shiftKey && ['s', 'i', 'j', 'c'].includes(k))
+      const isSaveOrPrint = mod && ['p', 's', 'u'].includes(k)
+      const isDevTools = e.key === 'F12'
+      if (isPrintScreen || isSnipCombo || isSaveOrPrint || isDevTools) {
+        e.preventDefault()
+        e.stopPropagation()
+        triggerShield('Screen capture, printing, and saving are disabled.')
+        if (isPrintScreen && navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText('').catch(() => {})
+        }
+      }
+    }
+    const onKeyUp = (e) => {
+      if (e.key === 'PrintScreen' || e.keyCode === 44) {
+        triggerShield('Screen capture is disabled.')
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText('').catch(() => {})
+        }
+      }
+    }
+    const onBeforePrint = () => triggerShield('Printing is disabled.')
+    const onSelectStart = (e) => {
+      if (draftColRef.current?.contains(e.target)) e.preventDefault()
+    }
+
+    window.addEventListener('blur', onBlur)
+    window.addEventListener('focus', onFocus)
+    window.addEventListener('beforeprint', onBeforePrint)
+    document.addEventListener('visibilitychange', onVisibility)
+    document.addEventListener('selectstart', onSelectStart)
+    document.addEventListener('keydown', onKeyDown, true)
+    document.addEventListener('keyup', onKeyUp, true)
+    return () => {
+      window.removeEventListener('blur', onBlur)
+      window.removeEventListener('focus', onFocus)
+      window.removeEventListener('beforeprint', onBeforePrint)
+      document.removeEventListener('visibilitychange', onVisibility)
+      document.removeEventListener('selectstart', onSelectStart)
+      document.removeEventListener('keydown', onKeyDown, true)
+      document.removeEventListener('keyup', onKeyUp, true)
+    }
+  }, [triggerShield])
+
   if (!agreement) return <Navigate to="/agreements" replace />
 
   const { title, sectionTitle, sectionId } = agreement
-  const draft = DRAFT_PREVIEWS[slug]
+  const draft = getDraftPreview(agreement)
   const relatedList = relatedAgreements(slug)
   const selected = AGREEMENT_PRICING[tier]
+  const stampDutyValue = selected.docValue
   const waLink = `https://wa.me/${LD_WA}?text=${encodeURIComponent(`Hi, I need a ${title} drafted (${selected.label} package, ${inr(selected.price)} + GST).`)}`
 
   return (
     <>
       <SEO title={`${title} — LauncherDesk`} description={`Get your ${title.toLowerCase()} drafted by our documentation team. Transparent pricing, clear document checklist.`} canonical={`/agreements/${slug}`} />
-      <style>{CSS}</style>
+      <style>{CERT_CSS + CSS}</style>
 
       <nav className="agd-crumb agd-wrap" aria-label="Breadcrumb">
         <Link to="/">Home</Link> / <Link to="/agreements">Deeds &amp; Agreements</Link> / <Link to={`/agreements#${sectionId}`}>{sectionTitle}</Link> / {title}
@@ -279,26 +384,89 @@ export default function AgreementDetailPage() {
           </div>
 
           {draft && (
-            <div className="agd-draft-col">
-              <h2>Sample draft preview</h2>
-              <p className="agd-draft-note" role="status">Live preview with blank fields. Your paid draft has your own details filled in and is downloadable.</p>
-              <div className="agd-doc">
-                <h4>{draft.docTitle}</h4>
-                {draft.intro.map((p, i) => <p key={i}><DraftText text={p} /></p>)}
-                <hr />
-                {draft.parties.map((p, i) => <p key={i}><DraftText text={p} /></p>)}
-                <hr />
-                <p><DraftText text={draft.whereas} /></p>
-                <hr />
-                {draft.clauses.map(([heading, body], i) => (
-                  <div className="clause" key={heading}>
-                    <b>{i + 1}. {heading}</b>
-                    <span><DraftText text={body} /></span>
+            <div
+              ref={draftColRef}
+              className="agd-draft-col"
+              onContextMenu={e => e.preventDefault()}
+              onCopy={e => e.preventDefault()}
+              onCut={e => e.preventDefault()}
+              onDragStart={e => e.preventDefault()}
+            >
+              <div className="agd-paper-shell">
+                <div className={`agd-doc${shielded ? ' is-shielded' : ''}`}>
+                  {/* White / Cream Government e-Stamp Certificate Header */}
+                  <figure className="ldc" style={{ margin: 0, boxShadow: '0 4px 18px rgba(15, 23, 42, 0.08)', border: '1px solid #CBD5E1' }} aria-label={`e-Stamp layout for ${title}`}>
+                    <div className="ldc-frame">
+                      <div className="ldc-top">
+                        <span className="ldc-emblem" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.6"><circle cx="12" cy="12" r="9" /><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" /></svg>
+                        </span>
+                        <div className="ldc-title">
+                          <strong>INDIA NON JUDICIAL</strong>
+                          <span>Government of India / State e-Stamp</span>
+                          <em>e-Stamp</em>
+                        </div>
+                        <span className="ldc-duty"><small>Stamp duty</small><b>₹{stampDutyValue.toLocaleString('en-IN')}</b></span>
+                      </div>
+                      <dl className="ldc-rows">
+                        <dt>Certificate no.</dt>
+                        <dd className="empty">Issued after payment</dd>
+                        <dt>Description</dt>
+                        <dd>{draft.stampDocType || title}</dd>
+                        <dt>Purpose</dt>
+                        <dd>{draft.stampPurpose || `Execution of ${title}`}</dd>
+                        <dt>First party</dt>
+                        <dd className="empty">{draft.firstPartyLabel || 'First Party'}</dd>
+                        <dt>Second party</dt>
+                        <dd className="empty">{draft.secondPartyLabel || 'Second Party'}</dd>
+                        <dt>Duty paid by</dt>
+                        <dd className="empty">Mutual / As Agreed</dd>
+                        <dt>Amount (₹)</dt>
+                        <dd>{stampDutyValue.toLocaleString('en-IN')} ({rupeesInWords(stampDutyValue)} only)</dd>
+                      </dl>
+                      <div className="ldc-foot">
+                        <span className="ldc-qr" aria-hidden="true" />
+                        <p>Every certificate carries a unique number and can be verified online after it is issued.</p>
+                      </div>
+                    </div>
+                  </figure>
+
+                  {/* White Paper Legal Draft Body */}
+                  <div className="agd-paper-sheet">
+                    <h4>{draft.docTitle}</h4>
+                    {draft.intro.map((p, i) => <p key={i}><DraftText text={p} /></p>)}
+                    <hr />
+                    {draft.parties.map((p, i) => <p key={i}><DraftText text={p} /></p>)}
+                    <hr />
+                    <p><DraftText text={draft.whereas} /></p>
+                    <hr />
+                    {draft.clauses.map(([heading, body], i) => (
+                      <div className="clause" key={heading}>
+                        <b>{i + 1}. {heading}</b>
+                        <span><DraftText text={body} /></span>
+                      </div>
+                    ))}
+                    <hr />
+                    {draft.execution.map((p, i) => <p key={i}><DraftText text={p} /></p>)}
                   </div>
-                ))}
-                <hr />
-                {draft.execution.map((p, i) => <p key={i}><DraftText text={p} /></p>)}
+                </div>
+
+                {shielded && (
+                  <div
+                    className="agd-privacy-shield"
+                    role="alert"
+                    onClick={() => setShielded(false)}
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect x="3" y="11" width="18" height="11" rx="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                    <strong>Document Hidden</strong>
+                    <span>{shieldReason}</span>
+                  </div>
+                )}
               </div>
+              <div className="agd-print-blocked">Printing is disabled. Complete your order to receive the official document.</div>
             </div>
           )}
         </div>

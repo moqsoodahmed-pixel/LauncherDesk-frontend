@@ -1,8 +1,7 @@
 import { createContext, useContext, useState, useCallback } from 'react'
+import { fetchApi } from '../config/api'
 
 const PartnerAuthContext = createContext(null)
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 export function PartnerAuthProvider({ children }) {
   const [token,   setToken]   = useState(() => localStorage.getItem('ld_partner_token') || null)
@@ -15,7 +14,7 @@ export function PartnerAuthProvider({ children }) {
   const login = useCallback(async (email, password) => {
     setLoading(true); setError('')
     try {
-      const res  = await fetch(`${API}/partners/login`, {
+      const res  = await fetchApi('/partners/login', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ email, password }),
@@ -50,7 +49,7 @@ export function PartnerAuthProvider({ children }) {
   }, [])
 
   const apiFetch = useCallback(async (path, opts = {}) => {
-    const res = await fetch(`${API}${path}`, {
+    const res = await fetchApi(path, {
       ...opts,
       headers: {
         'Content-Type': 'application/json',

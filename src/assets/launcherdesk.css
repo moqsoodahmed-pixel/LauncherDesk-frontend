@@ -9170,8 +9170,16 @@ svg {
 
 @media (max-width: 960px) {
   .svc-hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
+  }
+  .svc-hero-content,
+  .svc-hero-visual-col,
+  .svc-hero-visual,
+  .svc-visual-card {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 }
 
@@ -9261,6 +9269,7 @@ svg {
 
 @media (max-width: 360px) {
   .svc-trust-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 100%;
     gap: 4px;
   }
@@ -9269,6 +9278,12 @@ svg {
     font-size: 9px;
     padding: 5px 4px;
     gap: 3px;
+    white-space: normal;
+  }
+
+  .svc-visual-header {
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
   .svc-trust-pill svg {

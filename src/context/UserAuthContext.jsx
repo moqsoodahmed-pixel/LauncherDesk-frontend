@@ -1,14 +1,14 @@
 import { createContext, useContext, useState, useCallback } from 'react'
+import { fetchApi, getApiBase } from '../config/api'
 
 const UserAuthContext = createContext(null)
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 // If the live site was built without VITE_API_URL it silently calls http://localhost:5000,
 // which fails (or makes Chrome ask for "local network" permission) on every visitor's machine.
 const IS_LOCAL_PAGE = typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
-const API_MISCONFIGURED = !IS_LOCAL_PAGE && /\/\/(localhost|127\.0\.0\.1)[:/]/.test(API)
+const API_MISCONFIGURED = !IS_LOCAL_PAGE && /\/\/(localhost|127\.0\.0\.1)[:/]/.test(getApiBase())
 if (API_MISCONFIGURED) {
-  console.error(`[LauncherDesk] VITE_API_URL is not set for this build, so the app is calling ${API}. Set VITE_API_URL to your backend URL (e.g. https://<your-backend>/api) in the hosting build settings and redeploy.`)
+  console.error(`[LauncherDesk] VITE_API_URL is not set for this build, so the app is calling ${getApiBase()}. Set VITE_API_URL to your backend URL (e.g. https://<your-backend>/api) in the hosting build settings and redeploy.`)
 }
 const REQUEST_TIMEOUT_MS = 20000
 
@@ -23,7 +23,7 @@ export function UserAuthProvider({ children }) {
   const login = useCallback(async (email, password) => {
     setLoading(true); setError('')
     try {
-      const res = await fetch(`${API}/auth/login`, {
+      const res = await fetchApi('/auth/login', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({ email, password }),
@@ -47,7 +47,7 @@ export function UserAuthProvider({ children }) {
   const register = useCallback(async (name, email, password, phone) => {
     setLoading(true); setError('')
     try {
-      const res = await fetch(`${API}/auth/register`, {
+      const res = await fetchApi('/auth/register', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({ name, email, password, phone }),
@@ -87,7 +87,7 @@ export function UserAuthProvider({ children }) {
     const timer = setTimeout(() => controller.abort(), timeoutMs)
     let res
     try {
-      res = await fetch(`${API}${path}`, {
+      res = await fetchApi(path, {
         ...fetchOpts,
         signal: fetchOpts.signal || controller.signal,
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...(fetchOpts.headers || {}) },
@@ -95,7 +95,7 @@ export function UserAuthProvider({ children }) {
     } catch (err) {
       if (err.name === 'AbortError') throw new Error('The server is taking too long to respond. Please refresh in a moment.')
       if (API_MISCONFIGURED) throw new Error('This site is not connected to its server (API address missing from the build). Please contact support.')
-      console.error(`[LauncherDesk] Network error calling ${API}${path}:`, err)
+      console.error(`[LauncherDesk] Network error calling ${getApiBase()}${path}:`, err)
       throw new Error('Could not reach the server. Please try again in a minute.')
     } finally {
       clearTimeout(timer)
@@ -113,7 +113,7 @@ export function UserAuthProvider({ children }) {
 
   // For file uploads — do NOT force a JSON content-type, the browser sets the multipart boundary itself.
   const apiUpload = useCallback(async (path, formData) => {
-    const res = await fetch(`${API}${path}`, {
+    const res = await fetchApi(path, {
       method: 'POST', body: formData, headers: { Authorization: `Bearer ${token}` },
     })
     const data = await res.json()
