@@ -95,7 +95,11 @@ export function PortalRoute({ allow, children }) {
 
   if (!effectiveUser) return <Navigate to="/user/login" state={{ from: location.pathname + location.search }} replace />;
   const normalizedAllow = (allow || []).map(a => normalizeRole(a));
-  if (!normalizedAllow.includes(effectiveUser.role)) return <Navigate to="/unauthorized" replace />;
+  if (!normalizedAllow.includes(effectiveUser.role)) {
+    if (effectiveUser.role === 'SUPER_ADMIN') return <Navigate to="/super-admin/dashboard" replace />;
+    if (effectiveUser.role === 'ADMIN') return <Navigate to="/admin/dashboard" replace />;
+    return <Navigate to="/unauthorized" replace />;
+  }
   return children;
 }
 

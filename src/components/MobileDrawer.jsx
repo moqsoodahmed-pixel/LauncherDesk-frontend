@@ -284,7 +284,7 @@ export default function MobileDrawer({ open, onClose }) {
     else { dashboardPath = '/client/dashboard'; roleLabel = 'Client Portal' }
   } else if (adminAuth?.isLoggedIn && adminAuth?.user) {
     activeUser = adminAuth.user
-    if (adminAuth.user.role === 'super_admin' || adminAuth.user.email === 'moqsood@launcherdesk.com') { dashboardPath = '/super-admin/dashboard'; roleLabel = 'Super Admin Portal' }
+    if (adminAuth.user.role === 'super_admin' || adminAuth.user.email === 'moqsood.ahmed@gmail.com') { dashboardPath = '/super-admin/dashboard'; roleLabel = 'Super Admin Portal' }
     else { dashboardPath = '/admin/dashboard'; roleLabel = 'Admin Portal' }
     logoutFn = adminAuth.logout
   } else if (salesAuth?.isLoggedIn && salesAuth?.user) {

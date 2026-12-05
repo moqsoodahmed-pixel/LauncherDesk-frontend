@@ -13,7 +13,7 @@ export function AdminAuthProvider({ children }) {
     setLoading(true)
     setError('')
     // Map username → email (admin username "moqsood" → stored email)
-    const email = username === 'moqsood' ? 'moqsood@launcherdesk.com' : username
+    const email = username === 'moqsood' ? 'moqsood.ahmed@gmail.com' : username
     try {
       const res  = await fetchApi('/auth/login', {
         method:  'POST',
@@ -22,7 +22,9 @@ export function AdminAuthProvider({ children }) {
       })
       const data = await res.json()
       if (!res.ok || !data.success) throw new Error(data.message || 'Invalid credentials')
-      if (data.user.role !== 'admin') throw new Error('Access denied — admin only')
+      if (!['admin', 'ADMIN', 'SUPER_ADMIN', 'super_admin'].includes(data.user?.role)) {
+        throw new Error('Access denied — admin only')
+      }
       localStorage.setItem('ld_admin_token', data.token)
       localStorage.setItem('ld_admin_user',  JSON.stringify(data.user))
       setToken(data.token)

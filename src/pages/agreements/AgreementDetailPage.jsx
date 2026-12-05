@@ -80,7 +80,8 @@ const CSS = `
   user-select:none; -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none;
   -webkit-touch-callout:none;
 }
-.agd-doc.is-shielded { filter:blur(18px); opacity:0.25; transition:filter 0.12s ease, opacity 0.12s ease; }
+.agd-doc.is-shielded,
+.agd-draft-col.is-shielded .agd-doc { visibility:hidden !important; opacity:0 !important; transition:none !important; }
 
 .agd-paper-sheet {
   position:relative; margin-top:14px; padding:22px 20px;
@@ -95,13 +96,14 @@ const CSS = `
 .agd-doc .clause span { font-size:12.5px; line-height:1.62; color:#334155; }
 .agd-doc hr { border:0; border-top:1px dashed #CBD5E1; margin:14px 0; }
 
-/* Privacy shield overlay shown on PrintScreen / focus loss / capture shortcut */
+/* Privacy shield overlay shown immediately on PrintScreen / shortcut keys / focus loss */
 .agd-privacy-shield {
-  position:absolute; inset:0; z-index:10;
-  background:rgba(10, 14, 20, 0.92); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  position:absolute; inset:0; z-index:20;
+  background:#0B0F17;
+  display:none; flex-direction:column; align-items:center; justify-content:center;
   text-align:center; padding:24px; color:#F8FAFC;
 }
+.agd-draft-col.is-shielded .agd-privacy-shield { display:flex; }
 .agd-privacy-shield svg { width:34px; height:34px; stroke:#38BDF8; margin-bottom:10px; }
 .agd-privacy-shield strong { font-family:'Manrope', system-ui, sans-serif; font-size:14.5px; font-weight:800; margin-bottom:6px; color:#FFFFFF; }
 .agd-privacy-shield span { font-family:'Manrope', system-ui, sans-serif; font-size:12.5px; color:#94A3B8; max-width:30ch; line-height:1.5; }
@@ -160,47 +162,75 @@ export default function AgreementDetailPage() {
   const [shielded, setShielded] = useState(false)
   const [shieldReason, setShieldReason] = useState('Window inactive.')
   const draftColRef = useRef(null)
+  const shieldUntilRef = useRef(0)
+  const releaseTimerRef = useRef(null)
 
-  const triggerShield = useCallback((reason) => {
+  const triggerShield = useCallback((reason, holdMs = 0) => {
+    draftColRef.current?.classList.add('is-shielded')
+    if (holdMs > 0) {
+      shieldUntilRef.current = Math.max(shieldUntilRef.current, Date.now() + holdMs)
+      clearTimeout(releaseTimerRef.current)
+      releaseTimerRef.current = setTimeout(() => {
+        if (document.hasFocus() && document.visibilityState === 'visible') {
+          shieldUntilRef.current = 0
+          draftColRef.current?.classList.remove('is-shielded')
+          setShielded(false)
+        }
+      }, holdMs + 50)
+    }
     setShieldReason(reason)
     setShielded(true)
   }, [])
 
+  const releaseShield = useCallback((force = false) => {
+    if (!force && Date.now() < shieldUntilRef.current) return
+    if (!force && !document.hasFocus()) return
+    shieldUntilRef.current = 0
+    clearTimeout(releaseTimerRef.current)
+    draftColRef.current?.classList.remove('is-shielded')
+    setShielded(false)
+  }, [])
+
   useEffect(() => {
     const onBlur = () => triggerShield('Document hidden while window is inactive.')
-    const onFocus = () => setShielded(false)
+    const onFocus = () => releaseShield(false)
     const onVisibility = () => {
       if (document.visibilityState === 'hidden') {
         triggerShield('Document hidden while tab is inactive.')
       } else {
-        setShielded(false)
+        releaseShield(false)
       }
     }
+    const onMouseLeave = (e) => {
+      if (!e.relatedTarget && !e.toElement) {
+        triggerShield('Document hidden while cursor is outside the page.')
+      }
+    }
+    const onMouseEnter = () => releaseShield(false)
     const onKeyDown = (e) => {
       const k = (e.key || '').toLowerCase()
       const mod = e.ctrlKey || e.metaKey
-      const isPrintScreen = e.key === 'PrintScreen' || e.keyCode === 44
+      const isPrintScreen = e.key === 'PrintScreen' || e.code === 'PrintScreen' || e.keyCode === 44
+      const isMetaOrOs = e.key === 'Meta' || e.key === 'OS' || e.metaKey
+      const isCtrlShift = e.ctrlKey && e.shiftKey
       const isSnipCombo = (e.metaKey && e.shiftKey && ['s', '3', '4', '5'].includes(k)) || (e.ctrlKey && e.shiftKey && ['s', 'i', 'j', 'c'].includes(k))
       const isSaveOrPrint = mod && ['p', 's', 'u'].includes(k)
       const isDevTools = e.key === 'F12'
-      if (isPrintScreen || isSnipCombo || isSaveOrPrint || isDevTools) {
-        e.preventDefault()
-        e.stopPropagation()
-        triggerShield('Screen capture, printing, and saving are disabled.')
-        if (isPrintScreen && navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText('').catch(() => {})
+      if (isPrintScreen || isMetaOrOs || isCtrlShift || isSnipCombo || isSaveOrPrint || isDevTools) {
+        if (!isMetaOrOs || isSnipCombo || isPrintScreen) {
+          e.preventDefault()
+          e.stopPropagation()
         }
+        triggerShield('Screen capture, printing, and saving are disabled.', isPrintScreen || isMetaOrOs || isSnipCombo ? 2500 : 1200)
       }
     }
     const onKeyUp = (e) => {
-      if (e.key === 'PrintScreen' || e.keyCode === 44) {
-        triggerShield('Screen capture is disabled.')
-        if (navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText('').catch(() => {})
-        }
+      const isPrintScreen = e.key === 'PrintScreen' || e.code === 'PrintScreen' || e.keyCode === 44
+      if (isPrintScreen) {
+        triggerShield('Screen capture is disabled.', 2500)
       }
     }
-    const onBeforePrint = () => triggerShield('Printing is disabled.')
+    const onBeforePrint = () => triggerShield('Printing is disabled.', 2500)
     const onSelectStart = (e) => {
       if (draftColRef.current?.contains(e.target)) e.preventDefault()
     }
@@ -208,20 +238,25 @@ export default function AgreementDetailPage() {
     window.addEventListener('blur', onBlur)
     window.addEventListener('focus', onFocus)
     window.addEventListener('beforeprint', onBeforePrint)
+    document.documentElement.addEventListener('mouseleave', onMouseLeave)
+    document.documentElement.addEventListener('mouseenter', onMouseEnter)
     document.addEventListener('visibilitychange', onVisibility)
     document.addEventListener('selectstart', onSelectStart)
     document.addEventListener('keydown', onKeyDown, true)
     document.addEventListener('keyup', onKeyUp, true)
     return () => {
+      clearTimeout(releaseTimerRef.current)
       window.removeEventListener('blur', onBlur)
       window.removeEventListener('focus', onFocus)
       window.removeEventListener('beforeprint', onBeforePrint)
+      document.documentElement.removeEventListener('mouseleave', onMouseLeave)
+      document.documentElement.removeEventListener('mouseenter', onMouseEnter)
       document.removeEventListener('visibilitychange', onVisibility)
       document.removeEventListener('selectstart', onSelectStart)
       document.removeEventListener('keydown', onKeyDown, true)
       document.removeEventListener('keyup', onKeyUp, true)
     }
-  }, [triggerShield])
+  }, [triggerShield, releaseShield])
 
   if (!agreement) return <Navigate to="/agreements" replace />
 
@@ -386,7 +421,7 @@ export default function AgreementDetailPage() {
           {draft && (
             <div
               ref={draftColRef}
-              className="agd-draft-col"
+              className={`agd-draft-col${shielded ? ' is-shielded' : ''}`}
               onContextMenu={e => e.preventDefault()}
               onCopy={e => e.preventDefault()}
               onCut={e => e.preventDefault()}
@@ -451,20 +486,18 @@ export default function AgreementDetailPage() {
                   </div>
                 </div>
 
-                {shielded && (
-                  <div
-                    className="agd-privacy-shield"
-                    role="alert"
-                    onClick={() => setShielded(false)}
-                  >
-                    <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <rect x="3" y="11" width="18" height="11" rx="2" />
-                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                    </svg>
-                    <strong>Document Hidden</strong>
-                    <span>{shieldReason}</span>
-                  </div>
-                )}
+                <div
+                  className="agd-privacy-shield"
+                  role="alert"
+                  onClick={() => releaseShield(true)}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  <strong>Document Hidden</strong>
+                  <span>{shieldReason}</span>
+                </div>
               </div>
               <div className="agd-print-blocked">Printing is disabled. Complete your order to receive the official document.</div>
             </div>

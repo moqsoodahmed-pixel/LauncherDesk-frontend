@@ -158,6 +158,9 @@ export function PortalAuthProvider({ children }) {
           };
           setUser(normalized);
           localStorage.setItem('portal_user', JSON.stringify(normalized));
+          if (localStorage.getItem('ld_user_data')) {
+            localStorage.setItem('ld_user_data', JSON.stringify(normalized));
+          }
         }
       } catch (err) {
         if (!isMounted || activeSessionRef.current) return;
