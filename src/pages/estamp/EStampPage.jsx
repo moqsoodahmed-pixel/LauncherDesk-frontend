@@ -79,10 +79,12 @@ const CSS = `
 .lde-sec .eyebrow { font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--blue, #2196F3); margin:0 0 10px; }
 
 /* Transparency / interactive calculator */
-.lde-trans { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,3.4vw,40px); align-items:start; border-radius:24px;
+.lde-trans { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px clamp(24px,3.4vw,40px); align-items:stretch; border-radius:24px;
   padding:clamp(24px,4vw,48px); background:var(--card-glass, rgba(22, 27, 34, 0.78)); backdrop-filter:blur(24px); border:1px solid var(--line); color:#fff; box-sizing:border-box; }
+.lde-trans-head { grid-column:1 / -1; }
+.lde-trans > .ek-card { height:100%; box-sizing:border-box; }
 .lde-trans h2 { color:#fff; }
-.lde-trans p.sub { color:var(--text-2, #B9C2CF); }
+.lde-trans p.sub { color:var(--text-2, #B9C2CF); margin-bottom:0; max-width:64ch; }
 .lde-calc-head { margin:0 0 4px; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--text-3, #8B95A5); }
 .lde-calc-row { margin:18px 0 0; }
 .lde-calc-row > .lbl { display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:#FFFFFF; margin-bottom:10px; }
@@ -96,10 +98,11 @@ const CSS = `
 .lde-calc-delivery label:has(input:checked) { border-color:var(--blue, #2196F3); background:rgba(33, 150, 243, 0.12); }
 .lde-calc-delivery input { accent-color:var(--blue, #2196F3); }
 .lde-calc-delivery span.p { font-weight:600; color:var(--text-3, #8B95A5); }
+.lde-receipt { display:flex; flex-direction:column; }
 .lde-receipt dl { margin:0; display:grid; grid-template-columns:1fr auto; gap:12px 14px; font-size:14.5px; }
 .lde-receipt dt { color:var(--text-2, #B9C2CF); } .lde-receipt dd { margin:0; text-align:right; font-weight:700; color:#FFFFFF; }
 .lde-receipt .total { border-top:1px solid var(--line); padding-top:12px; margin-top:4px; font-size:17px; font-weight:800; color:#FFFFFF; }
-.lde-receipt h4 { margin:0 0 4px; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--text-3, #8B95A5); }
+.lde-receipt h4 { margin:0 0 18px; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--text-3, #8B95A5); }
 
 /* Government approved */
 .lde-gov { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(32px,5vw,64px); align-items:center; }
@@ -314,36 +317,35 @@ export default function EStampPage() {
       <section className="lde-sec">
         <div className="lde-wrap">
           <div className="lde-trans">
-            <div>
+            <div className="lde-trans-head">
               <p className="eyebrow" style={{ color: '#9FC1F5' }}>Transparent cost</p>
               <h2>Pure transparency, no hidden vendor additions</h2>
               <p className="sub" style={{ marginBottom: 0, color: '#C9D7EE' }}>Choose your parameters and see the exact cost before you pay. Government stamp duty rates are set by the state treasury; our platform fee is shown separately.</p>
-
-              <ECard style={{ marginTop: 20 }}>
-                <p className="lde-calc-head">Stamping cost configuration</p>
-                <div className="lde-calc-row">
-                  <div className="lbl"><span>Stamp duty value</span><span>{inr(calcDuty)}</span></div>
-                  <div className="lde-calc-presets" role="group" aria-label="Stamp duty value">
-                    {CALC_PRESETS.map(d => (
-                      <button type="button" key={d} aria-pressed={calcDuty === d} onClick={() => setCalcDuty(d)}>{inr(d)}</button>
-                    ))}
-                  </div>
-                </div>
-                <div className="lde-calc-row">
-                  <div className="lbl">Delivery</div>
-                  <div className="lde-calc-delivery" role="radiogroup" aria-label="Delivery">
-                    <label>
-                      <span><input type="radio" name="calc-delivery" checked={calcDelivery === 'email'} onChange={() => setCalcDelivery('email')} /> Email scan only</span>
-                      <span className="p">₹0</span>
-                    </label>
-                    <label>
-                      <span><input type="radio" name="calc-delivery" checked={calcDelivery === 'courier'} onChange={() => setCalcDelivery('courier')} /> Doorstep delivery</span>
-                      <span className="p">+{inr(ESTAMP_FEES.courier)} + GST</span>
-                    </label>
-                  </div>
-                </div>
-              </ECard>
             </div>
+            <ECard>
+              <p className="lde-calc-head">Stamping cost configuration</p>
+              <div className="lde-calc-row">
+                <div className="lbl"><span>Stamp duty value</span><span>{inr(calcDuty)}</span></div>
+                <div className="lde-calc-presets" role="group" aria-label="Stamp duty value">
+                  {CALC_PRESETS.map(d => (
+                    <button type="button" key={d} aria-pressed={calcDuty === d} onClick={() => setCalcDuty(d)}>{inr(d)}</button>
+                  ))}
+                </div>
+              </div>
+              <div className="lde-calc-row">
+                <div className="lbl">Delivery</div>
+                <div className="lde-calc-delivery" role="radiogroup" aria-label="Delivery">
+                  <label>
+                    <span><input type="radio" name="calc-delivery" checked={calcDelivery === 'email'} onChange={() => setCalcDelivery('email')} /> Email scan only</span>
+                    <span className="p">₹0</span>
+                  </label>
+                  <label>
+                    <span><input type="radio" name="calc-delivery" checked={calcDelivery === 'courier'} onChange={() => setCalcDelivery('courier')} /> Doorstep delivery</span>
+                    <span className="p">+{inr(ESTAMP_FEES.courier)} + GST</span>
+                  </label>
+                </div>
+              </div>
+            </ECard>
             <ECard className="lde-receipt">
               <h4>Digital statement receipt</h4>
               <dl>
