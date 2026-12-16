@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
-
-const API = import.meta.env.VITE_API_URL || 'https://launcherdesk-backend-production.up.railway.app/api'
+import { API_BASE as API } from '../../config/api'
 
 // NOTE: the two image files are named the wrong way round, // product-normal-table.jpg is the chair photo and product-ergonomic-chair.jpg is the table photo.
 const imgChair        = '/product-normal-table.jpg'

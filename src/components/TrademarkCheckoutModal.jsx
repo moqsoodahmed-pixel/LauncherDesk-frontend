@@ -4,8 +4,7 @@ import { GOVT_FEE_BREAKDOWN } from '../data/registrationPlans'
 import { calcBreakdown, fmtPaise, parseRupees, GST_RATE } from '../lib/pricing'
 import { loadRazorpayScript } from '../lib/razorpay'
 import { TRADEMARK_CLASSES, POPULAR_CLASSES } from '../data/trademarkClasses'
-
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+import { API_BASE } from '../config/api'
 const SLUG = 'trademark-registration'
 // Must match the server (backend: src/config/planPrices.js → TRADEMARK.maxClasses).
 const MAX_CLASSES = 45

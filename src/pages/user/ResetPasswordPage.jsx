@@ -7,8 +7,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams, Link } from 'react-router-dom'
 import { useUserAuth } from '../../context/UserAuthContext'
 import logoImg from '../../assets/launcherdesk-logo-transparent.png'
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+import { API_BASE as API } from '../../config/api'
 
 function EyeIcon({ open }) {
   return open

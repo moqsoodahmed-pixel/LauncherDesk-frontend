@@ -4,8 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { REGISTRATION_PLANS, GOVT_FEE_BREAKDOWN, GOVT_FEE_TERMS } from '../data/registrationPlans'
 import CheckoutModal from './CheckoutModal'
 import { calcBreakdown, fmtPaise, parseRupees } from '../lib/pricing'
-
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+import { API_BASE } from '../config/api'
 const CHECK_D = 'M20 6 9 17l-5-5'
 const CROSS_D = 'M18 6 6 18M6 6l12 12'
 

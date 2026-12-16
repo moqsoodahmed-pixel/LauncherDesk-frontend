@@ -17,8 +17,7 @@ import PartyDetailsStep from './PartyDetailsStep'
 import StampAmountStep from './StampAmountStep'
 import ReviewPayStep from './ReviewPayStep'
 import PriceSummary from './PriceSummary'
-
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+import { API_BASE } from '../../../config/api'
 
 const CSS = `
 .lds { background:var(--bg-primary, #0A0E14); min-height:80vh; padding-bottom:80px; }

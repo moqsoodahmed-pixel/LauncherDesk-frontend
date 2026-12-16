@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useAdminAuth } from '../../../context/AdminAuthContext'
 import { Card, Badge, Btn, Toolbar, SearchInput, FilterSelect, Table, Td, PageHeader, Modal, InfoGrid, Pagination, Spinner, EmptyState } from '../AdminUI'
+import { getApiBase } from '../../../config/api'
 
 const PER_PAGE = 20
 const fmtDate = d => d ? new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—'
@@ -88,7 +89,7 @@ function OrderDetail({ orderId, onClose, onChanged }) {
     setBusy(true); setMsg('')
     try {
       const fd = new FormData(); fd.append('file', file); if (finalDocName) fd.append('name', finalDocName)
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/admin/ops/orders/${orderId}/final-documents`, {
+      const res = await fetch(`${getApiBase()}/admin/ops/orders/${orderId}/final-documents`, {
         method: 'POST', body: fd, headers: { Authorization: `Bearer ${localStorage.getItem('ld_admin_token')}` },
       })
       const data = await res.json()

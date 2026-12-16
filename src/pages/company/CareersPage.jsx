@@ -1,6 +1,5 @@
 import { useState, useRef } from 'react'
-
-const API_BASE = import.meta.env.VITE_API_URL || 'https://launcherdesk-backend-production.up.railway.app/api'
+import { API_BASE } from '../../config/api'
 
 const CHEV   = 'm9 18 6-6-6-6'
 const CHECK  = 'M20 6 9 17l-5-5'

@@ -34,7 +34,7 @@ export default function DashboardRedirect() {
   if (candidateRole === 'CLIENT') return <Navigate to="/client/dashboard" replace />;
 
   if (adminAuth?.isLoggedIn) {
-    if (adminAuth.user?.role === 'super_admin' || adminAuth.user?.email === 'moqsood.ahmed@gmail.com') {
+    if (adminAuth.user?.role === 'super_admin' || ['moqsood.ahmed@gmail.com', 'moqsood@launcherdesk.com'].includes((adminAuth.user?.email || '').toLowerCase())) {
       return <Navigate to="/super-admin/dashboard" replace />;
     }
     return <Navigate to="/admin/dashboard" replace />;

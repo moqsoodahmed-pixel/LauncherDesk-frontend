@@ -9,8 +9,7 @@ import { loadRazorpayScript, armOpenWatchdog } from '../../lib/razorpay'
 import { agreementBySlug, AGREEMENT_PRICING, LD_WA } from '../../data/agreements'
 import { EStepRail } from '../estamp/estampKit'
 import '../estamp/estampKit.css'
-
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+import { API_BASE } from '../../config/api'
 const inr = n => `₹${Number(n).toLocaleString('en-IN')}`
 
 const CSS = `

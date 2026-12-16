@@ -330,7 +330,7 @@ function LoginDropdown() {
     }
   } else if (adminAuth?.isLoggedIn && adminAuth?.user) {
     activeUser = adminAuth.user
-    if (adminAuth.user.role === 'super_admin' || adminAuth.user.email === 'moqsood.ahmed@gmail.com') {
+    if (adminAuth.user.role === 'super_admin' || ['moqsood.ahmed@gmail.com', 'moqsood@launcherdesk.com'].includes((adminAuth.user.email || '').toLowerCase())) {
       dashboardPath = '/super-admin/dashboard'
       roleLabel = 'Super Admin Portal'
     } else {

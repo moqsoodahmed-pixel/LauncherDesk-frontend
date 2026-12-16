@@ -5,8 +5,7 @@
 // everywhere instead of being re-implemented (and silently skipped) per page.
 
 import { fmtPaise } from './pricing'
-
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+import { API_BASE } from '../config/api'
 
 let scriptPromise = null
 

@@ -2,8 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { useUserAuth } from '../../context/UserAuthContext'
 import SEO from '../../components/SEO'
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+import { API_BASE as API } from '../../config/api'
 
 const STATUS_CFG = {
   received:       { label:'Received',     color:'#3B82F6', bg:'#EFF6FF' },

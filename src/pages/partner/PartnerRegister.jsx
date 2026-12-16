@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { usePartnerAuth } from '../../context/PartnerAuthContext'
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+import { API_BASE as API } from '../../config/api'
 
 const CATEGORIES = [
   'CRM','ERP','Project Management','HR & Payroll','Inventory Management',

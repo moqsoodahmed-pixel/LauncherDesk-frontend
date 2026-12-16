@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { API_BASE } from '../../config/api'
 
 const CHEV = 'm9 18 6-6-6-6'
-const API_BASE = import.meta.env.VITE_API_URL || 'https://launcherdesk-backend-production.up.railway.app/api'
 
 const REQUIREMENT_OPTIONS = [
   'Company Setup',

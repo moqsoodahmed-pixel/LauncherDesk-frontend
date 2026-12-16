@@ -13,7 +13,7 @@ export function AdminAuthProvider({ children }) {
     setLoading(true)
     setError('')
     // Map username → email (admin username "moqsood" → stored email)
-    const email = username === 'moqsood' ? 'moqsood.ahmed@gmail.com' : username
+    const email = username === 'moqsood' ? 'moqsood@launcherdesk.com' : username
     try {
       const res  = await fetchApi('/auth/login', {
         method:  'POST',

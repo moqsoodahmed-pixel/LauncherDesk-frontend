@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { API_BASE as API } from '../../config/api'
 
 const S = `
 /* ── HERO ── */
@@ -535,7 +536,6 @@ const FAQS = [
 ]
 
 /* ── FORM MODAL ── */
-const API = import.meta.env.VITE_API_URL || 'https://launcherdesk-backend-production.up.railway.app/api'
 
 function EnquiryModal({ plan, onClose }) {
   const [form, setForm] = useState({ name:'', mobile:'', email:'', city:'', plan: plan || '' })
