@@ -9,7 +9,7 @@ import { canRoleOpen, normalizeRole } from '../../routes/guards'
 import { fetchApi } from '../../config/api'
 import logoImg from '../../assets/launcherdesk-logo-transparent.png'
 
-const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '770054467822-jgp4sk217pf9tunkifigfvj3ermu7fr4.apps.googleusercontent.com'
 const MICROSOFT_CLIENT_ID = import.meta.env.VITE_MICROSOFT_CLIENT_ID || ''
 
 /* ─── Styles ─────────────────────────────────────────────────────────────── */
