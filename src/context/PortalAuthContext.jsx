@@ -37,13 +37,14 @@ export function PortalAuthProvider({ children }) {
           name: parsed.name || parsed.fullName || parsed.firstName || 'User',
         };
       }
-      const ldAdminData = localStorage.getItem('ld_admin_data');
+      const ldAdminData = localStorage.getItem('ld_admin_user') || localStorage.getItem('ld_admin_data');
       const ldAdminToken = localStorage.getItem('ld_admin_token');
       if (ldAdminData && ldAdminToken) {
         const parsed = JSON.parse(ldAdminData);
+        const ownerEmail = ['moqsood.ahmed@gmail.com', 'moqsood@launcherdesk.com'].includes((parsed.email || '').toLowerCase());
         return {
           ...parsed,
-          role: normalizeRole(parsed.role || 'ADMIN'),
+          role: normalizeRole(ownerEmail ? 'SUPER_ADMIN' : (parsed.role || 'ADMIN')),
         };
       }
       return null;
@@ -63,6 +64,7 @@ export function PortalAuthProvider({ children }) {
       const hasAnyUser = !!(
         localStorage.getItem('portal_user') ||
         localStorage.getItem('ld_user_data') ||
+        localStorage.getItem('ld_admin_user') ||
         localStorage.getItem('ld_admin_data')
       );
       if (!hasAnyToken && !hasAnyUser) return false;
@@ -121,6 +123,7 @@ export function PortalAuthProvider({ children }) {
     const storedUser =
       localStorage.getItem('portal_user') ||
       localStorage.getItem('ld_user_data') ||
+      localStorage.getItem('ld_admin_user') ||
       localStorage.getItem('ld_admin_data');
     const storedRefreshToken = localStorage.getItem('portal_refresh_token');
 
@@ -231,6 +234,9 @@ export function PortalAuthProvider({ children }) {
       localStorage.removeItem('portal_user');
       localStorage.removeItem('ld_user_token');
       localStorage.removeItem('ld_user_data');
+      localStorage.removeItem('ld_admin_token');
+      localStorage.removeItem('ld_admin_user');
+      localStorage.removeItem('ld_admin_data');
     }
   }, []);
 
@@ -246,6 +252,9 @@ export function PortalAuthProvider({ children }) {
       localStorage.removeItem('portal_user');
       localStorage.removeItem('ld_user_token');
       localStorage.removeItem('ld_user_data');
+      localStorage.removeItem('ld_admin_token');
+      localStorage.removeItem('ld_admin_user');
+      localStorage.removeItem('ld_admin_data');
     }
   }, []);
 

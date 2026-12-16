@@ -25,9 +25,13 @@ export function AdminAuthProvider({ children }) {
       if (!['admin', 'ADMIN', 'SUPER_ADMIN', 'super_admin'].includes(data.user?.role)) {
         throw new Error('Access denied — admin only')
       }
-      localStorage.setItem('ld_admin_token', data.token)
+      const resolvedToken = data.accessToken || data.token
+      localStorage.setItem('ld_admin_token', resolvedToken)
       localStorage.setItem('ld_admin_user',  JSON.stringify(data.user))
-      setToken(data.token)
+      localStorage.setItem('ld_admin_data',  JSON.stringify(data.user))
+      localStorage.setItem('portal_access_token', resolvedToken)
+      localStorage.setItem('portal_user', JSON.stringify(data.user))
+      setToken(resolvedToken)
       setUser(data.user)
       return true
     } catch (err) {
@@ -42,6 +46,9 @@ export function AdminAuthProvider({ children }) {
   const loginWithToken = useCallback((newToken, userData) => {
     localStorage.setItem('ld_admin_token', newToken)
     localStorage.setItem('ld_admin_user',  JSON.stringify(userData))
+    localStorage.setItem('ld_admin_data',  JSON.stringify(userData))
+    localStorage.setItem('portal_access_token', newToken)
+    localStorage.setItem('portal_user', JSON.stringify(userData))
     setToken(newToken)
     setUser(userData)
   }, [])
@@ -49,6 +56,9 @@ export function AdminAuthProvider({ children }) {
   const logout = useCallback(() => {
     localStorage.removeItem('ld_admin_token')
     localStorage.removeItem('ld_admin_user')
+    localStorage.removeItem('ld_admin_data')
+    localStorage.removeItem('portal_access_token')
+    localStorage.removeItem('portal_user')
     setToken(null)
     setUser(null)
   }, [])

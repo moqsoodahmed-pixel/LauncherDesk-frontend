@@ -82,11 +82,12 @@ export function PortalRoute({ allow, children }) {
         const parsed = JSON.parse(ldUser);
         return { ...parsed, role: normalizeRole(parsed.role || 'CLIENT') };
       }
-      const ldAdmin = localStorage.getItem('ld_admin_data');
+      const ldAdmin = localStorage.getItem('ld_admin_user') || localStorage.getItem('ld_admin_data');
       const adminToken = localStorage.getItem('ld_admin_token');
       if (ldAdmin && adminToken) {
         const parsed = JSON.parse(ldAdmin);
-        return { ...parsed, role: normalizeRole(parsed.role || 'ADMIN') };
+        const ownerEmail = ['moqsood.ahmed@gmail.com', 'moqsood@launcherdesk.com'].includes((parsed.email || '').toLowerCase());
+        return { ...parsed, role: normalizeRole(ownerEmail ? 'SUPER_ADMIN' : (parsed.role || 'ADMIN')) };
       }
     } catch {}
 

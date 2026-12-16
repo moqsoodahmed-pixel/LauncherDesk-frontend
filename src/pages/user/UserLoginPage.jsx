@@ -518,7 +518,11 @@ export default function UserLoginPage() {
   useEffect(() => {
     if (portalAuthLoading) return
     if (portalUser) navigate(destinationFor(portalUser.role), { replace: true })
-    else if (adminAuth?.isLoggedIn) navigate(destinationFor('ADMIN'), { replace: true })
+    else if (adminAuth?.isLoggedIn) {
+      const adminEmail = (adminAuth.user?.email || '').toLowerCase()
+      const adminRole = ['moqsood.ahmed@gmail.com', 'moqsood@launcherdesk.com'].includes(adminEmail) ? 'SUPER_ADMIN' : normalizeRole(adminAuth.user?.role || 'ADMIN')
+      navigate(destinationFor(adminRole), { replace: true })
+    }
     else if (salesAuth?.isLoggedIn) navigate(destinationFor('sales'), { replace: true })
     else if (partnerAuth?.isLoggedIn) navigate(destinationFor('partner'), { replace: true })
     else if (isLoggedIn) navigate(destinationFor('CLIENT'), { replace: true })

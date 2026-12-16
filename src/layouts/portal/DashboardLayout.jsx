@@ -109,11 +109,12 @@ export default function DashboardLayout() {
 
   const user = contextUser || (() => {
     try {
-      const u = localStorage.getItem('portal_user') || localStorage.getItem('ld_user_data') || localStorage.getItem('ld_admin_data');
+      const u = localStorage.getItem('portal_user') || localStorage.getItem('ld_user_data') || localStorage.getItem('ld_admin_user') || localStorage.getItem('ld_admin_data');
       if (!u) return null;
       const parsed = JSON.parse(u);
       const r = String(parsed.role || '').toUpperCase();
-      return { ...parsed, role: (r === 'USER' || r === 'CLIENT') ? 'CLIENT' : r };
+      const ownerEmail = ['moqsood.ahmed@gmail.com', 'moqsood@launcherdesk.com'].includes((parsed.email || '').toLowerCase());
+      return { ...parsed, role: ownerEmail && r === 'ADMIN' ? 'SUPER_ADMIN' : ((r === 'USER' || r === 'CLIENT') ? 'CLIENT' : r) };
     } catch {
       return null;
     }

@@ -5,7 +5,7 @@ import { getNotifications, getUnreadCount, markNotificationRead, markAllNotifica
 import { formatNotificationEvent, getSeverityColors } from '../../../constants/portal/notificationEvents';
 import formatRelativeTime from '../../../utils/portal/formatRelativeTime';
 import { getAccessToken } from '../../../services/portal/apiClient';
-import { PORTAL_API_BASE } from '../../../config/api';
+import { getPortalApiBase } from '../../../config/api';
 
 const POLL_INTERVAL_MS = 45000;
 const MUTE_KEY = 'ld_notif_muted';
@@ -14,7 +14,7 @@ const MUTE_KEY = 'ld_notif_muted';
 function buildSseUrl() {
   const token = getAccessToken();
   // SSE lives under the Portal mount on the shared backend: /api/portal/sse
-  return token ? `${PORTAL_API_BASE}/sse?token=${encodeURIComponent(token)}` : null;
+  return token ? `${getPortalApiBase()}/sse?token=${encodeURIComponent(token)}` : null;
 }
 
 function isMuted() {
