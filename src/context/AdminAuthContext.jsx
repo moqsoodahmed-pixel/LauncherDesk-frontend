@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback } from 'react'
+import { createContext, useContext, useState, useCallback, useEffect } from 'react'
 import { fetchApi, getApiBase } from '../config/api'
 
 const AdminAuthContext = createContext(null)
@@ -31,6 +31,9 @@ export function AdminAuthProvider({ children }) {
       localStorage.setItem('ld_admin_data',  JSON.stringify(data.user))
       localStorage.setItem('portal_access_token', resolvedToken)
       localStorage.setItem('portal_user', JSON.stringify(data.user))
+      if (data.refreshToken) {
+        localStorage.setItem('portal_refresh_token', data.refreshToken)
+      }
       setToken(resolvedToken)
       setUser(data.user)
       return true
@@ -61,6 +64,17 @@ export function AdminAuthProvider({ children }) {
     localStorage.removeItem('portal_user')
     setToken(null)
     setUser(null)
+  }, [])
+
+  useEffect(() => {
+    const onExpired = () => {
+      if (!localStorage.getItem('ld_admin_token')) {
+        setToken(null)
+        setUser(null)
+      }
+    }
+    window.addEventListener('portal:session-expired', onExpired)
+    return () => window.removeEventListener('portal:session-expired', onExpired)
   }, [])
 
   /* Authenticated fetch helper */

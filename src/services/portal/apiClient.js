@@ -135,22 +135,19 @@ apiClient.interceptors.response.use(
           return Promise.reject(refreshErr);
         }
 
-        // If an alternate session exists (e.g. standard user/admin session),
-        // do not wipe the entire portal session or dispatch session-expired.
-        const hasAlternateToken = !!(
-          typeof localStorage !== 'undefined' &&
-          (localStorage.getItem('ld_user_token') || localStorage.getItem('ld_admin_token'))
-        );
-        if (hasAlternateToken) {
-          return Promise.reject(refreshErr);
-        }
-
-        // Genuine session expiry — clear stale tokens and notify React.
+        // Genuine session expiry (access token rejected and refresh failed with 401/403) —
+        // clear all stale portal & legacy auth tokens so React redirects cleanly to login
+        // instead of leaving the user stuck on "No refresh token provided."
         setAccessToken(null);
         if (typeof localStorage !== 'undefined') {
           localStorage.removeItem('portal_access_token');
           localStorage.removeItem('portal_refresh_token');
           localStorage.removeItem('portal_user');
+          localStorage.removeItem('ld_user_token');
+          localStorage.removeItem('ld_user_data');
+          localStorage.removeItem('ld_admin_token');
+          localStorage.removeItem('ld_admin_user');
+          localStorage.removeItem('ld_admin_data');
         }
         if (typeof window !== 'undefined') {
           window.dispatchEvent(new CustomEvent('portal:session-expired', {

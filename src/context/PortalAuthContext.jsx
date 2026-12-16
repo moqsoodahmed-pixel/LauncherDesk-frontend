@@ -96,17 +96,17 @@ export function PortalAuthProvider({ children }) {
       if (loginTimestampRef.current && Date.now() - loginTimestampRef.current < 30000) {
         return;
       }
-      // If a valid LauncherDesk user token still exists in localStorage, don't kill session
-      const hasLdToken = !!(
-        localStorage.getItem('ld_user_token') ||
-        localStorage.getItem('ld_admin_token')
-      );
-      if (hasLdToken) {
-        return;
-      }
       activeSessionRef.current = false;
       setAccessToken(null);
       setUser(null);
+      localStorage.removeItem('portal_access_token');
+      localStorage.removeItem('portal_refresh_token');
+      localStorage.removeItem('portal_user');
+      localStorage.removeItem('ld_user_token');
+      localStorage.removeItem('ld_user_data');
+      localStorage.removeItem('ld_admin_token');
+      localStorage.removeItem('ld_admin_user');
+      localStorage.removeItem('ld_admin_data');
       setIsLoading(false);
     };
     window.addEventListener('portal:session-expired', handleSessionExpired);
@@ -171,12 +171,8 @@ export function PortalAuthProvider({ children }) {
         const status = err?.response?.status;
         if (status !== 401 && status !== 403) return;
 
-        // If a fallback launcherdesk token exists, preserve session
-        const hasLdToken = !!(
-          localStorage.getItem('ld_user_token') ||
-          localStorage.getItem('ld_admin_token')
-        );
-        if (hasLdToken) {
+        // If user just logged in within 30s, skip cleanup on mount race
+        if (loginTimestampRef.current && Date.now() - loginTimestampRef.current < 30000) {
           return;
         }
 
@@ -185,6 +181,11 @@ export function PortalAuthProvider({ children }) {
         localStorage.removeItem('portal_access_token');
         localStorage.removeItem('portal_refresh_token');
         localStorage.removeItem('portal_user');
+        localStorage.removeItem('ld_user_token');
+        localStorage.removeItem('ld_user_data');
+        localStorage.removeItem('ld_admin_token');
+        localStorage.removeItem('ld_admin_user');
+        localStorage.removeItem('ld_admin_data');
       } finally {
         clearTimeout(restoreTimeout);
         if (isMounted && !activeSessionRef.current) {

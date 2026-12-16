@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback } from 'react'
+import { createContext, useContext, useState, useCallback, useEffect } from 'react'
 import { fetchApi, getApiBase } from '../config/api'
 
 const UserAuthContext = createContext(null)
@@ -123,7 +123,7 @@ export function UserAuthProvider({ children }) {
 
   // For downloading a file (PDF/document) that the server streams rather than returning as JSON.
   const apiDownload = useCallback(async (path, suggestedName) => {
-    const res = await fetch(`${API}${path}`, { headers: { Authorization: `Bearer ${token}` } })
+    const res = await fetchApi(path, { headers: { Authorization: `Bearer ${token}` } })
     if (!res.ok) {
       let msg = 'Download failed'
       try { msg = (await res.json()).message || msg } catch { /* not JSON */ }
@@ -141,11 +141,22 @@ export function UserAuthProvider({ children }) {
 
   // Re-fetch the logged-in user (e.g. after verifying OTP) so `user.emailVerified` updates everywhere.
   const refreshMe = useCallback(async () => {
-    const res = await fetch(`${API}/auth/me`, { headers: { Authorization: `Bearer ${token}` } })
+    const res = await fetchApi('/auth/me', { headers: { Authorization: `Bearer ${token}` } })
     const data = await res.json()
     if (res.ok && data.success) { localStorage.setItem('ld_user_data', JSON.stringify(data.user)); setUser(data.user) }
     return data.user
   }, [token])
+
+  useEffect(() => {
+    const onExpired = () => {
+      if (!localStorage.getItem('ld_user_token')) {
+        setToken(null)
+        setUser(null)
+      }
+    }
+    window.addEventListener('portal:session-expired', onExpired)
+    return () => window.removeEventListener('portal:session-expired', onExpired)
+  }, [])
 
   return (
     <UserAuthContext.Provider value={{
