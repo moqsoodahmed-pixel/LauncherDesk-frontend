@@ -9,11 +9,9 @@ dist-ssr/
 # Environment & Secrets (NEVER COMMIT)
 .env
 .env.*
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-!.env.example
+*.env
+*.env.*
+/Sprint11-security-review/
 
 # Logs
 logs/
@@ -105,3 +103,10 @@ audit-results/
 /playwright/.cache/
 /.lighthouseci/
 /lighthouse-report.*
+
+# Private release evidence
+/Sprint*-security-review/
+/Sprint*-review/
+/secret-scan*.json
+/security-reports/
+/customer-exports/
