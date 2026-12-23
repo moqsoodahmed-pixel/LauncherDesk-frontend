@@ -143,13 +143,13 @@ export default function AdminDashboard() {
         <Card>
           <CardHead title="Recent Contacts" sub="Latest enquiries from the website" />
           <div>
-            {contacts.length === 0 && <div style={{ padding:'20px',color:'#94A3B8',fontSize:13 }}>No contacts yet.</div>}
+            {contacts.length === 0 && <div style={{ padding:'20px',color:'var(--copy)',fontSize:13 }}>No contacts yet.</div>}
             {contacts.slice(0,5).map((c,i)=>(
               <div key={c._id} style={{ display:'flex',alignItems:'center',gap:12,padding:'11px 20px',borderBottom:i<4?'1px solid #F1F5F9':'0' }}>
                 <div style={{ width:34,height:34,borderRadius:9,background:COLORS[i%6],display:'grid',placeItems:'center',fontSize:13,fontWeight:700,color:'#fff',flexShrink:0 }}>{initials(c.name)}</div>
                 <div style={{ flex:1,minWidth:0 }}>
                   <div style={{ fontSize:13.5,fontWeight:600,color:'#1C2434',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap' }}>{c.name}</div>
-                  <div style={{ fontSize:12,color:'#94A3B8',marginTop:1 }}>{c.service || c.source || 'General enquiry'}</div>
+                  <div style={{ fontSize:12,color:'var(--copy)',marginTop:1 }}>{c.service || c.source || 'General enquiry'}</div>
                 </div>
                 <StatusBadge s={c.status}/>
               </div>
@@ -161,13 +161,13 @@ export default function AdminDashboard() {
         <Card>
           <CardHead title="Recent Quotes" sub="Latest quote requests" />
           <div>
-            {quotes.length === 0 && <div style={{ padding:'20px',color:'#94A3B8',fontSize:13 }}>No quotes yet.</div>}
+            {quotes.length === 0 && <div style={{ padding:'20px',color:'var(--copy)',fontSize:13 }}>No quotes yet.</div>}
             {quotes.slice(0,5).map((q,i)=>(
               <div key={q._id} style={{ display:'flex',alignItems:'center',gap:12,padding:'11px 20px',borderBottom:i<4?'1px solid #F1F5F9':'0' }}>
                 <div style={{ width:34,height:34,borderRadius:9,background:COLORS[(i+3)%6],display:'grid',placeItems:'center',fontSize:13,fontWeight:700,color:'#fff',flexShrink:0 }}>{initials(q.name)}</div>
                 <div style={{ flex:1,minWidth:0 }}>
                   <div style={{ fontSize:13.5,fontWeight:600,color:'#1C2434' }}>{q.name}</div>
-                  <div style={{ fontSize:12,color:'#94A3B8',marginTop:1,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap' }}>{q.serviceTitle||q.serviceSlug}</div>
+                  <div style={{ fontSize:12,color:'var(--copy)',marginTop:1,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap' }}>{q.serviceTitle||q.serviceSlug}</div>
                 </div>
                 <StatusBadge s={q.status}/>
               </div>

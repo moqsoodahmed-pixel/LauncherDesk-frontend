@@ -48,7 +48,7 @@ function TicketModal({ ticketId, onClose, onChanged }) {
               border: m.internal ? '1px dashed #FDE68A' : 'none',
               borderRadius: 10, padding: '9px 13px', fontSize: 13, lineHeight: 1.5,
             }}>{m.internal && <strong style={{ display: 'block', fontSize: 10.5, marginBottom: 2 }}>INTERNAL NOTE</strong>}{m.body}</div>
-            <div style={{ fontSize: 10.5, color: '#94A3B8', marginTop: 3, textAlign: m.from === 'support' ? 'right' : 'left' }}>{m.author} · {fmtDateTime(m.createdAt)}</div>
+            <div style={{ fontSize: 10.5, color: 'var(--copy)', marginTop: 3, textAlign: m.from === 'support' ? 'right' : 'left' }}>{m.author} · {fmtDateTime(m.createdAt)}</div>
           </div>
         ))}
       </div>
@@ -100,7 +100,7 @@ export default function AdminTickets() {
               <tr key={t.ticketId}>
                 <Td style={{ fontFamily: 'monospace', fontSize: 12 }}>{t.ticketId}</Td>
                 <Td>{t.subject}</Td>
-                <Td>{t.customer?.name}<div style={{ fontSize: 11.5, color: '#94A3B8' }}>{t.customer?.email}</div></Td>
+                <Td>{t.customer?.name}<div style={{ fontSize: 11.5, color: 'var(--copy)' }}>{t.customer?.email}</div></Td>
                 <Td><Badge type={STATUS_BADGE[t.status] || 'neutral'}>{t.status}</Badge></Td>
                 <Td style={{ color: '#64748B' }}>{fmtDateTime(t.updatedAt)}</Td>
                 <Td><Btn size="sm" variant="outline" onClick={() => setOpenId(t.ticketId)}>Open</Btn></Td>

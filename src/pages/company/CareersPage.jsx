@@ -1,3 +1,4 @@
+import TopicArt from '../../components/TopicArt'
 import { useState, useRef } from 'react'
 import { API_BASE } from '../../config/api'
 
@@ -8,7 +9,7 @@ const WA_PATH = 'M16 2C8.268 2 2 8.268 2 16c0 2.434.658 4.714 1.806 6.68L2 30l7.
 const JOBS = [
   {
     title: 'Sales Executive', type: 'Full-time', location: 'Koramangala, Bengaluru', dept: 'Sales',
-    color: '#EEF2FF', accent: '#1D6FE0',
+    color: '#EEF2FF', accent: '#054FA9',
     about: 'Drive new client acquisition for LauncherDesk business registration, compliance and technology services. You will be the first point of contact for inbound leads and proactively reach out to founders and startups.',
     responsibilities: ['Convert inbound leads from website, WhatsApp and referrals into paying clients','Proactively identify and reach out to startups, founders and SMEs','Understand client requirements and recommend the right LauncherDesk services','Maintain accurate records in the CRM','Achieve monthly and quarterly revenue targets','Coordinate with operations for smooth client onboarding'],
     requirements: ['0–3 years of B2B sales experience, preferably in services or legal-tech','Strong communication in English and Hindi/Kannada','Comfortable with WhatsApp Business, CRM and Google Workspace','Self-motivated with a target-driven mindset','Graduate in any stream; MBA is a plus'],
@@ -16,7 +17,7 @@ const JOBS = [
   },
   {
     title: 'Business Development (BD) Executive', type: 'Full-time', location: 'Koramangala, Bengaluru', dept: 'Business Development',
-    color: 'rgba(139, 92, 246, 0.12)', accent: '#8B5CF6',
+    color: 'rgba(139, 92, 246, 0.12)', accent: '#6238b3',
     about: 'Build strategic partnerships and expand LauncherDesk reach through corporate tie-ups, channel partnerships, co-working spaces, incubators and industry associations.',
     responsibilities: ['Identify and develop B2B partnerships with co-working spaces, incubators and CAs','Build a pipeline of channel partners who refer business to LauncherDesk','Represent LauncherDesk at startup events and networking meetups','Negotiate and close partnership agreements','Track partnership performance and report to management','Work with marketing to create co-branded campaigns'],
     requirements: ['0–3 years in business development or corporate sales','Strong network in the Bengaluru startup ecosystem is a big plus','Excellent presentation and negotiation skills','Experience in B2B services, legal-tech or SaaS preferred','Graduate/MBA from a recognised institution'],
@@ -24,7 +25,7 @@ const JOBS = [
   },
   {
     title: 'Digital Marketing Executive', type: 'Full-time', location: 'Koramangala, Bengaluru (Hybrid)', dept: 'Marketing',
-    color: '#DCFCE7', accent: '#16A34A',
+    color: '#DCFCE7', accent: '#126638',
     about: 'Own and grow LauncherDesk digital presence — from SEO and content to paid ads and social media. Help founders discover us when they need us most.',
     responsibilities: ['Plan, create and publish SEO-optimised blog content and service pages','Manage Google Ads campaigns with a focus on ROAS','Run and optimise LinkedIn, Instagram, X and Facebook channels','Manage WhatsApp broadcast campaigns','Track and report on traffic, leads and conversions via GA4 and Search Console','Coordinate with designers for creatives','Identify new digital channels and growth opportunities'],
     requirements: ['0–3 years in digital marketing — SEO, Google Ads, social media','Hands-on with Google Analytics, Search Console, Meta Ads Manager','Strong written English — can write a blog post from scratch','Basic HTML/CSS knowledge and CMS experience is a plus','Graduate in Marketing, Mass Communication or equivalent'],
@@ -40,7 +41,7 @@ const JOBS = [
   },
   {
     title: 'Operations Executive', type: 'Full-time', location: 'Koramangala, Bengaluru', dept: 'Operations',
-    color: '#F0F9FF', accent: '#0284C7',
+    color: '#F0F9FF', accent: '#054FA9',
     about: 'Keep the engine running. Coordinate service delivery across registrations, compliance filings, IT projects and client requests — ensuring every client gets a smooth, on-time experience.',
     responsibilities: ['Coordinate with clients to collect documents for service delivery','Liaise with CAs, CSs, lawyers and government portals to complete filings','Track all active orders and proactively update clients on status','Maintain project trackers, checklists and SOPs for each service','Identify bottlenecks and propose process improvements','Handle client escalations professionally and resolve quickly'],
     requirements: ['0–3 years in operations, client servicing or project coordination','Detail-oriented with strong follow-through','Comfortable with government portals (MCA, GSTN, IP India) is a big plus','Good written and verbal communication','Graduate in any stream; B.Com or BBA preferred'],
@@ -48,7 +49,7 @@ const JOBS = [
   },
   {
     title: 'Legal Executive', type: 'Full-time', location: 'Koramangala, Bengaluru', dept: 'Legal & Compliance',
-    color: 'rgba(56, 189, 248, 0.12)', accent: '#0284C7',
+    color: 'rgba(56, 189, 248, 0.12)', accent: '#054FA9',
     about: 'Lead and manage end-to-end legal drafting, vetting, and execution of business agreements, contracts, MoUs, NDAs, and startup compliance. Coordinate with founders, counsels, and government authorities to ensure rock-solid legal protection and smooth business launches.',
     responsibilities: [
       'Draft, review, and execute commercial contracts, founder agreements, vendor agreements, NDAs, and MoUs',
@@ -79,36 +80,36 @@ const JOBS = [
 
 /* ── Styles ── */
 const S = `
-.ap-overlay{position:fixed;inset:0;background:rgba(10, 14, 20, 0.82);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.ap-modal{background:rgba(22, 27, 34, 0.96);border:1px solid rgba(255,255,255,.08);border-radius:20px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;box-shadow:0 32px 80px rgba(0,0,0,.75);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-.ap-modal-head{padding:24px 28px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;position:sticky;top:0;background:rgba(22, 27, 34, 0.98);z-index:2;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:18px}
-.ap-modal-title{font-size:18px;font-weight:800;color:#FFFFFF}
-.ap-modal-sub{font-size:13px;color:#B9C2CF;margin-top:3px}
-.ap-close{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#FFFFFF;display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:all .15s}
+.ap-overlay{position:fixed;inset:0;background:white;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.ap-modal{background:white;border:1px solid var(--edge);border-radius:20px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;box-shadow:var(--lift);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.ap-modal-head{padding:24px 28px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;position:sticky;top:0;background:white;z-index:2;border-bottom:1px solid var(--edge);padding-bottom:18px}
+.ap-modal-title{font-size:18px;font-weight:800;color:var(--ink)}
+.ap-modal-sub{font-size:13px;color:var(--copy);margin-top:3px}
+.ap-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--edge);background:rgba(255,255,255,.06);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:all .15s}
 .ap-close:hover{background:rgba(255,255,255,.12)}
 .ap-body{padding:24px 28px 28px;display:flex;flex-direction:column;gap:20px}
-.ap-section-title{font-size:14px;font-weight:800;color:#FFFFFF;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.ap-section-title::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+.ap-section-title{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.ap-section-title::after{content:'';flex:1;height:1px;background:var(--edge)}
 .ap-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .ap-field{display:flex;flex-direction:column;gap:5px}
-.ap-field label{font-size:12px;font-weight:600;color:#B9C2CF}
-.ap-field label span{color:#EF4444}
-.ap-field input,.ap-field select,.ap-field textarea{border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:0 12px;height:40px;font-size:13.5px;color:#F1F5F9;outline:none;font-family:inherit;background:rgba(16, 23, 34, 0.85);width:100%;box-sizing:border-box;transition:border-color .15s, box-shadow .15s}
+.ap-field label{font-size:12px;font-weight:600;color:var(--copy)}
+.ap-field label span{color:var(--error-text)}
+.ap-field input,.ap-field select,.ap-field textarea{border:1px solid var(--edge);border-radius:8px;padding:0 12px;height:40px;font-size:13.5px;color:var(--ink);outline:none;font-family:inherit;background:white;width:100%;box-sizing:border-box;transition:border-color .15s, box-shadow .15s}
 .ap-field textarea{height:88px;padding:10px 12px;resize:vertical}
-.ap-field input:focus,.ap-field select:focus,.ap-field textarea:focus{border-color:#2196F3;box-shadow:0 0 0 3px rgba(33,150,243,.2)}
-.ap-field input::placeholder,.ap-field textarea::placeholder{color:rgba(255,255,255,.3)}
-.ap-drop-zone{border:2px dashed rgba(33,150,243,.4);border-radius:10px;padding:20px;text-align:center;cursor:pointer;background:rgba(16, 23, 34, 0.6);transition:border-color .15s,background .15s}
-.ap-drop-zone:hover,.ap-drop-zone.drag{border-color:#2196F3;background:rgba(33,150,243,.12)}
-.ap-drop-zone p{font-size:13px;color:#2196F3;font-weight:600;margin:0}
-.ap-drop-zone small{font-size:11.5px;color:#B9C2CF}
+.ap-field input:focus,.ap-field select:focus,.ap-field textarea:focus{border-color:var(--action);box-shadow:0 0 0 3px rgba(33,150,243,.2)}
+.ap-field input::placeholder,.ap-field textarea::placeholder{color:var(--hint);opacity:1}
+.ap-drop-zone{border:2px dashed var(--control-edge);border-radius:10px;padding:20px;text-align:center;cursor:pointer;background:white;transition:border-color .15s,background .15s}
+.ap-drop-zone:hover,.ap-drop-zone.drag{border-color:var(--action);background:rgba(33,150,243,.12)}
+.ap-drop-zone p{font-size:13px;color:var(--action);font-weight:600;margin:0}
+.ap-drop-zone small{font-size:11.5px;color:var(--copy)}
 .ap-file-chosen{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(33,150,243,.15);border:1px solid rgba(33,150,243,.3);border-radius:8px}
-.ap-file-chosen span{font-size:13px;font-weight:600;color:#2196F3;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ap-submit{height:50px;border-radius:11px;background:linear-gradient(135deg, #1E88E5 0%, #7C4DFF 100%);color:#fff;font-weight:700;font-size:15px;border:none;cursor:pointer;font-family:inherit;transition:opacity .15s, transform .15s;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 18px rgba(33,150,243,.35)}
+.ap-file-chosen span{font-size:13px;font-weight:600;color:var(--action);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-submit{height:50px;border-radius:11px;background:var(--grad);color:#fff;font-weight:700;font-size:15px;border:none;cursor:pointer;font-family:inherit;transition:opacity .15s, transform .15s;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 18px rgba(33,150,243,.35)}
 .ap-submit:hover{opacity:.95;transform:translateY(-1px)}
-.ap-submit:disabled{opacity:.6;cursor:not-allowed}
+.ap-submit:disabled{opacity:1;background:var(--pressed);cursor:progress;transform:none}
 .ap-success{text-align:center;padding:40px 28px}
 .ap-success-ic{width:72px;height:72px;border-radius:50%;background:rgba(37,211,102,.15);display:grid;place-items:center;margin:0 auto 20px}
-.ap-err{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);border-radius:8px;padding:10px 14px;font-size:13px;color:#F87171}
+.ap-err{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--error-text)}
 @media(max-width:560px){.ap-row{grid-template-columns:1fr}.ap-modal{border-radius:16px}.ap-body,.ap-modal-head{padding-left:18px;padding-right:18px}}
 `
 
@@ -199,11 +200,11 @@ function ApplyModal({ job, onClose }) {
             <div className="ap-success-ic">
               <svg viewBox="0 0 24 24" width={36} height={36} fill="none" stroke="#16A34A" strokeWidth={2.5}><path d="M20 6 9 17l-5-5"/></svg>
             </div>
-            <h3 style={{fontSize:20,fontWeight:800,color:'#FFFFFF',marginBottom:10}}>Application Submitted!</h3>
+            <h3 style={{fontSize:20,fontWeight:800,color:'var(--ink)',marginBottom:10}}>Application Submitted!</h3>
             <p style={{fontSize:15,color:'var(--text-2)',lineHeight:1.7,maxWidth:380,margin:'0 auto 24px'}}>
               Thank you for applying! Our HR team will review your application and reach out within <strong>3–5 business days</strong>. A confirmation has been sent to your email.
             </p>
-            <button onClick={onClose} style={{padding:'12px 32px',background:'linear-gradient(135deg, #1E88E5 0%, #7C4DFF 100%)',color:'#fff',border:'none',borderRadius:10,fontWeight:700,fontSize:14,cursor:'pointer',fontFamily:'inherit',boxShadow:'0 4px 16px rgba(30, 136, 229, 0.35)'}}>
+            <button onClick={onClose} style={{padding:'12px 32px',background:'var(--action)',color:'#fff',border:'none',borderRadius:10,fontWeight:700,fontSize:14,cursor:'pointer',fontFamily:'inherit',boxShadow:'0 4px 16px rgba(30, 136, 229, 0.35)'}}>
               Close
             </button>
           </div>
@@ -215,7 +216,7 @@ function ApplyModal({ job, onClose }) {
               <div className="ap-section-title">Resume / CV</div>
               {resume ? (
                 <div className="ap-file-chosen">
-                  <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="#1D6FE0" strokeWidth={2}><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+                  <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="var(--action)" strokeWidth={2}><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
                   <span>{resume.name}</span>
                   <button type="button" onClick={() => setResume(null)} style={{background:'none',border:'none',cursor:'pointer',color:'#64748B',flexShrink:0}}>
                     <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2.5}><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -230,7 +231,7 @@ function ApplyModal({ job, onClose }) {
                   onClick={() => fileRef.current?.click()}
                 >
                   <svg viewBox="0 0 24 24" width={28} height={28} fill="none" stroke="#3B82F6" strokeWidth={1.5} style={{margin:'0 auto 8px',display:'block'}}><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-                  <p><span style={{color:'#1D6FE0',textDecoration:'underline',cursor:'pointer'}}>Choose a file</span> or drop it here</p>
+                  <p><span style={{color:'var(--action)',textDecoration:'underline',cursor:'pointer'}}>Choose a file</span> or drop it here</p>
                   <small>PDF, DOC, DOCX · Max 10 MB</small>
                   <input ref={fileRef} type="file" accept=".pdf,.doc,.docx" style={{display:'none'}} onChange={(e) => handleFile(e.target.files[0])} />
                 </div>
@@ -240,7 +241,7 @@ function ApplyModal({ job, onClose }) {
             {/* Personal Information */}
             <div>
               <div className="ap-section-title">Personal Information</div>
-              <p style={{fontSize:12.5,color:'#64748B',marginBottom:14}}>Fields marked with <span style={{color:'#EF4444'}}>*</span> are required.</p>
+              <p style={{fontSize:12.5,color:'#64748B',marginBottom:14}}>Fields marked with <span style={{color:'var(--error-text)'}}>*</span> are required.</p>
               <div style={{display:'flex',flexDirection:'column',gap:12}}>
                 <div className="ap-row">
                   <div className="ap-field">
@@ -270,10 +271,10 @@ function ApplyModal({ job, onClose }) {
                   <div className="ap-field">
                     <label>Phone number <span>*</span></label>
                     <div style={{display:'flex',gap:8}}>
-                      <div style={{display:'flex',alignItems:'center',padding:'0 10px',border:'1px solid rgba(255,255,255,0.12)',borderRadius:8,background:'rgba(10,16,28,0.65)',fontSize:13,fontWeight:600,color:'#94A3B8',gap:5,flexShrink:0}}>
+                      <div style={{display:'flex',alignItems:'center',padding:'0 10px',border:'1px solid var(--edge)',borderRadius:8,background:'white',fontSize:13,fontWeight:600,color:'var(--copy)',gap:5,flexShrink:0}}>
                         🇮🇳 +91
                       </div>
-                      <input style={{flex:1,border:'1px solid rgba(255,255,255,0.12)',borderRadius:8,padding:'0 12px',height:40,fontSize:13.5,color:'#F1F5F9',outline:'none',fontFamily:'inherit',background:'rgba(10,16,28,0.65)'}} type="tel" value={form.phone} onChange={set('phone')} placeholder="98765 43210" required />
+                      <input style={{flex:1,border:'1px solid var(--edge)',borderRadius:8,padding:'0 12px',height:40,fontSize:13.5,color:'var(--ink)',outline:'none',fontFamily:'inherit',background:'white'}} type="tel" value={form.phone} onChange={set('phone')} placeholder="98765 43210" required />
                     </div>
                   </div>
                 </div>
@@ -356,7 +357,7 @@ function JobCard({ job }) {
   return (
     <>
       {showForm && <ApplyModal job={job} onClose={() => setShowForm(false)} />}
-      <div className="job-card-wrapper" style={{ background:'rgba(14, 22, 38, 0.70)', backdropFilter:'blur(16px)', WebkitBackdropFilter:'blur(16px)', border:`1.5px solid ${open?job.accent:'rgba(255, 255, 255, 0.08)'}`, borderRadius:16, overflow:'hidden', transition:'border-color .2s,box-shadow .2s', boxShadow: open?`0 8px 32px ${job.accent}30`:'0 4px 20px rgba(0,0,0,.25)' }}>
+      <div className="job-card-wrapper" style={{ background:'white', backdropFilter:'blur(16px)', WebkitBackdropFilter:'blur(16px)', border:`1.5px solid ${open?job.accent:'rgba(255, 255, 255, 0.08)'}`, borderRadius:16, overflow:'hidden', transition:'border-color .2s,box-shadow .2s', boxShadow: open?`0 8px 32px ${job.accent}30`:'0 4px 20px rgba(0,0,0,.25)' }}>
         <div style={{ padding:'24px 24px 20px', display:'flex', alignItems:'flex-start', gap:16 }}>
           <div style={{ width:48,height:48,borderRadius:12,background:job.color,display:'grid',placeItems:'center',flexShrink:0 }}>
             <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke={job.accent} strokeWidth={2}><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
@@ -364,14 +365,14 @@ function JobCard({ job }) {
           <div style={{ flex:1 }}>
             <div style={{ display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:12,flexWrap:'wrap' }}>
               <div>
-                <h3 style={{ fontSize:17,fontWeight:800,color:'#FFFFFF',marginBottom:6 }}>{job.title}</h3>
+                <h3 style={{ fontSize:17,fontWeight:800,color:'var(--ink)',marginBottom:6 }}>{job.title}</h3>
                 <div style={{ display:'flex',gap:8,flexWrap:'wrap' }}>
                   <span style={{ fontSize:12,fontWeight:600,padding:'3px 10px',borderRadius:99,background:job.color,color:job.accent,border:`1px solid ${job.accent}40` }}>{job.dept}</span>
-                  <span style={{ fontSize:12,color:'#94A3B8',display:'flex',alignItems:'center',gap:4 }}>
+                  <span style={{ fontSize:12,color:'var(--copy)',display:'flex',alignItems:'center',gap:4 }}>
                     <svg viewBox="0 0 24 24" width={12} height={12} fill="none" stroke="currentColor" strokeWidth={2}><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
                     {job.location}
                   </span>
-                  <span style={{ fontSize:12,color:'#94A3B8',display:'flex',alignItems:'center',gap:4 }}>
+                  <span style={{ fontSize:12,color:'var(--copy)',display:'flex',alignItems:'center',gap:4 }}>
                     <svg viewBox="0 0 24 24" width={12} height={12} fill="none" stroke="currentColor" strokeWidth={2}><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
                     {job.type}
                   </span>
@@ -387,17 +388,17 @@ function JobCard({ job }) {
 
         {open && (
           <div style={{ padding:'0 24px 24px', borderTop:`1px solid rgba(255,255,255,0.08)` }}>
-            <p style={{ fontSize:14.5,color:'#94A3B8',lineHeight:1.7,margin:'20px 0 24px' }}>{job.about}</p>
+            <p style={{ fontSize:14.5,color:'var(--copy)',lineHeight:1.7,margin:'20px 0 24px' }}>{job.about}</p>
             <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:24,marginBottom:24 }}>
               {[['Responsibilities', job.responsibilities], ['Requirements', job.requirements]].map(([label, items]) => (
                 <div key={label}>
-                  <h4 style={{ fontSize:14,fontWeight:700,color:'#FFFFFF',marginBottom:12,display:'flex',alignItems:'center',gap:6 }}>
+                  <h4 style={{ fontSize:14,fontWeight:700,color:'var(--ink)',marginBottom:12,display:'flex',alignItems:'center',gap:6 }}>
                     <span style={{ width:6,height:6,borderRadius:'50%',background:job.accent,display:'inline-block' }} />
                     {label}
                   </h4>
                   <ul style={{ listStyle:'none',display:'flex',flexDirection:'column',gap:8,padding:0,margin:0 }}>
                     {items.map(r => (
-                      <li key={r} style={{ display:'flex',gap:8,fontSize:13.5,color:'#CBD5E1',lineHeight:1.5,alignItems:'flex-start' }}>
+                      <li key={r} style={{ display:'flex',gap:8,fontSize:13.5,color:'var(--copy)',lineHeight:1.5,alignItems:'flex-start' }}>
                         <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke={job.accent} strokeWidth={2.5} style={{ flexShrink:0,marginTop:2 }}><path d={CHECK}/></svg>
                         {r}
                       </li>
@@ -412,7 +413,7 @@ function JobCard({ job }) {
               <div style={{ fontSize:12,fontWeight:700,color:job.accent,letterSpacing:'.06em',textTransform:'uppercase',marginBottom:8 }}>What we offer</div>
               <div style={{ display:'flex',gap:8,flexWrap:'wrap' }}>
                 {job.perks.map(p => (
-                  <span key={p} style={{ fontSize:12.5,fontWeight:600,padding:'4px 12px',borderRadius:99,background:'rgba(10, 16, 28, 0.7)',color:'#FFFFFF',border:`1px solid ${job.accent}40` }}>{p}</span>
+                  <span key={p} style={{ fontSize:12.5,fontWeight:600,padding:'4px 12px',borderRadius:99,background:'white',color:'var(--ink)',border:`1px solid ${job.accent}40` }}>{p}</span>
                 ))}
               </div>
             </div>
@@ -471,7 +472,7 @@ export default function CareersPage() {
         .job-card-wrapper:hover {
           transform: translateY(-2px);
           border-color: rgba(56, 189, 248, 0.35) !important;
-          box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5) !important;
+          box-shadow:var(--lift);
         }
         #openings {
           scroll-margin-top: 110px;
@@ -480,19 +481,24 @@ export default function CareersPage() {
 
       <header className="page-hero" style={{ paddingTop: 'clamp(84px, 8vw, 108px)' }}>
         <div className="careers-container">
-          <nav className="crumb reveal-up in">
-            <a href="/">Home</a>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{width:14,height:14}}><path d={CHEV}/></svg>
-            <a href="/company/about">Company</a>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{width:14,height:14}}><path d={CHEV}/></svg>
-            <span className="cur">Careers</span>
-          </nav>
-          <span className="eyebrow reveal-up in" style={{marginTop:16,display:'block'}}>Join us</span>
-          <h1 className="reveal-up in">Help founders get this right.</h1>
-          <p className="lead reveal-up in">We're a Bengaluru-based team building the one-desk experience founders keep wishing existed. We're growing and looking for sharp, driven people who want to make a real difference.</p>
-          <div className="hero-cta reveal-up in">
-            <a href="#openings" className="btn btn-primary">View Open Roles →</a>
-            <a href="mailto:hr@launcherdesk.com" className="btn btn-outline-white">Email your profile</a>
+          <div className="topic-frame">
+            <div className="topic-copy">
+              <nav className="crumb reveal-up in">
+                <a href="/">Home</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{width:14,height:14}}><path d={CHEV}/></svg>
+                <a href="/company/about">Company</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{width:14,height:14}}><path d={CHEV}/></svg>
+                <span className="cur">Careers</span>
+              </nav>
+              <span className="eyebrow reveal-up in" style={{marginTop:16,display:'block'}}>Join us</span>
+              <h1 className="reveal-up in">Help founders get this right.</h1>
+              <p className="lead reveal-up in">We're a Bengaluru-based team building the one-desk experience founders keep wishing existed. We're growing and looking for sharp, driven people who want to make a real difference.</p>
+              <div className="hero-cta reveal-up in">
+                <a href="#openings" className="btn btn-primary">View Open Roles →</a>
+                <a href="mailto:hr@launcherdesk.com" className="btn btn-outline-white">Email your profile</a>
+              </div>
+            </div>
+            <TopicArt kind="profile" />
           </div>
         </div>
       </header>
@@ -510,25 +516,24 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="section" style={{ background: 'transparent', padding: '48px 0 80px' }}>
+      <section className="section" style={{ padding: '0 0 clamp(32px, 4vw, 56px)' }}>
         <div className="careers-container">
           <div className="final reveal-up">
             <h2>Don't see the right role?</h2>
             <p>Send us your profile anyway. We're always open to meeting sharp people — even before a specific role opens up.</p>
-            <div className="row" style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap', marginTop: 28 }}>
+            <div className="row">
               <a
                 href="mailto:hr@launcherdesk.com?subject=Open Application — LauncherDesk"
                 className="btn btn-primary"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 26px', borderRadius: 10, fontWeight: 700, fontSize: 14.5, textDecoration: 'none', boxShadow: '0 4px 18px rgba(33,150,243,.35)' }}
               >
                 <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2}><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                 Email your CV
               </a>
               <a
                 href="https://wa.me/918548854859?text=Hi, I'd like to explore career opportunities at LauncherDesk."
+                className="btn btn-wa"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 24px', borderRadius: 10, fontWeight: 700, fontSize: 14.5, background: '#25D366', color: '#FFFFFF', textDecoration: 'none', boxShadow: '0 4px 14px rgba(37,211,102,0.35)', transition: 'all .15s' }}
               >
                 <svg viewBox="0 0 32 32" width={18} height={18} fill="currentColor"><path d={WA_PATH}/></svg>
                 WhatsApp us

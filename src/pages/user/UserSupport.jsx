@@ -32,17 +32,17 @@ function NewTicketForm({ defaultSubject, defaultOrderId, onCreated, onCancel }) 
 
   return (
     <form onSubmit={submit} className="ud-card ud-pad" style={{ marginBottom: 20 }}>
-      <h2 style={{ fontSize: 15, fontWeight: 700, color: '#FFFFFF', marginBottom: 16 }}>Raise a new ticket</h2>
+      <h2 style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink)', marginBottom: 16 }}>Raise a new ticket</h2>
       <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: '#8A98AA', marginBottom: 6 }}>Subject</label>
       <input value={subject} onChange={e => setSubject(e.target.value)} placeholder="e.g. Question about my GST filing"
-        style={{ width: '100%', height: 42, borderRadius: 9, border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.05)', color: '#FFFFFF', padding: '0 14px', fontSize: 16, marginBottom: 14, outline: 'none', fontFamily: 'inherit' }} />
+        style={{ width: '100%', height: 42, borderRadius: 9, border: '1px solid var(--edge)', background: 'rgba(255,255,255,0.05)', color: 'var(--ink)', padding: '0 14px', fontSize: 16, marginBottom: 14, outline: 'none', fontFamily: 'inherit' }} />
       <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: '#8A98AA', marginBottom: 6 }}>Message</label>
       <textarea value={message} onChange={e => setMessage(e.target.value)} rows={4} placeholder="Describe your question or issue…"
-        style={{ width: '100%', borderRadius: 9, border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.05)', color: '#FFFFFF', padding: '10px 14px', fontSize: 16, marginBottom: 14, outline: 'none', fontFamily: 'inherit', resize: 'vertical' }} />
+        style={{ width: '100%', borderRadius: 9, border: '1px solid var(--edge)', background: 'rgba(255,255,255,0.05)', color: 'var(--ink)', padding: '10px 14px', fontSize: 16, marginBottom: 14, outline: 'none', fontFamily: 'inherit', resize: 'vertical' }} />
       {err && <p style={{ fontSize: 12.5, color: '#F87171', marginBottom: 12 }}>{err}</p>}
       <div className="ud-btn-row">
         <button type="submit" disabled={saving} style={{ height: 40, padding: '0 20px', borderRadius: 9, border: 'none', background: '#2F80FF', color: '#fff', fontWeight: 700, fontSize: 13.5, cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.7 : 1 }}>{saving ? 'Submitting…' : 'Submit Ticket'}</button>
-        <button type="button" onClick={onCancel} style={{ height: 40, padding: '0 20px', borderRadius: 9, border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.08)', color: '#FFFFFF', fontWeight: 700, fontSize: 13.5, cursor: 'pointer' }}>Cancel</button>
+        <button type="button" onClick={onCancel} style={{ height: 40, padding: '0 20px', borderRadius: 9, border: '1px solid var(--edge)', background: 'rgba(255,255,255,0.08)', color: 'var(--ink)', fontWeight: 700, fontSize: 13.5, cursor: 'pointer' }}>Cancel</button>
       </div>
     </form>
   )
@@ -67,15 +67,15 @@ function TicketThread({ ticketId, onBack }) {
     finally { setSending(false) }
   }
 
-  if (!ticket) return <div style={{ textAlign: 'center', padding: '60px 0', color: '#94A3B8' }}>Loading…</div>
+  if (!ticket) return <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--copy)' }}>Loading…</div>
   const cfg = STATUS_CFG[ticket.status] || STATUS_CFG.OPEN
 
   return (
     <div className="ud-card" style={{ overflow: 'hidden' }}>
-      <div className="ud-pad" style={{ paddingTop: 18, paddingBottom: 18, borderBottom: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+      <div className="ud-pad" style={{ paddingTop: 18, paddingBottom: 18, borderBottom: '1px solid var(--edge)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
         <div className="ud-break" style={{ minWidth: 0 }}>
           <button onClick={onBack} style={{ background: 'none', border: 'none', color: '#2F80FF', fontWeight: 600, fontSize: 12.5, cursor: 'pointer', fontFamily: 'inherit', padding: 0, marginBottom: 6 }}>← All tickets</button>
-          <h2 style={{ fontSize: 15, fontWeight: 700, color: '#FFFFFF' }}>{ticket.subject}</h2>
+          <h2 style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink)' }}>{ticket.subject}</h2>
           <div style={{ fontSize: 12, color: '#8A98AA', marginTop: 2 }}>Ticket ID: {ticket.ticketId}</div>
         </div>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 600, padding: '4px 12px', borderRadius: 99, background: cfg.bg, color: cfg.color }}>{cfg.label}</span>
@@ -87,7 +87,7 @@ function TicketThread({ ticketId, onBack }) {
               background: m.from === 'customer' ? '#1D6FE0' : '#F1F5F9', color: m.from === 'customer' ? '#fff' : '#1A2F4E',
               borderRadius: 12, padding: '10px 14px', fontSize: 13.5, lineHeight: 1.5,
             }}>{m.body}</div>
-            <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 4, textAlign: m.from === 'customer' ? 'right' : 'left' }}>{m.author || (m.from === 'customer' ? 'You' : 'LauncherDesk Support')} · {fmt(m.createdAt)}</div>
+            <div style={{ fontSize: 11, color: 'var(--copy)', marginTop: 4, textAlign: m.from === 'customer' ? 'right' : 'left' }}>{m.author || (m.from === 'customer' ? 'You' : 'LauncherDesk Support')} · {fmt(m.createdAt)}</div>
           </div>
         ))}
       </div>
@@ -97,7 +97,7 @@ function TicketThread({ ticketId, onBack }) {
           <button type="submit" disabled={sending || !reply.trim()} style={{ height: 42, padding: '0 20px', borderRadius: 9, border: 'none', background: '#1D6FE0', color: '#fff', fontWeight: 700, fontSize: 13, cursor: sending ? 'default' : 'pointer', opacity: sending ? 0.7 : 1 }}>Send</button>
         </form>
       ) : (
-        <div style={{ padding: '14px 22px', borderTop: '1px solid #F1F5F9', fontSize: 12.5, color: '#94A3B8', textAlign: 'center' }}>This ticket is {ticket.status.toLowerCase()}.</div>
+        <div style={{ padding: '14px 22px', borderTop: '1px solid #F1F5F9', fontSize: 12.5, color: 'var(--copy)', textAlign: 'center' }}>This ticket is {ticket.status.toLowerCase()}.</div>
       )}
       {err && <p style={{ fontSize: 12, color: '#DC2626', padding: '0 22px 14px' }}>{err}</p>}
     </div>
@@ -147,7 +147,7 @@ export default function UserSupport() {
         ) : tickets.length === 0 ? (
           <div style={{ padding: '56px 24px', textAlign: 'center' }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>🎫</div>
-            <h3 style={{ fontSize: 16, fontWeight: 700, color: '#FFFFFF', marginBottom: 8 }}>No tickets yet</h3>
+            <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--ink)', marginBottom: 8 }}>No tickets yet</h3>
             <p style={{ fontSize: 14, color: '#8A98AA' }}>Have a question about an order or payment? Raise a ticket and we'll reply by email.</p>
           </div>
         ) : (
@@ -156,11 +156,11 @@ export default function UserSupport() {
             return (
               <button key={t.ticketId} onClick={() => setOpenTicket(t.ticketId)} style={{
                 width: '100%', textAlign: 'left', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
-                padding: '16px 20px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', background: 'none', border: 'none', borderBottomWidth: 1,
+                padding: '16px 20px', borderBottom: '1px solid var(--edge)', background: 'none', border: 'none', borderBottomWidth: 1,
                 borderBottomStyle: 'solid', borderBottomColor: 'rgba(255, 255, 255, 0.08)', cursor: 'pointer', fontFamily: 'inherit',
               }}>
                 <div className="ud-break" style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: '#FFFFFF', lineHeight: 1.4 }}>{t.subject}</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--ink)', lineHeight: 1.4 }}>{t.subject}</div>
                   <div style={{ fontSize: 12, color: '#8A98AA', marginTop: 2 }}>{t.ticketId} · Updated {fmt(t.updatedAt)}</div>
                 </div>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11, fontWeight: 600, padding: '3px 10px', borderRadius: 99, background: cfg.bg, color: cfg.color, flexShrink: 0 }}>{cfg.label}</span>

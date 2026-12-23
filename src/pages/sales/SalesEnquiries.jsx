@@ -108,7 +108,7 @@ export default function SalesEnquiries() {
           {key:'quote',label:'Quote Requests',color:'#7C3AED'},
         ].map(s => (
           <button key={s.key} onClick={()=>{setSource(s.key);setPage(1)}}
-            style={{padding:'7px 14px',borderRadius:8,border:'1.5px solid',borderColor:source===s.key?s.color:'#E2E8F0',background:source===s.key?`${s.color}10`:'#fff',color:source===s.key?s.color:'#64748B',fontSize:13,fontWeight:600,cursor:'pointer',fontFamily:'inherit',transition:'all .15s'}}>
+            style={{padding:'7px 14px',borderRadius:8,border:'1.5px solid',borderColor:source===s.key?s.color:'var(--ink)',background:source===s.key?`${s.color}10`:'#fff',color:source===s.key?s.color:'#64748B',fontSize:13,fontWeight:600,cursor:'pointer',fontFamily:'inherit',transition:'all .15s'}}>
             {s.label}
           </button>
         ))}
@@ -133,9 +133,9 @@ export default function SalesEnquiries() {
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan={8} style={{padding:'48px',textAlign:'center',color:'#94A3B8'}}>Loading enquiries…</td></tr>
+                <tr><td colSpan={8} style={{padding:'48px',textAlign:'center',color:'var(--copy)'}}>Loading enquiries…</td></tr>
               ) : data.length === 0 ? (
-                <tr><td colSpan={8} style={{padding:'48px',textAlign:'center',color:'#94A3B8'}}>No enquiries found</td></tr>
+                <tr><td colSpan={8} style={{padding:'48px',textAlign:'center',color:'var(--copy)'}}>No enquiries found</td></tr>
               ) : data.map(item => (
                 <tr key={`${item.sourceTag}-${item._id}`} style={{borderTop:'1px solid #F1F5F9',transition:'background .1s',cursor:'pointer'}}
                   onMouseEnter={e=>e.currentTarget.style.background='#FAFBFF'}
@@ -143,7 +143,7 @@ export default function SalesEnquiries() {
                   <td style={{padding:'11px 14px'}}><SourceBadge tag={item.sourceTag}/></td>
                   <td style={{padding:'11px 14px'}}>
                     <div style={{fontWeight:600,fontSize:13.5,color:'#0A2540'}}>{item.name}</div>
-                    <div style={{fontSize:11.5,color:'#94A3B8'}}>{item.email}</div>
+                    <div style={{fontSize:11.5,color:'var(--copy)'}}>{item.email}</div>
                   </td>
                   <td style={{padding:'11px 14px'}}>
                     <a href={`tel:${item.mobile}`} style={{fontSize:13,fontWeight:600,color:'#3B5BDB',textDecoration:'none'}}>{item.mobile||'—'}</a>
@@ -153,7 +153,7 @@ export default function SalesEnquiries() {
                   </td>
                   <td style={{padding:'11px 14px',fontSize:12.5,color:'#475569'}}>{item.state||'—'}</td>
                   <td style={{padding:'11px 14px'}}><StatusBadge status={item.status}/></td>
-                  <td style={{padding:'11px 14px',fontSize:12,color:'#94A3B8',whiteSpace:'nowrap'}}>{fmt(item.createdAt)}</td>
+                  <td style={{padding:'11px 14px',fontSize:12,color:'var(--copy)',whiteSpace:'nowrap'}}>{fmt(item.createdAt)}</td>
                   <td style={{padding:'11px 14px'}}>
                     <div style={{display:'flex',gap:6,flexWrap:'nowrap'}}>
                       <button onClick={()=>open(item)}
@@ -221,7 +221,7 @@ export default function SalesEnquiries() {
                   ['Date', fmt(selected.createdAt)],
                 ].map(([k,v])=>(
                   <div key={k}>
-                    <div style={{fontSize:10.5,fontWeight:700,color:'#94A3B8',marginBottom:2,textTransform:'uppercase'}}>{k}</div>
+                    <div style={{fontSize:10.5,fontWeight:700,color:'var(--copy)',marginBottom:2,textTransform:'uppercase'}}>{k}</div>
                     <div style={{fontSize:13,fontWeight:600,color:'#0A2540'}}>{v}</div>
                   </div>
                 ))}

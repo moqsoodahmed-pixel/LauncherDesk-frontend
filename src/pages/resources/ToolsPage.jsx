@@ -1,3 +1,4 @@
+import TopicArt from '../../components/TopicArt'
 const CHEV = 'm9 18 6-6-6-6'
 
 export default function ToolsPage() {
@@ -5,14 +6,19 @@ export default function ToolsPage() {
     <>
       <header className="page-hero">
         <div className="wrap">
-          <nav className="crumb reveal-up in">
-            <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
-            <a href="/resources">Resources</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
-            <span className="cur">Tools</span>
-          </nav>
-          <span className="eyebrow reveal-up in" style={{marginTop:16,display:'block'}}>Resources / Tools</span>
-          <h1 className="reveal-up in">Free tools for founders</h1>
-          <p className="lead reveal-up in">The fastest tool we have today is the Service Finder — a few questions in, a full roadmap out.</p>
+          <div className="topic-frame">
+            <div className="topic-copy">
+              <nav className="crumb reveal-up in">
+                <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
+                <a href="/resources">Resources</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
+                <span className="cur">Tools</span>
+              </nav>
+              <span className="eyebrow reveal-up in" style={{marginTop:16,display:'block'}}>Resources / Tools</span>
+              <h1 className="reveal-up in">Free tools for founders</h1>
+              <p className="lead reveal-up in">The fastest tool we have today is the Service Finder — a few questions in, a full roadmap out.</p>
+            </div>
+            <TopicArt kind="tech" />
+          </div>
         </div>
       </header>
 

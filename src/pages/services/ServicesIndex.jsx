@@ -1,55 +1,68 @@
-import { useEffect, useState } from 'react'
+import ServiceObject from '../../components/ServiceObject'
+import TopicArt from '../../components/TopicArt'
+import { useState } from 'react'
 
 const ARROW = 'M5 12h14M13 6l6 6-6 6'
 const WA = 'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z'
 const SHIELD = 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'
 
-const CATEGORIES = [
-  { keywords: 'private limited llp opc partnership startup incorporation', href: '/services/private-limited-company-registration', icon: 'M3 21h18M6 21V7l6-4 6 4v14M10 9h4M10 13h4', title: 'Start your business', desc: 'Private Limited, LLP, OPC, Partnership, Startup India.' },
-  { keywords: 'gst msme fssai iec dsc licence registration', href: '/services/gst-registration', icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6', title: 'Registrations & licences', desc: 'GST, MSME/Udyam, FSSAI, Import-Export Code, DSC.' },
-  { keywords: 'roc compliance annual filing income tax returns', href: '/services/roc-compliance', icon: 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11', title: 'Compliance', desc: 'ROC filing, GST returns, income tax, annual compliance.' },
-  { keywords: 'trademark copyright patent ip legal agreements', href: '/services/trademark-registration', icon: SHIELD, title: 'Legal & IP', desc: 'Trademark, copyright, patent, agreements, IP protection.' },
-  { keywords: 'accounting bookkeeping payroll tds pf esi', href: '/services/accounting', icon: 'M4 21V10M10 21V4M16 21v-8M22 21H2', title: 'Accounting & payroll', desc: 'Bookkeeping, accounting, payroll, TDS, PF/ESI.' },
-  { keywords: 'website crm automation marketing branding growth funding advisory', href: '/services/business-automation', icon: 'M3 3v18h18M7 14l4-4 3 3 5-6', title: 'Growth & funding', desc: 'Website, CRM, automation, marketing, funding readiness.' },
-]
-
-const ALL_SERVICES = [
-  // START
-  { href: '/services/private-limited-company-registration', title: 'Private Limited Company', startingPrice: 'Starting at ₹4,999', desc: 'The startup standard for limited liability and fundraising.' },
-  { href: '/services/llp-registration', title: 'LLP Registration', startingPrice: 'Starting at ₹4,500', desc: 'Partner-owned firm with lower compliance overhead.' },
-  { href: '/services/opc-registration', title: 'OPC Registration', startingPrice: 'Starting at ₹4,999', desc: 'Right-sized structure for a solo founder.' },
-  { href: '/services/partnership-registration', title: 'Partnership Firm', startingPrice: 'Starting at ₹2,999', desc: 'Simple shared-ownership registration.' },
-  { href: '/services/gst-registration', title: 'GST Registration', startingPrice: 'Starting at ₹1,999', desc: 'Registration and ongoing return filing.' },
-  { href: '/services/msme-registration', title: 'MSME / Udyam', startingPrice: 'Starting at ₹499', desc: 'Unlock government benefits and easier credit.' },
-  { href: '/services/fssai-registration', title: 'FSSAI Registration', desc: 'Mandatory licence for any food business.' },
-  { href: '/services/trademark-registration', title: 'Trademark Registration', startingPrice: 'Starting at ₹1,999', desc: 'Protect your brand name and logo.' },
-  { href: '/services/startup-india-dpiit', title: 'Startup India / DPIIT', desc: 'Tax benefits and government scheme access.' },
-  { href: '/services/iso-certification', title: 'ISO Certification', desc: 'Quality and security certifications for your business.' },
-  // BUILD
-  { href: '/services/website-development', title: 'Website Development', startingPrice: 'Starting at ₹9,999', desc: 'Mobile-first professional websites for businesses.' },
-  { href: '/services/ecommerce-website', title: 'E-Commerce Website', desc: 'Online store with payment gateway and catalogue.' },
-  { href: '/services/branding-logo-design', title: 'Branding & Logo Design', desc: 'Logo, colour palette, typography and brand guide.' },
-  { href: '/services/business-email-hosting', title: 'Business Email & Hosting', desc: 'Professional email and reliable website hosting.' },
-  { href: '/services/software-saas-development', title: 'Software & SaaS Development', desc: 'Custom software, web apps and SaaS products.' },
-  { href: '/services/mobile-app-development', title: 'Mobile App Development', desc: 'iOS and Android applications for your business.' },
-  { href: '/services/business-automation', title: 'Business Automation', startingPrice: 'Starting at ₹4,999', desc: 'CRM, workflows and automation that scale with you.' },
-  // MANAGE
-  { href: '/services/accounting', title: 'Accounting & Bookkeeping', desc: 'Monthly bookkeeping and financial statements.' },
-  { href: '/services/gst-registration', title: 'GST Filing & Returns', desc: 'GSTR-1, GSTR-3B, annual returns, filed on time.' },
-  { href: '/services/income-tax-filing', title: 'Income Tax Filing', desc: 'CA-reviewed ITR for companies and LLPs.' },
-  { href: '/services/roc-compliance', title: 'ROC / Annual Compliance', desc: 'Annual filings that keep you penalty-free.' },
-  { href: '/services/payroll', title: 'Payroll Management', desc: 'Salary processing, TDS, PF/ESI compliance.' },
-  { href: '/services/legal-document-support', title: 'Legal Document Support', desc: 'Agreements, NDAs and contracts for your business.' },
-  // GROW
-  { href: '/services/digital-marketing', title: 'SEO & Performance Marketing', desc: 'Organic growth, keyword strategy and content.' },
-  { href: '/services/social-media-management', title: 'Social Media Management', desc: 'Instagram, LinkedIn, Facebook content and posting.' },
-  { href: '/services/whatsapp-business-api', title: 'WhatsApp Business API', startingPrice: 'Starting at ₹2,499', desc: 'Bulk messaging, automation and CRM integration.' },
-  { href: '/services/crm-setup-lead-management', title: 'CRM Setup & Lead Management', desc: 'Pipeline management so no lead falls through.' },
-  { href: '/services/google-ads-paid-marketing', title: 'Google Ads & Paid Marketing', desc: 'Managed campaigns that generate real leads.' },
-  // EXPAND
-  { href: '/services/uae-business-setup', title: 'UAE Business Setup', desc: 'Free zone or mainland company in the UAE.' },
-  { href: '/services/fundraising-documentation', title: 'Fundraising Documentation', desc: 'Pitch deck, projections and investor data room.' },
-  { href: '/services/business-consulting', title: 'Business Consulting', desc: 'Strategic review and actionable growth plan.' },
+const STAGES = [
+  {
+    name: 'Start', art: 'formation',
+    services: [
+      { href: '/services/private-limited-company-registration', title: 'Private Limited Company', startingPrice: 'Starting at ₹4,999', desc: 'The startup standard for limited liability and fundraising.' },
+      { href: '/services/llp-registration', title: 'LLP Registration', startingPrice: 'Starting at ₹4,500', desc: 'Partner-owned firm with lower compliance overhead.' },
+      { href: '/services/opc-registration', title: 'OPC Registration', startingPrice: 'Starting at ₹4,999', desc: 'Right-sized structure for a solo founder.' },
+      { href: '/services/partnership-registration', title: 'Partnership Firm', startingPrice: 'Starting at ₹2,999', desc: 'Simple shared-ownership registration.' },
+      { href: '/services/gst-registration', title: 'GST Registration', startingPrice: 'Starting at ₹1,999', desc: 'Registration and ongoing return filing.' },
+      { href: '/services/msme-registration', title: 'MSME / Udyam', startingPrice: 'Starting at ₹499', desc: 'Unlock government benefits and easier credit.' },
+      { href: '/services/fssai-registration', title: 'FSSAI Registration', desc: 'Mandatory licence for any food business.' },
+      { href: '/services/trademark-registration', title: 'Trademark Registration', startingPrice: 'Starting at ₹1,999', desc: 'Protect your brand name and logo.' },
+      { href: '/services/startup-india-dpiit', title: 'Startup India / DPIIT', desc: 'Tax benefits and government scheme access.' },
+      { href: '/services/iso-certification', title: 'ISO Certification', desc: 'Quality and security certifications for your business.' },
+    ],
+  },
+  {
+    name: 'Build', art: 'tech',
+    services: [
+      { href: '/services/website-development', title: 'Website Development', startingPrice: 'Starting at ₹9,999', desc: 'Mobile-first professional websites for businesses.' },
+      { href: '/services/ecommerce-website', title: 'E-Commerce Website', desc: 'Online store with payment gateway and catalogue.' },
+      { href: '/services/branding-logo-design', title: 'Branding & Logo Design', desc: 'Logo, colour palette, typography and brand guide.' },
+      { href: '/services/business-email-hosting', title: 'Business Email & Hosting', desc: 'Professional email and reliable website hosting.' },
+      { href: '/services/software-saas-development', title: 'Software & SaaS Development', desc: 'Custom software, web apps and SaaS products.' },
+      { href: '/services/mobile-app-development', title: 'Mobile App Development', desc: 'iOS and Android applications for your business.' },
+      { href: '/services/business-automation', title: 'Business Automation', startingPrice: 'Starting at ₹4,999', desc: 'CRM, workflows and automation that scale with you.' },
+    ],
+  },
+  {
+    name: 'Manage', art: 'finance',
+    services: [
+      { href: '/services/accounting', title: 'Accounting & Bookkeeping', desc: 'Monthly bookkeeping and financial statements.' },
+      { href: '/services/gst-registration', title: 'GST Filing & Returns', desc: 'GSTR-1, GSTR-3B, annual returns, filed on time.' },
+      { href: '/services/income-tax-filing', title: 'Income Tax Filing', desc: 'CA-reviewed ITR for companies and LLPs.' },
+      { href: '/services/roc-compliance', title: 'ROC / Annual Compliance', desc: 'Annual filings that keep you penalty-free.' },
+      { href: '/services/payroll', title: 'Payroll Management', desc: 'Salary processing, TDS, PF/ESI compliance.' },
+      { href: '/services/legal-document-support', title: 'Legal Document Support', desc: 'Agreements, NDAs and contracts for your business.' },
+    ],
+  },
+  {
+    name: 'Grow', art: 'licence',
+    services: [
+      { href: '/services/digital-marketing', title: 'SEO & Performance Marketing', desc: 'Organic growth, keyword strategy and content.' },
+      { href: '/services/social-media-management', title: 'Social Media Management', desc: 'Instagram, LinkedIn, Facebook content and posting.' },
+      { href: '/services/whatsapp-business-api', title: 'WhatsApp Business API', startingPrice: 'Starting at ₹2,499', desc: 'Bulk messaging, automation and CRM integration.' },
+      { href: '/services/crm-setup-lead-management', title: 'CRM Setup & Lead Management', desc: 'Pipeline management so no lead falls through.' },
+      { href: '/services/google-ads-paid-marketing', title: 'Google Ads & Paid Marketing', desc: 'Managed campaigns that generate real leads.' },
+    ],
+  },
+  {
+    name: 'Expand', art: 'address',
+    services: [
+      { href: '/services/uae-business-setup', title: 'UAE Business Setup', desc: 'Free zone or mainland company in the UAE.' },
+      { href: '/services/fundraising-documentation', title: 'Fundraising Documentation', desc: 'Pitch deck, projections and investor data room.' },
+      { href: '/services/business-consulting', title: 'Business Consulting', desc: 'Strategic review and actionable growth plan.' },
+    ],
+  },
 ]
 
 // Change 2: removed Retail/Shop & Food/Restaurant; step 2 = text input for state
@@ -220,54 +233,44 @@ function ServiceFinder() {
 }
 
 export default function ServicesIndex() {
-  /* Search */
-  useEffect(() => {
-    const s = document.getElementById('svcSearch')
-    const list = document.getElementById('svcList')
-    const allList = document.getElementById('allSvcList')
-    const noRes = document.getElementById('noRes')
-    if (!s) return
-    const handler = () => {
-      const q = s.value.toLowerCase().trim()
-      let shown = 0
-      list?.querySelectorAll('[data-svc]').forEach(c => {
-        const m = q === '' || c.dataset.svc.includes(q) || c.textContent.toLowerCase().includes(q)
-        c.style.display = m ? '' : 'none'
-        if (m) shown++
-      })
-      if (allList) {
-        allList.querySelectorAll('[data-allsvc]').forEach(c => {
-          const m = q === '' || c.dataset.allsvc.includes(q) || c.textContent.toLowerCase().includes(q)
-          c.style.display = m ? '' : 'none'
-          if (m) shown++
-        })
-      }
-      noRes.style.display = shown ? 'none' : 'block'
-    }
-    s.addEventListener('input', handler)
-    return () => s.removeEventListener('input', handler)
-  }, [])
+  const [search, setSearch] = useState('')
+  const query = search.trim().toLowerCase()
+  const groups = STAGES.map(stage => ({
+    ...stage,
+    services: stage.services.filter(service =>
+      [service.title, service.desc, service.startingPrice, 'View'].join(' ').toLowerCase().includes(query)
+    ),
+  })).filter(stage => stage.services.length)
 
   return (
     <>
       {/* Hero */}
       <header className="page-hero">
         <div className="wrap">
-          <nav className="crumb reveal-up in">
-            <a href="/">Home</a>
-            <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg>
-            <span className="cur">Services</span>
-          </nav>
-          <span className="eyebrow reveal-up in" style={{ marginTop: 16, display: 'block' }}>Service catalog</span>
-          <h1 className="reveal-up in">Business solutions for every stage.</h1>
-          <p className="lead reveal-up in">Whether you're registering your first company or scaling your tenth, find, arrange and coordinate the services your business needs, at every stage.</p>
-          <div className="reveal-up in" style={{ marginTop: 24, maxWidth: 520, position: 'relative' }}>
-            <input
-              id="svcSearch"
-              type="text"
-              placeholder="Search services, for example GST, trademark, payroll..."
-              style={{ width: '100%', border: '1px solid var(--line)', borderRadius: 12, padding: '13px 16px', fontFamily: 'var(--font-body)', fontSize: 15, background: 'rgba(18, 30, 48, 0.72)', color: '#FFFFFF', boxShadow: 'var(--sh-sm)', outline: 'none' }}
-            />
+          <div className="topic-frame">
+            <div className="topic-copy">
+              <nav className="crumb reveal-up in">
+                <a href="/">Home</a>
+                <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg>
+                <span className="cur">Services</span>
+              </nav>
+              <span className="eyebrow reveal-up in" style={{ marginTop: 16, display: 'block' }}>Service catalog</span>
+              <h1 className="reveal-up in">Business solutions for every stage.</h1>
+              <p className="lead reveal-up in">Whether you're registering your first company or scaling your tenth, find, arrange and coordinate the services your business needs, at every stage.</p>
+              <div className="reveal-up in" style={{ marginTop: 24, maxWidth: 520, position: 'relative' }}>
+                <input
+                  id="svcSearch"
+                  aria-label="Search services"
+                  aria-controls="allSvcList"
+                  value={search}
+                  onChange={event => setSearch(event.target.value)}
+                  type="text"
+                  placeholder="Search services, for example GST, trademark, payroll..."
+                  style={{ width: '100%', border: '1px solid var(--line)', borderRadius: 12, padding: '13px 16px', fontFamily: 'var(--font-body)', fontSize: 15, background: 'white', color: 'var(--ink)', boxShadow: 'var(--sh-sm)', outline: 'none' }}
+                />
+              </div>
+            </div>
+            <TopicArt kind="network" />
           </div>
         </div>
       </header>
@@ -280,19 +283,28 @@ export default function ServicesIndex() {
             <span className="eyebrow">All services</span>
             <h2 style={{ fontSize: 'clamp(24px,3vw,34px)' }}>Browse every service</h2>
           </div>
-          <div className="grid-3" id="allSvcList" style={{ marginTop: 28 }}>
-            {ALL_SERVICES.map((svc, i) => (
-              <a key={`${svc.href}-${i}`} className="card reveal-up" data-allsvc={`${svc.title.toLowerCase()} ${svc.desc.toLowerCase()}`} href={svc.href}>
-                {svc.startingPrice && (
-                  <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: '#38BDF8', background: 'rgba(30, 111, 251, 0.16)', border: '1px solid rgba(56, 189, 248, 0.3)', borderRadius: 999, padding: '2px 8px', marginBottom: 10, width: 'fit-content' }}>
-                    {svc.startingPrice}
-                  </span>
-                )}
-                <h3>{svc.title}</h3>
-                <p>{svc.desc}</p>
-                <span className="arrow">View</span>
-              </a>
+          <div id="allSvcList" className="catalogue">
+            {groups.map(group => (
+              <section key={group.name} className="catalogue-group">
+                <div className="catalogue-cover">
+                  <ServiceObject type={group.art} />
+                  <h3>{group.name}</h3>
+                </div>
+                <div className="catalogue-items">
+                  {group.services.map(svc => (
+                    <a key={svc.title} href={svc.href}>
+                      <strong>{svc.title}</strong>
+                      <span>{svc.desc}</span>
+                      <small>{svc.startingPrice}</small>
+                      <b>View <span aria-hidden="true">→</span></b>
+                    </a>
+                  ))}
+                </div>
+              </section>
             ))}
+            {!groups.length && (
+              <p role="status">No matching services. <button type="button" className="btn btn-soft" onClick={() => setSearch('')}>Clear search</button></p>
+            )}
           </div>
         </div>
       </section>

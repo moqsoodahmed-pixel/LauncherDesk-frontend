@@ -1,8 +1,11 @@
+import { motionPreference } from './motionPreference'
+import useDialogFocus from './useDialogFocus'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useUserAuth } from '../context/UserAuthContext'
 import logoImg from '../assets/launcherdesk-logo-transparent.png'
-import snehaImg from '../assets/sneha-ai.png'
+import avatar from '../assets/sneha-avatar.webp'
+import originalAvatar from '../assets/sneha-ai.png'
 import { initState, currentOptions, currentPrompt, handleOption, handleText, buildLeadPayload, menuIntro } from '../lib/flowEngine'
 import { API_BASE as CONTACT_BASE } from '../config/api'
 
@@ -26,8 +29,11 @@ const WA_QUICK_REPLIES = [
 export default function AIAssistant() {
   const { isLoggedIn, user, token, logout } = useUserAuth()
   const location = useLocation()
+  const snehaImg = location.pathname === '/' ? originalAvatar : avatar
   const [aiOpen, setAiOpen] = useState(false)
   const [waOpen, setWaOpen] = useState(false)
+  const aiPanel = useDialogFocus(aiOpen, () => setAiOpen(false))
+  const waPanel = useDialogFocus(waOpen, () => setWaOpen(false))
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
@@ -40,18 +46,26 @@ export default function AIAssistant() {
   const [activeSubSec, setActiveSubSec] = useState('inc')
   const [launcherExpanded, setLauncherExpanded] = useState(false)
   const [isColliding, setIsColliding] = useState(false)
+  const [reduceMotion, setReduceMotion] = useState(() => document.documentElement.hasAttribute('data-reduce-motion'))
   const [footerInView, setFooterInView] = useState(false)
 
   const bodyRef = useRef(null)
   const inputRef = useRef(null)
   const launchedRef = useRef(false)
   const launcherRef = useRef(null)
+  const openedByKeyboard = useRef(false)
 
   const scrimOn = aiOpen || drawerOpen || waOpen
 
   // Close collapsible launcher on outside click or Escape key
   useEffect(() => {
     if (!launcherExpanded) return
+    const trigger = launcherRef.current?.querySelector('.fab-launcher-trigger')
+    const frame = requestAnimationFrame(() => {
+      if (openedByKeyboard.current) {
+        launcherRef.current?.querySelector('[role="menuitem"]')?.focus({ preventScroll: true })
+      }
+    })
     const onPointerDown = (e) => {
       if (launcherRef.current && !launcherRef.current.contains(e.target)) {
         setLauncherExpanded(false)
@@ -59,12 +73,14 @@ export default function AIAssistant() {
     }
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
+        trigger?.focus({ preventScroll: true })
         setLauncherExpanded(false)
       }
     }
     window.addEventListener('pointerdown', onPointerDown)
     window.addEventListener('keydown', onKeyDown)
     return () => {
+      cancelAnimationFrame(frame)
       window.removeEventListener('pointerdown', onPointerDown)
       window.removeEventListener('keydown', onKeyDown)
     }
@@ -75,7 +91,7 @@ export default function AIAssistant() {
     if (typeof window === 'undefined' || !window.IntersectionObserver) return
 
     const collisionSelectors = ['.hp-stats', '.hp-cta-section', '.final-cta', '.hp-cta-btns']
-    const footerSelectors = ['footer', '.site-footer']
+    const footerSelectors = ['[data-site-footer]']
 
     const collisionElements = collisionSelectors.flatMap(sel => Array.from(document.querySelectorAll(sel)))
     const footerElements = footerSelectors.flatMap(sel => Array.from(document.querySelectorAll(sel)))
@@ -104,7 +120,7 @@ export default function AIAssistant() {
         const anyInView = entries.some(entry => entry.isIntersecting)
         setFooterInView(anyInView)
       },
-      { rootMargin: '0px 0px -20px 0px', threshold: 0 }
+      { rootMargin: '0px', threshold: 0 }
     )
 
     collisionElements.forEach(el => collisionObserver.observe(el))
@@ -430,7 +446,6 @@ export default function AIAssistant() {
           >
             <span className="fab-dock-item-icon fab-dock-item-icon--ai">
               <img src={snehaImg} alt="Sneha" className="fab-dock-item-av" />
-              <span className="fab-dock-item-dot" />
             </span>
             <div className="fab-dock-item-text">
               <span className="fab-dock-item-title">Ask Sneha AI</span>
@@ -475,20 +490,31 @@ export default function AIAssistant() {
               <span className="fab-dock-item-sub">Join LauncherDesk network</span>
             </div>
           </Link>
+          <button type="button" role="menuitemcheckbox" aria-checked={reduceMotion}
+            className="fab-dock-menu-item" tabIndex={launcherExpanded ? 0 : -1}
+            onClick={() => {
+              motionPreference.set(!reduceMotion)
+              setReduceMotion(!reduceMotion)
+            }}>
+            <span className="fab-dock-item-title">Reduce motion</span>
+            <span className="fab-dock-item-sub">{reduceMotion ? 'On' : 'Off'}</span>
+          </button>
         </div>
 
         {/* Collapsed Trigger Button: Single 52px Circular Launcher FAB */}
         <button
           type="button"
           className={`fab-launcher-trigger${launcherExpanded ? ' fab-launcher-trigger--active' : ''}`}
-          onClick={() => setLauncherExpanded(prev => !prev)}
+          onClick={event => {
+            openedByKeyboard.current = event.detail === 0
+            setLauncherExpanded(prev => !prev)
+          }}
           aria-expanded={launcherExpanded}
-          aria-label={launcherExpanded ? 'Close LauncherDesk support options' : 'Open LauncherDesk quick support options'}
-          title={launcherExpanded ? 'Close' : 'LauncherDesk Quick Support'}
+          aria-label={launcherExpanded ? 'Close LauncherDesk support options' : 'Open LauncherDesk quick support options and motion settings'}
+          title={launcherExpanded ? 'Close' : 'Quick support and motion settings'}
         >
           <div className="fab-launcher-avatar-wrap">
             <img src={snehaImg} alt="" className="fab-launcher-avatar" />
-            <span className="fab-launcher-pulse-dot" />
           </div>
           <div className="fab-launcher-icon-wrap" aria-hidden="true">
             {launcherExpanded ? (
@@ -505,7 +531,7 @@ export default function AIAssistant() {
       </div>
 
       {/* ── WhatsApp Support Widget (Matching Screenshot) ── */}
-      <div className={`wa-widget${waOpen ? ' open' : ''}`} id="waWidget" role="dialog" aria-modal="true" aria-label="LauncherDesk WhatsApp Support">
+      <div className={`wa-widget${waOpen ? ' open' : ''}`} ref={waPanel} inert={!waOpen} id="waWidget" role="dialog" aria-modal="true" aria-label="LauncherDesk WhatsApp Support">
         <div className="wa-widget-head">
           <div className="wa-widget-head-left">
             <div className="wa-widget-logo-badge">
@@ -567,7 +593,7 @@ export default function AIAssistant() {
         </div>
       </div>
 
-      <div className={`assistant${aiOpen ? ' open' : ''}`} id="assistant" role="dialog" aria-modal="true" aria-label="Chat with Sneha, LauncherDesk virtual assistant">
+      <div className={`assistant${aiOpen ? ' open' : ''}`} ref={aiPanel} inert={!aiOpen} id="assistant" role="dialog" aria-modal="true" aria-label="Chat with Sneha, LauncherDesk virtual assistant">
         <div className="as-head">
           <span className="av">
             <img className="av-img" src={snehaImg} alt="Sneha" />
@@ -689,7 +715,7 @@ export default function AIAssistant() {
       <button
         type="button"
         className={`scroll-top-btn${showScrollTop && !scrimOn ? ' visible' : ''}${footerInView ? ' scroll-top-btn--lift' : ''}`}
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onClick={() => window.scrollTo({ top: 0, behavior: motionPreference.matches ? 'instant' : 'smooth' })}
         aria-label="Scroll to top"
         title="Scroll to top"
       >

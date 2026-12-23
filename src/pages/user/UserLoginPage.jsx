@@ -47,15 +47,15 @@ const S = `
   bottom: 12%; right: 10%; pointer-events: none; filter: blur(50px);
 }
 .ul-card {
-  background: rgba(18, 26, 44, 0.78);
+  background: white;
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 1px solid var(--edge);
   border-radius: 24px;
   width: 100%;
   max-width: 460px;
   padding: 40px 36px;
-  box-shadow: 0 32px 80px -16px rgba(0,0,0,.75), 0 0 32px rgba(30,111,251,0.18);
+  box-shadow:var(--lift);
   position: relative;
   z-index: 2;
   animation: cardFadeUp .3s cubic-bezier(.16,1,.3,1);
@@ -66,23 +66,23 @@ const S = `
 }
 .ul-tabs {
   display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 4px; margin-bottom: 24px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid var(--edge); border-radius: 12px; padding: 4px; margin-bottom: 24px;
 }
 .ul-tab {
   padding: 10px; border: none; border-radius: 9px; font-family: inherit;
   font-size: 13.5px; font-weight: 700; cursor: pointer;
-  transition: all .18s cubic-bezier(.2,.7,.3,1); background: transparent; color: #94A3B8;
+  transition: all .18s cubic-bezier(.2,.7,.3,1); background: transparent; color: var(--copy);
 }
-.ul-tab.active { background: rgba(30, 111, 251, 0.22); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.3); box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.ul-tab.active { background: rgba(30, 111, 251, 0.22); color: var(--action); border: 1px solid rgba(56, 189, 248, 0.3); box-shadow:var(--lift); }
 .ul-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
 .ul-field label {
-  font-size: 11.5px; font-weight: 800; color: #CBD5E1;
+  font-size: 11.5px; font-weight: 800; color: var(--copy);
   text-transform: uppercase; letter-spacing: .06em;
   display: flex; align-items: center; flex-wrap: wrap;
 }
 .ul-field input {
-  border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 11px; padding: 0 16px;
-  height: 48px; font-size: 14.5px; color: #F8FAFC; outline: none;
+  border: 1px solid var(--edge); border-radius: 11px; padding: 0 16px;
+  height: 48px; font-size: 14.5px; color: var(--ink); outline: none;
   font-family: inherit; transition: border-color .18s, box-shadow .18s, background .18s;
   background: rgba(255, 255, 255, 0.04); box-sizing: border-box; width: 100%;
 }
@@ -93,27 +93,27 @@ const S = `
 .ul-pw-wrap input { padding-right: 44px !important; }
 .ul-pw-toggle {
   position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-  background: transparent; border: none; color: #94A3B8; cursor: pointer;
+  background: transparent; border: none; color: var(--copy); cursor: pointer;
   padding: 4px; display: flex; align-items: center; justify-content: center;
   transition: color .15s ease; outline: none;
 }
-.ul-pw-toggle:hover { color: #F8FAFC; }
-.ul-opt-text { font-weight: 400; text-transform: none; font-size: 11px; color: #94A3B8; margin-left: 6px; letter-spacing: normal; }
+.ul-pw-toggle:hover { color: var(--ink); }
+.ul-opt-text { font-weight: 400; text-transform: none; font-size: 11px; color: var(--copy); margin-left: 6px; letter-spacing: normal; }
 .ul-agree-row {
   display: flex; align-items: flex-start; gap: 10px; margin: 16px 0 20px;
-  font-size: 12.5px; color: #94A3B8; line-height: 1.45;
+  font-size: 12.5px; color: var(--copy); line-height: 1.45;
 }
 .ul-agree-row input[type="checkbox"] {
   width: 16px; height: 16px; margin-top: 2px; border-radius: 4px;
-  border: 1.5px solid rgba(255, 255, 255, 0.2); accent-color: #1E6FFB; cursor: pointer; flex-shrink: 0;
+  border: 1.5px solid var(--edge); accent-color: #1E6FFB; cursor: pointer; flex-shrink: 0;
 }
-.ul-agree-row label { cursor: pointer; font-size: 12.5px; color: #94A3B8; font-weight: 500; user-select: none; }
-.ul-agree-row a { color: #38BDF8; text-decoration: none; font-weight: 600; }
+.ul-agree-row label { cursor: pointer; font-size: 12.5px; color: var(--copy); font-weight: 500; user-select: none; }
+.ul-agree-row a { color: var(--action); text-decoration: none; font-weight: 600; }
 .ul-agree-row a:hover { text-decoration: underline; }
 .ul-submit {
   width: 100%; height: 50px;
-  background: linear-gradient(135deg, #1E6FFB 0%, #8B5CF6 100%);
-  color: #FFFFFF; border: none; border-radius: 12px; font-size: 15px; font-weight: 800;
+  background: var(--grad);
+  color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 800;
   cursor: pointer; font-family: inherit; margin-top: 4px;
   transition: all .25s cubic-bezier(.16,1,.3,1);
   box-shadow: 0 8px 24px -4px rgba(30, 111, 251, 0.45);
@@ -138,36 +138,36 @@ const S = `
   font-size: 12px; font-weight: 500; margin: 24px 0 18px; gap: 14px;
 }
 .ul-or-divider::before, .ul-or-divider::after { content: ''; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.08); }
-.ul-partner-row { text-align: center; font-size: 13px; color: #94A3B8; margin-bottom: 12px; }
-.ul-partner-link { color: #38BDF8; font-weight: 700; text-decoration: none; margin-left: 4px; transition: color .15s; }
+.ul-partner-row { text-align: center; font-size: 13px; color: var(--copy); margin-bottom: 12px; }
+.ul-partner-link { color: var(--action); font-weight: 700; text-decoration: none; margin-left: 4px; transition: color .15s; }
 .ul-partner-link:hover { text-decoration: underline; color: #8B5CF6; }
 .ul-back-row { text-align: center; font-size: 12.5px; color: #64748B; margin-top: 6px; }
 .ul-back-link { color: #64748B; text-decoration: none; transition: color .15s ease; }
-.ul-back-link:hover { color: #38BDF8; }
+.ul-back-link:hover { color: var(--action); }
 .ul-social-section { text-align: center; margin-bottom: 6px; }
 .ul-social-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
 .ul-social-icon-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  flex: 1; height: 48px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.10);
+  flex: 1; height: 48px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--edge);
   border-radius: 12px; cursor: pointer; transition: all .18s cubic-bezier(.2,.7,.3,1);
-  outline: none; font-family: inherit; font-size: 13.5px; font-weight: 700; color: #F8FAFC;
-  box-shadow: 0 1px 3px rgba(0,0,0,.3);
+  outline: none; font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--ink);
+  box-shadow:var(--lift);
 }
-.ul-social-icon-btn:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(56, 189, 248, 0.35); transform: translateY(-1.5px); box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+.ul-social-icon-btn:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(56, 189, 248, 0.35); transform: translateY(-1.5px); box-shadow:var(--lift); }
 .ul-social-icon-btn:active { transform: scale(.97); }
 .ul-social-icon-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 .ul-social-icon-btn:focus-visible { border-color: #38BDF8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25); }
 
 /* ── Forgot password ── */
 .ul-forgot { display: flex; justify-content: flex-end; margin-top: -8px; margin-bottom: 14px; }
-.ul-forgot a { font-size: 12.5px; color: #38BDF8; text-decoration: none; font-weight: 600; }
+.ul-forgot a { font-size: 12.5px; color: var(--action); text-decoration: none; font-weight: 600; }
 .ul-forgot a:hover { text-decoration: underline; color: #8B5CF6; }
 .ul-fp-back {
-  display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #94A3B8;
+  display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--copy);
   cursor: pointer; background: none; border: none; font-family: inherit;
   padding: 0; margin-bottom: 16px; transition: color .15s;
 }
-.ul-fp-back:hover { color: #38BDF8; }
+.ul-fp-back:hover { color: var(--action); }
 .ul-fp-ok {
   background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 11px;
   padding: 14px 16px; font-size: 13.5px; color: #34D399; margin-bottom: 16px;
@@ -198,12 +198,12 @@ const S = `
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: .08em;
-  color: #38BDF8;
+  color: var(--action);
 }
 .ul-demo-badge {
   background: rgba(56, 189, 248, 0.15);
   border: 1px solid rgba(56, 189, 248, 0.3);
-  color: #38BDF8;
+  color: var(--action);
   font-size: 10px;
   font-weight: 700;
   padding: 2px 7px;
@@ -211,7 +211,7 @@ const S = `
 }
 .ul-demo-sub {
   font-size: 11.5px;
-  color: #94A3B8;
+  color: var(--copy);
   margin-bottom: 12px;
   line-height: 1.4;
 }
@@ -226,10 +226,10 @@ const S = `
   justify-content: space-between;
   gap: 10px;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--edge);
   border-radius: 10px;
   padding: 9px 12px;
-  color: #F8FAFC;
+  color: var(--ink);
   cursor: pointer;
   font-family: inherit;
   text-align: left;
@@ -265,12 +265,12 @@ const S = `
 .ul-demo-btn-name {
   font-size: 12.5px;
   font-weight: 700;
-  color: #F8FAFC;
+  color: var(--ink);
   display: block;
 }
 .ul-demo-btn-email {
   font-size: 11px;
-  color: #94A3B8;
+  color: var(--copy);
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -279,7 +279,7 @@ const S = `
 .ul-demo-btn-action {
   font-size: 11.5px;
   font-weight: 700;
-  color: #38BDF8;
+  color: var(--action);
   display: flex;
   align-items: center;
   gap: 4px;
@@ -704,8 +704,8 @@ export default function UserLoginPage() {
                 background: 'linear-gradient(135deg, rgba(250, 252, 255, 0.94) 0%, rgba(235, 241, 248, 0.88) 100%)',
                 backdropFilter: 'blur(12px)',
                 WebkitBackdropFilter: 'blur(12px)',
-                border: '1px solid rgba(255, 255, 255, 0.35)',
-                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.35), 0 0 16px rgba(56, 189, 248, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.9)',
+                border: '1px solid var(--edge)',
+                boxShadow: 'var(--lift)',
                 transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
               }}
             >
@@ -718,8 +718,8 @@ export default function UserLoginPage() {
             Back to login
           </button>
 
-          <h1 style={{ fontSize: 22, fontWeight: 900, color: '#FFFFFF', marginBottom: 6 }}>Forgot your password?</h1>
-          <p style={{ fontSize: 13.5, color: '#94A3B8', marginBottom: 24, lineHeight: 1.6 }}>
+          <h1 style={{ fontSize: 22, fontWeight: 900, color: 'var(--ink)', marginBottom: 6 }}>Forgot your password?</h1>
+          <p style={{ fontSize: 13.5, color: 'var(--copy)', marginBottom: 24, lineHeight: 1.6 }}>
             Enter your email address and we'll send you a link to reset your password. The link expires in 15 minutes.
           </p>
 
@@ -749,7 +749,7 @@ export default function UserLoginPage() {
                 <input id="fp-email" type="email" value={fpEmail} onChange={e => setFpEmail(e.target.value)}
                   placeholder="you@example.com" required autoFocus autoComplete="email" />
               </div>
-              <button type="submit" disabled={fpLoading} className="ul-submit">
+              <button type="submit" disabled={fpLoading} aria-busy={fpLoading} className="ul-submit">
                 {fpLoading ? <><Spinner /><span>Sending…</span></> : <span>Send Reset Link →</span>}
               </button>
             </form>
@@ -780,8 +780,8 @@ export default function UserLoginPage() {
               background: 'linear-gradient(135deg, rgba(250, 252, 255, 0.94) 0%, rgba(235, 241, 248, 0.88) 100%)',
               backdropFilter: 'blur(12px)',
               WebkitBackdropFilter: 'blur(12px)',
-              border: '1px solid rgba(255, 255, 255, 0.35)',
-              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.35), 0 0 16px rgba(56, 189, 248, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.9)',
+              border: '1px solid var(--edge)',
+              boxShadow: 'var(--lift)',
               transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
             }}
           >
@@ -789,10 +789,10 @@ export default function UserLoginPage() {
           </Link>
         </div>
 
-        <h1 style={{ textAlign: 'center', fontSize: 22, fontWeight: 900, color: '#FFFFFF', marginBottom: 6, letterSpacing: '-.02em' }}>
+        <h1 style={{ textAlign: 'center', fontSize: 22, fontWeight: 900, color: 'var(--ink)', marginBottom: 6, letterSpacing: '-.02em' }}>
           {tab === 'login' ? 'Welcome back' : 'Create your account'}
         </h1>
-        <p style={{ textAlign: 'center', fontSize: 13.5, color: '#94A3B8', marginBottom: 22 }}>
+        <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--copy)', marginBottom: 22 }}>
           {tab === 'login' ? 'Sign in to access your services, orders & dashboard' : 'Sign up to get started with LauncherDesk'}
         </p>
 

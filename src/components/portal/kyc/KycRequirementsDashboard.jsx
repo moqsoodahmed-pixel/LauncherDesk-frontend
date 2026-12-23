@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { SkeletonCards } from '../Skeleton';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import LoadingState from '../LoadingState';
+import ErrorState from '../ErrorState';
 import EmptyState from '../EmptyState';
 import KycDocStatusBadge from './KycDocStatusBadge';
 import KycUploadWidget from './KycUploadWidget';
@@ -74,20 +75,30 @@ export default function KycRequirementsDashboard({ onToast }) {
 
   useEffect(() => { load(); }, [load]);
 
+  const [docsError, setDocsError] = useState('');
+  const [loadedOrder, setLoadedOrder] = useState('');
+  const requestId = useRef(0);
   const loadDocuments = useCallback(async (orderId) => {
-    if (!orderId) { setDocuments([]); return; }
+    const id = ++requestId.current;
+    if (!orderId) return;
     setDocsLoading(true);
+    setDocsError('');
     try {
       const docs = await getOwnOrderKycDocuments(orderId);
+      if (id !== requestId.current) return;
       setDocuments(docs || []);
+      setLoadedOrder(orderId);
     } catch {
-      setDocuments([]);
+      if (id === requestId.current) setDocsError('Could not load documents for this order.');
     } finally {
-      setDocsLoading(false);
+      if (id === requestId.current) setDocsLoading(false);
     }
   }, []);
 
-  useEffect(() => { loadDocuments(activeOrderId); }, [activeOrderId, loadDocuments]);
+  useEffect(() => {
+    loadDocuments(activeOrderId);
+    return () => { requestId.current++; };
+  }, [activeOrderId, loadDocuments]);
 
   const rows = useMemo(() => {
     if (!requirements) return [];
@@ -107,7 +118,7 @@ export default function KycRequirementsDashboard({ onToast }) {
   if (loading) {
     return (
       <div className="ld-panel" style={{ marginBottom: 24 }}>
-        <SkeletonCards count={4} />
+        <LoadingState label="Loading KYC requirements…" />
       </div>
     );
   }
@@ -115,7 +126,7 @@ export default function KycRequirementsDashboard({ onToast }) {
   if (error) {
     return (
       <div className="ld-panel" style={{ marginBottom: 24 }}>
-        <p style={{ color: 'var(--ld-danger)', margin: 0 }}>{error}</p>
+        <ErrorState message={error} onRetry={load} />
       </div>
     );
   }
@@ -136,7 +147,7 @@ export default function KycRequirementsDashboard({ onToast }) {
           </p>
         </div>
         {orders.length > 1 && (
-          <select className="ld-form-input" value={activeOrderId} onChange={(e) => setActiveOrderId(e.target.value)} style={{ minWidth: 240 }}>
+          <select aria-label="KYC order" className="ld-form-input" value={activeOrderId} onChange={(e) => setActiveOrderId(e.target.value)} style={{ minWidth: 240 }}>
             {orders.map((o) => (
               <option key={o.id} value={o.id}>{o.orderCode} · {o.serviceSnapshot?.name || 'Order'}</option>
             ))}
@@ -144,7 +155,9 @@ export default function KycRequirementsDashboard({ onToast }) {
         )}
       </div>
 
-      <div style={{ marginBottom: 20 }}>
+      {docsError && <ErrorState message={docsError} onRetry={() => loadDocuments(activeOrderId)} />}
+      {activeOrderId !== loadedOrder && !docsError && <LoadingState label="Loading order documents…" />}
+      {activeOrderId === loadedOrder && <div style={{ marginBottom: 20 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, marginBottom: 6 }}>
           <span style={{ fontWeight: 600 }}>Overall progress</span>
           <span style={{ fontWeight: 700, color: 'var(--ld-primary)' }}>{progressPct}%</span>
@@ -156,14 +169,14 @@ export default function KycRequirementsDashboard({ onToast }) {
           {approvedCount} of {rows.length} required document types approved
           {activeOrder ? <> · tracked against order <strong>{activeOrder.orderCode}</strong></> : null}.
         </p>
-      </div>
+      </div>}
 
       {!activeOrder && (
         <EmptyState message="You don't have an order requiring KYC yet. Place an order to start uploading documents." />
       )}
 
-      {activeOrder && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14, opacity: docsLoading ? 0.6 : 1 }}>
+      {activeOrder && activeOrderId === loadedOrder && (
+        <div aria-busy={docsLoading} style={{ display: 'flex', flexDirection: 'column', gap: 14, opacity: docsLoading ? 0.6 : 1 }}>
           {rows.map((row) => (
             <div key={row.type} style={{ border: '1px solid var(--ld-border)', borderRadius: 'var(--ld-radius)', padding: 14 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 10, flexWrap: 'wrap' }}>

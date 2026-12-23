@@ -163,10 +163,10 @@ export default function AdminLayout() {
         body{font-family:'Manrope',system-ui,sans-serif}
 
         /* ── Shell ── */
-        .adm-shell{display:flex;height:100vh;height:100dvh;overflow:hidden;font-family:'Manrope',system-ui,sans-serif;background:#05070B;color:#FFFFFF}
+        .adm-shell{display:flex;height:100vh;height:100dvh;overflow:hidden;font-family:'Manrope',system-ui,sans-serif;background:#05070B;color:var(--ink)}
 
         /* ── Sidebar base ── */
-        .adm-sidebar{background:#08111D;border-right:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0}
+        .adm-sidebar{background:#08111D;border-right:1px solid var(--edge);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0}
         .adm-sidebar-desktop{width:240px;transition:width .22s cubic-bezier(.2,.7,.3,1)}
         .adm-sidebar-desktop.collapsed{width:68px}
 
@@ -175,13 +175,13 @@ export default function AdminLayout() {
           position:fixed;top:0;left:0;bottom:0;z-index:200;
           width:260px;transform:translateX(-100%);
           transition:transform .25s cubic-bezier(.2,.7,.3,1);
-          box-shadow:4px 0 24px rgba(0,0,0,.5);
+          box-shadow:var(--lift);
         }
         .adm-sidebar-mobile.open{transform:translateX(0)}
         .adm-overlay{position:fixed;inset:0;z-index:199;background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
 
         /* ── Sidebar internals ── */
-        .adm-brand{height:60px;display:flex;align-items:center;gap:10px;padding:0 14px 0 16px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0}
+        .adm-brand{height:60px;display:flex;align-items:center;gap:10px;padding:0 14px 0 16px;border-bottom:1px solid var(--edge);flex-shrink:0}
         .adm-collapse-btn{background:rgba(255,255,255,.07);border:0;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;cursor:pointer;color:#8A99AF;flex-shrink:0;margin-left:auto}
         .adm-section-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A99AF;padding:10px 10px 4px}
         .adm-divider{height:1px;background:rgba(255,255,255,.07);margin:8px 0}
@@ -200,7 +200,7 @@ export default function AdminLayout() {
         .adm-logout-btn{color:#FF8080}
         .adm-logout-btn:hover{background:rgba(255,128,128,.12);color:#FF6060}
 
-        .adm-user-chip{display:flex;align-items:center;gap:10px;padding:14px 14px;border-top:1px solid rgba(255,255,255,.07);flex-shrink:0}
+        .adm-user-chip{display:flex;align-items:center;gap:10px;padding:14px 14px;border-top:1px solid var(--edge);flex-shrink:0}
         .adm-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#1A3665,#2B72D4);display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
         .adm-user-name{font-size:13px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .adm-user-role{font-size:11px;color:#6da8e0;margin-top:1px}
@@ -209,16 +209,16 @@ export default function AdminLayout() {
         .adm-main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
 
         /* ── Topbar ── */
-        .adm-topbar{height:60px;background:rgba(8, 17, 29, 0.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0}
+        .adm-topbar{height:60px;background:rgba(8, 17, 29, 0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--edge);display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0}
         .adm-hamburger{display:none;background:none;border:0;cursor:pointer;color:#8A98AA;padding:4px;border-radius:6px;flex-shrink:0}
         .adm-hamburger:hover{background:rgba(255,255,255,0.05)}
         .adm-search-wrap{flex:1;max-width:340px;position:relative}
         .adm-search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%)}
-        .adm-search-input{width:100%;height:36px;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:0 12px 0 30px;font-size:13.5px;color:#FFFFFF;outline:none;background:rgba(18, 30, 48, 0.72);font-family:inherit}
+        .adm-search-input{width:100%;height:36px;border:1px solid var(--edge);border-radius:8px;padding:0 12px 0 30px;font-size:13.5px;color:var(--ink);outline:none;background:white;font-family:inherit}
         .adm-topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
-        .adm-icon-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);display:grid;place-items:center;cursor:pointer;text-decoration:none;flex-shrink:0;color:#B8C5D8}
+        .adm-icon-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid var(--edge);display:grid;place-items:center;cursor:pointer;text-decoration:none;flex-shrink:0;color:#B8C5D8}
         .adm-avatar-top{width:34px;height:34px;font-size:13px}
-        .adm-topbar-name{font-size:13px;font-weight:600;color:#FFFFFF;white-space:nowrap}
+        .adm-topbar-name{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
 
         /* ── Content ── */
         .adm-content{flex:1;overflow-y:auto;padding:20px;background:#05070B}

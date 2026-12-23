@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import useDialogFocus from './useDialogFocus'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useUserAuth } from '../context/UserAuthContext'
 import { usePortalAuth } from '../context/PortalAuthContext'
@@ -200,7 +201,7 @@ function DrawerSubsection({ group, onNavigate }) {
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
-      <div className="d-subsec-body-wrapper">
+      <div className="d-subsec-body-wrapper" inert={!isOpen}>
         <div className="d-subsec-body-inner">
           <div className="d-subsec-body">
             {group.links.map(l => (
@@ -225,7 +226,7 @@ function DrawerSection({ section, isOpen, onToggle, onNavigate }) {
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
-      <div className="d-sec-body-wrapper">
+      <div className="d-sec-body-wrapper" inert={!isOpen}>
         <div className="d-sec-body-inner">
           <div className="d-sec-body">
             {section.groups.map(g => (
@@ -253,20 +254,7 @@ export default function MobileDrawer({ open, onClose }) {
   const partnerAuth = usePartnerAuth()
   const navigate = useNavigate()
 
-  // Lock background scroll while the drawer is open (same convention as
-  // the search overlay elsewhere in Navbar.jsx).
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
-  }, [open])
-
-  // Close on Escape.
-  useEffect(() => {
-    if (!open) return
-    const onKey = e => { if (e.key === 'Escape') onClose() }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [open, onClose])
+  const drawerRef = useDialogFocus(open, onClose)
 
   // Resolve the active logged-in account across all role sessions —
   // mirrors LoginDropdown's resolution in Navbar.jsx exactly, so the
@@ -300,9 +288,9 @@ export default function MobileDrawer({ open, onClose }) {
   return (
     <>
       <div className={`scrim${open ? ' on' : ''}`} onClick={onClose} aria-hidden="true" />
-      <aside className={`drawer${open ? ' open' : ''}`} role="dialog" aria-modal="true" aria-label="Main menu">
+      <aside ref={drawerRef} inert={!open} className={`drawer${open ? ' open' : ''}`} role="dialog" aria-modal="true" aria-label="Main menu">
         <div className="d-top">
-          <span style={{ fontWeight: 800, fontSize: 15, color: '#FFFFFF' }}>Menu</span>
+          <span style={{ fontWeight: 800, fontSize: 15, color: 'var(--ink)' }}>Menu</span>
           <button type="button" className="x" onClick={onClose} aria-label="Close menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
@@ -332,11 +320,11 @@ export default function MobileDrawer({ open, onClose }) {
                   <circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
                 </svg>
                 <div className="d-user-text">
-                  <span className="d-user-name" style={{ color: '#FFFFFF' }}>{activeUser.name || activeUser.companyName || displayName}</span>
-                  <span style={{ fontSize: 11, color: '#B9C2CF' }}>{roleLabel}</span>
+                  <span className="d-user-name" style={{ color: 'var(--ink)' }}>{activeUser.name || activeUser.companyName || displayName}</span>
+                  <span style={{ fontSize: 11, color: 'var(--copy)' }}>{roleLabel}</span>
                 </div>
               </div>
-              <Link className="d-btn-getstarted" style={{ background: 'rgba(255, 255, 255, 0.08)', color: '#FFFFFF', border: '1px solid rgba(255, 255, 255, 0.12)' }} to={dashboardPath} onClick={onClose}>
+              <Link className="d-btn-getstarted" style={{ background: 'rgba(255, 255, 255, 0.08)', color: 'var(--ink)', border: '1px solid var(--edge)' }} to={dashboardPath} onClick={onClose}>
                 Go to {roleLabel}
               </Link>
               <button

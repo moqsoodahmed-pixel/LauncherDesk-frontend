@@ -1,3 +1,4 @@
+import TopicArt from '../../components/TopicArt'
 const CHEV = 'm9 18 6-6-6-6'
 
 const STEPS = [
@@ -13,14 +14,19 @@ export default function WhyPage() {
     <>
       <header className="page-hero">
         <div className="wrap">
-          <nav className="crumb reveal-up in">
-            <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
-            <a href="/company/about">Company</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
-            <span className="cur">Why LauncherDesk</span>
-          </nav>
-          <span className="eyebrow reveal-up in" style={{marginTop:16,display:'block'}}>Why founders switch</span>
-          <h1 className="reveal-up in">Why choose <span className="grad-text">LauncherDesk?</span></h1>
-          <p className="lead reveal-up in">One desk for your entire business, registration, compliance, IT, finance, legal and marketing, through a single integrated platform and one point of contact.</p>
+          <div className="topic-frame">
+            <div className="topic-copy">
+              <nav className="crumb reveal-up in">
+                <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
+                <a href="/company/about">Company</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
+                <span className="cur">Why LauncherDesk</span>
+              </nav>
+              <span className="eyebrow reveal-up in" style={{marginTop:16,display:'block'}}>Why founders switch</span>
+              <h1 className="reveal-up in">Why choose <span className="grad-text">LauncherDesk?</span></h1>
+              <p className="lead reveal-up in">One desk for your entire business, registration, compliance, IT, finance, legal and marketing, through a single integrated platform and one point of contact.</p>
+            </div>
+            <TopicArt kind="network" />
+          </div>
         </div>
       </header>
 

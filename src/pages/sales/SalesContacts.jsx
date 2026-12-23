@@ -85,13 +85,13 @@ export default function SalesContacts() {
               </tr>
             </thead>
             <tbody>
-              {loading ? <tr><td colSpan={7} style={{padding:'40px',textAlign:'center',color:'#94A3B8'}}>Loading…</td></tr>
-              : contacts.length===0 ? <tr><td colSpan={7} style={{padding:'40px',textAlign:'center',color:'#94A3B8'}}>No contacts found</td></tr>
+              {loading ? <tr><td colSpan={7} style={{padding:'40px',textAlign:'center',color:'var(--copy)'}}>Loading…</td></tr>
+              : contacts.length===0 ? <tr><td colSpan={7} style={{padding:'40px',textAlign:'center',color:'var(--copy)'}}>No contacts found</td></tr>
               : contacts.map(c => (
                 <tr key={c._id} style={{borderTop:'1px solid #F1F5F9'}} onMouseEnter={e=>e.currentTarget.style.background='#FAFBFF'} onMouseLeave={e=>e.currentTarget.style.background=''}>
                   <td style={{padding:'12px 16px'}}>
                     <div style={{fontWeight:600,fontSize:13.5,color:'#0A2540'}}>{c.name}</div>
-                    <div style={{fontSize:11,color:'#94A3B8'}}>{fmt(c.createdAt)}</div>
+                    <div style={{fontSize:11,color:'var(--copy)'}}>{fmt(c.createdAt)}</div>
                   </td>
                   <td style={{padding:'12px 16px'}}>
                     <a href={`tel:${c.mobile}`} style={{fontSize:13,color:'#3B5BDB',fontWeight:600,textDecoration:'none'}}>{c.mobile}</a>
@@ -134,7 +134,7 @@ export default function SalesContacts() {
             <div style={{padding:'20px 24px',display:'flex',flexDirection:'column',gap:14}}>
               <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10,background:'#F8FAFC',borderRadius:10,padding:14}}>
                 {[['State',selected.state||'—'],['Service',selected.service||'—'],['Source',selected.source||'—'],['WhatsApp',selected.whatsappOptin?'Yes':'No']].map(([k,v])=>(
-                  <div key={k}><div style={{fontSize:11,fontWeight:700,color:'#94A3B8',marginBottom:2}}>{k}</div><div style={{fontSize:13,fontWeight:600,color:'#0A2540'}}>{v}</div></div>
+                  <div key={k}><div style={{fontSize:11,fontWeight:700,color:'var(--copy)',marginBottom:2}}>{k}</div><div style={{fontSize:13,fontWeight:600,color:'#0A2540'}}>{v}</div></div>
                 ))}
               </div>
               {selected.message && <div style={{background:'#FFF9C4',borderRadius:8,padding:'10px 12px',fontSize:13,color:'#854D0E'}}><b>Message:</b> {selected.message}</div>}

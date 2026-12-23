@@ -55,7 +55,7 @@ export function canRoleOpen(role, path) {
 export function PortalRoute({ allow, children }) {
   const { user, isLoading } = usePortalAuth();
   const location = useLocation();
-  if (isLoading) return null;
+  if (isLoading) return <div role="status" className="session-progress">Checking your session…</div>;
 
   const effectiveUser = (() => {
     if (user) {

@@ -85,9 +85,9 @@ export default function SalesLeads() {
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan={7} style={{padding:'40px',textAlign:'center',color:'#94A3B8'}}>Loading…</td></tr>
+                <tr><td colSpan={7} style={{padding:'40px',textAlign:'center',color:'var(--copy)'}}>Loading…</td></tr>
               ) : leads.length === 0 ? (
-                <tr><td colSpan={7} style={{padding:'40px',textAlign:'center',color:'#94A3B8'}}>No leads found</td></tr>
+                <tr><td colSpan={7} style={{padding:'40px',textAlign:'center',color:'var(--copy)'}}>No leads found</td></tr>
               ) : leads.map(l => (
                 <tr key={l._id} style={{borderTop:'1px solid #F1F5F9',transition:'background .1s'}} onMouseEnter={e=>e.currentTarget.style.background='#FAFBFF'} onMouseLeave={e=>e.currentTarget.style.background=''}>
                   <td style={{padding:'12px 16px'}}>
@@ -146,7 +146,7 @@ export default function SalesLeads() {
               {/* Info */}
               <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10,background:'#F8FAFC',borderRadius:10,padding:14}}>
                 {[['Service',selected.serviceInterest||'—'],['Business',selected.businessType||'—'],['State',selected.state||'—'],['Source',selected.source||'—']].map(([k,v])=>(
-                  <div key={k}><div style={{fontSize:11,fontWeight:700,color:'#94A3B8',marginBottom:2}}>{k}</div><div style={{fontSize:13,fontWeight:600,color:'#0A2540'}}>{v}</div></div>
+                  <div key={k}><div style={{fontSize:11,fontWeight:700,color:'var(--copy)',marginBottom:2}}>{k}</div><div style={{fontSize:13,fontWeight:600,color:'#0A2540'}}>{v}</div></div>
                 ))}
               </div>
               {selected.message && <div style={{background:'#FFF9C4',borderRadius:8,padding:'10px 12px',fontSize:13,color:'#854D0E'}}><b>Message:</b> {selected.message}</div>}

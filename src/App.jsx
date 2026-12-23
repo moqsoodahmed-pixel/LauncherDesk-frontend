@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom'
 import { PortalAuthProvider } from './context/PortalAuthContext'
 import { PortalRoute as RoleRoute, WorkspaceStyleSync } from './routes/guards'
@@ -8,150 +9,129 @@ import { PartnerAuthProvider } from './context/PartnerAuthContext'
 import { ROLES } from './constants/portal/roles'
 
 // Portal — layout
-import DashboardLayout from './layouts/portal/DashboardLayout'
+const DashboardLayout = lazy(() => import('./layouts/portal/DashboardLayout'))
 // Portal — shared
-import UnauthorizedPage from './pages/portal/UnauthorizedPage'
-import PortalNotFoundPage from './pages/portal/NotFoundPage'
-import PortalResetPasswordPage from './pages/portal/auth/ResetPasswordPage'
-import PortalForgotPasswordPage from './pages/portal/auth/ForgotPasswordPage'
+const UnauthorizedPage = lazy(() => import('./pages/portal/UnauthorizedPage'))
+const PortalNotFoundPage = lazy(() => import('./pages/portal/NotFoundPage'))
+const PortalResetPasswordPage = lazy(() => import('./pages/portal/auth/ResetPasswordPage'))
+const PortalForgotPasswordPage = lazy(() => import('./pages/portal/auth/ForgotPasswordPage'))
 // Portal — Super Admin pages
-import SuperAdminDashboardPage from './pages/portal/super-admin/SuperAdminDashboardPage'
-import AdminsListPage from './pages/portal/super-admin/AdminsListPage'
-import AdminDetailPage from './pages/portal/super-admin/AdminDetailPage'
-import SaClientsListPage from './pages/portal/super-admin/ClientsListPage'
-import SaClientDetailPage from './pages/portal/super-admin/ClientDetailPage'
-import ServicesListPage from './pages/portal/super-admin/ServicesListPage'
-import SaServiceDetailPage from './pages/portal/super-admin/ServiceDetailPage'
-import SaOrdersListPage from './pages/portal/super-admin/OrdersListPage'
-import SaOrderCreatePage from './pages/portal/super-admin/OrderCreatePage'
-import SaOrderDetailPage from './pages/portal/super-admin/OrderDetailPage'
-import PaymentsListPage from './pages/portal/super-admin/PaymentsListPage'
-import InvoicePage from './pages/portal/super-admin/InvoicePage'
-import SaInvoicesListPage from './pages/portal/super-admin/InvoicesListPage'
-import SaInvoiceDetailPage from './pages/portal/super-admin/InvoiceDetailPage'
-import SaKycListPage from './pages/portal/super-admin/KycListPage'
-import SaNotificationsPage from './pages/portal/super-admin/NotificationsPage'
-import AuditLogsPage from './pages/portal/super-admin/AuditLogsPage'
-import LoginHistoryPage from './pages/portal/super-admin/LoginHistoryPage'
-import ReportsPage from './pages/portal/super-admin/ReportsPage'
-import SettingsPage from './pages/portal/super-admin/SettingsPage'
-import WorkflowDashboardPage from './pages/portal/super-admin/WorkflowDashboardPage'
-import SupportTicketsPage from './pages/portal/super-admin/SupportTicketsPage'
-import SearchPage from './pages/portal/super-admin/SearchPage'
-import SystemMonitorPage from './pages/portal/super-admin/SystemMonitorPage'
-import FinanceDashboardPage from './pages/portal/super-admin/FinanceDashboardPage'
-import PaymentDetailPage from './pages/portal/super-admin/PaymentDetailPage'
-import CrmIntelligencePage from './pages/portal/super-admin/CrmIntelligencePage'
-import RequiresAttentionPage from './pages/portal/super-admin/RequiresAttentionPage'
-import AnnouncementsPage from './pages/portal/super-admin/AnnouncementsPage'
-import ActivityTimelinePage from './pages/portal/super-admin/ActivityTimelinePage'
-import BackupPage from './pages/portal/super-admin/BackupPage'
+const SuperAdminDashboardPage = lazy(() => import('./pages/portal/super-admin/SuperAdminDashboardPage'))
+const AdminsListPage = lazy(() => import('./pages/portal/super-admin/AdminsListPage'))
+const AdminDetailPage = lazy(() => import('./pages/portal/super-admin/AdminDetailPage'))
+const SaClientsListPage = lazy(() => import('./pages/portal/super-admin/ClientsListPage'))
+const SaClientDetailPage = lazy(() => import('./pages/portal/super-admin/ClientDetailPage'))
+const ServicesListPage = lazy(() => import('./pages/portal/super-admin/ServicesListPage'))
+const SaServiceDetailPage = lazy(() => import('./pages/portal/super-admin/ServiceDetailPage'))
+const SaOrdersListPage = lazy(() => import('./pages/portal/super-admin/OrdersListPage'))
+const SaOrderCreatePage = lazy(() => import('./pages/portal/super-admin/OrderCreatePage'))
+const SaOrderDetailPage = lazy(() => import('./pages/portal/super-admin/OrderDetailPage'))
+const PaymentsListPage = lazy(() => import('./pages/portal/super-admin/PaymentsListPage'))
+const InvoicePage = lazy(() => import('./pages/portal/super-admin/InvoicePage'))
+const SaInvoicesListPage = lazy(() => import('./pages/portal/super-admin/InvoicesListPage'))
+const SaInvoiceDetailPage = lazy(() => import('./pages/portal/super-admin/InvoiceDetailPage'))
+const SaKycListPage = lazy(() => import('./pages/portal/super-admin/KycListPage'))
+const SaNotificationsPage = lazy(() => import('./pages/portal/super-admin/NotificationsPage'))
+const AuditLogsPage = lazy(() => import('./pages/portal/super-admin/AuditLogsPage'))
+const LoginHistoryPage = lazy(() => import('./pages/portal/super-admin/LoginHistoryPage'))
+const ReportsPage = lazy(() => import('./pages/portal/super-admin/ReportsPage'))
+const SettingsPage = lazy(() => import('./pages/portal/super-admin/SettingsPage'))
+const WorkflowDashboardPage = lazy(() => import('./pages/portal/super-admin/WorkflowDashboardPage'))
+const SupportTicketsPage = lazy(() => import('./pages/portal/super-admin/SupportTicketsPage'))
+const SearchPage = lazy(() => import('./pages/portal/super-admin/SearchPage'))
+const SystemMonitorPage = lazy(() => import('./pages/portal/super-admin/SystemMonitorPage'))
+const FinanceDashboardPage = lazy(() => import('./pages/portal/super-admin/FinanceDashboardPage'))
+const PaymentDetailPage = lazy(() => import('./pages/portal/super-admin/PaymentDetailPage'))
+const CrmIntelligencePage = lazy(() => import('./pages/portal/super-admin/CrmIntelligencePage'))
+const RequiresAttentionPage = lazy(() => import('./pages/portal/super-admin/RequiresAttentionPage'))
+const AnnouncementsPage = lazy(() => import('./pages/portal/super-admin/AnnouncementsPage'))
+const ActivityTimelinePage = lazy(() => import('./pages/portal/super-admin/ActivityTimelinePage'))
+const BackupPage = lazy(() => import('./pages/portal/super-admin/BackupPage'))
 // Portal — Admin pages
-import AdminDashboardPage from './pages/portal/admin/AdminDashboardPage'
-import AdClientsListPage from './pages/portal/admin/ClientsListPage'
-import AdClientDetailPage from './pages/portal/admin/ClientDetailPage'
-import AdOrdersListPage from './pages/portal/admin/OrdersListPage'
-import AdOrderDetailPage from './pages/portal/admin/OrderDetailPage'
-import AdOrderCreatePage from './pages/portal/admin/OrderCreatePage'
-import AdInvoicesListPage from './pages/portal/admin/InvoicesPage'
-import AdInvoiceDetailPage from './pages/portal/admin/InvoiceDetailPage'
-import AdKycListPage from './pages/portal/admin/KycListPage'
-import AdNotificationsPage from './pages/portal/admin/NotificationsPage'
-import AdProfilePage from './pages/portal/admin/ProfilePage'
-import AdTasksPage from './pages/portal/admin/TasksPage'
-import AdSupportPage from './pages/portal/admin/SupportPage'
-import AdWorkQueuePage from './pages/portal/admin/WorkQueuePage'
-import AdSlaMonitorPage from './pages/portal/admin/SlaMonitorPage'
-import AdSearchPage from './pages/portal/admin/AdminSearchPage'
+const AdminDashboardPage = lazy(() => import('./pages/portal/admin/AdminDashboardPage'))
+const AdClientsListPage = lazy(() => import('./pages/portal/admin/ClientsListPage'))
+const AdClientDetailPage = lazy(() => import('./pages/portal/admin/ClientDetailPage'))
+const AdOrdersListPage = lazy(() => import('./pages/portal/admin/OrdersListPage'))
+const AdOrderDetailPage = lazy(() => import('./pages/portal/admin/OrderDetailPage'))
+const AdOrderCreatePage = lazy(() => import('./pages/portal/admin/OrderCreatePage'))
+const AdInvoicesListPage = lazy(() => import('./pages/portal/admin/InvoicesPage'))
+const AdInvoiceDetailPage = lazy(() => import('./pages/portal/admin/InvoiceDetailPage'))
+const AdKycListPage = lazy(() => import('./pages/portal/admin/KycListPage'))
+const AdNotificationsPage = lazy(() => import('./pages/portal/admin/NotificationsPage'))
+const AdProfilePage = lazy(() => import('./pages/portal/admin/ProfilePage'))
+const AdTasksPage = lazy(() => import('./pages/portal/admin/TasksPage'))
+const AdSupportPage = lazy(() => import('./pages/portal/admin/SupportPage'))
+const AdWorkQueuePage = lazy(() => import('./pages/portal/admin/WorkQueuePage'))
+const AdSlaMonitorPage = lazy(() => import('./pages/portal/admin/SlaMonitorPage'))
+const AdSearchPage = lazy(() => import('./pages/portal/admin/AdminSearchPage'))
 // Portal — Client pages
-import ClientDashboardPage from './pages/portal/client/ClientDashboardPage'
-import ClProfilePage from './pages/portal/client/ProfilePage'
-import ClOrdersListPage from './pages/portal/client/OrdersListPage'
-import ClOrderDetailPage from './pages/portal/client/OrderDetailPage'
-import ClOrderCreatePage from './pages/portal/client/OrderCreatePage'
-import ClServicesListPage from './pages/portal/client/ServicesListPage'
-import ClServiceDetailPage from './pages/portal/client/ServiceDetailPage'
-import ClDocumentsPage from './pages/portal/client/DocumentsPage'
-import ClNotificationsPage from './pages/portal/client/NotificationsPage'
-import ClSupportPage from './pages/portal/client/SupportPage'
-import ClDownloadsPage from './pages/portal/client/DownloadsPage'
-import ClPaymentsPage from './pages/portal/client/PaymentsPage'
-import ClSearchPage from './pages/portal/client/ClientSearchPage'
-import ClInvoicesPage from './pages/portal/client/InvoicesPage'
-import ClInvoiceViewPage from './pages/portal/client/InvoiceViewPage'
+const ClientDashboardPage = lazy(() => import('./pages/portal/client/ClientDashboardPage'))
+const ClProfilePage = lazy(() => import('./pages/portal/client/ProfilePage'))
+const ClOrdersListPage = lazy(() => import('./pages/portal/client/OrdersListPage'))
+const ClOrderDetailPage = lazy(() => import('./pages/portal/client/OrderDetailPage'))
+const ClOrderCreatePage = lazy(() => import('./pages/portal/client/OrderCreatePage'))
+const ClServicesListPage = lazy(() => import('./pages/portal/client/ServicesListPage'))
+const ClServiceDetailPage = lazy(() => import('./pages/portal/client/ServiceDetailPage'))
+const ClDocumentsPage = lazy(() => import('./pages/portal/client/DocumentsPage'))
+const ClNotificationsPage = lazy(() => import('./pages/portal/client/NotificationsPage'))
+const ClSupportPage = lazy(() => import('./pages/portal/client/SupportPage'))
+const ClDownloadsPage = lazy(() => import('./pages/portal/client/DownloadsPage'))
+const ClPaymentsPage = lazy(() => import('./pages/portal/client/PaymentsPage'))
+const ClSearchPage = lazy(() => import('./pages/portal/client/ClientSearchPage'))
+const ClInvoicesPage = lazy(() => import('./pages/portal/client/InvoicesPage'))
+const ClInvoiceViewPage = lazy(() => import('./pages/portal/client/InvoiceViewPage'))
 
 // Existing app imports
-import PartnerDashboard from './pages/partner/PartnerDashboard'
-import UserLoginPage from './pages/user/UserLoginPage'
+const PartnerDashboard = lazy(() => import('./pages/partner/PartnerDashboard'))
+const UserLoginPage = lazy(() => import('./pages/user/UserLoginPage'))
 import DashboardRedirect from './routes/DashboardRedirect'
-import ResetPasswordPage from './pages/user/ResetPasswordPage'
-import UserLayout from './pages/user/UserLayout'
-import UserDashboard from './pages/user/UserDashboard'
-import UserServices from './pages/user/UserServices'
-import UserServiceDetail from './pages/user/UserServiceDetail'
-import UserPayments from './pages/user/UserPayments'
-import UserInvoices from './pages/user/UserInvoices'
-import UserSupport from './pages/user/UserSupport'
-import UserProfile from './pages/user/UserProfile'
-import SalesLayout from './pages/sales/SalesLayout'
-import SalesDashboard from './pages/sales/SalesDashboard'
-import SalesEnquiries from './pages/sales/SalesEnquiries'
-import SalesLeads from './pages/sales/SalesLeads'
-import SalesContacts from './pages/sales/SalesContacts'
-import SalesQuotes from './pages/sales/SalesQuotes'
+const ResetPasswordPage = lazy(() => import('./pages/user/ResetPasswordPage'))
+const SalesLayout = lazy(() => import('./pages/sales/SalesLayout'))
+const SalesDashboard = lazy(() => import('./pages/sales/SalesDashboard'))
+const SalesEnquiries = lazy(() => import('./pages/sales/SalesEnquiries'))
+const SalesLeads = lazy(() => import('./pages/sales/SalesLeads'))
+const SalesContacts = lazy(() => import('./pages/sales/SalesContacts'))
+const SalesQuotes = lazy(() => import('./pages/sales/SalesQuotes'))
 import Layout from './components/Layout'
 import HomePage from './pages/HomePage'
-import ServicesIndex from './pages/services/ServicesIndex'
+const ServicesIndex = lazy(() => import('./pages/services/ServicesIndex'))
 import ServiceDetailPage from './pages/services/ServiceDetailPage'
-import DigitalMarketingPage from './pages/services/DigitalMarketingPage'
-import SolutionsIndex from './pages/solutions/SolutionsIndex'
-import SolutionDetailPage from './pages/solutions/SolutionDetailPage'
-import BusinessTypesIndex from './pages/business-types/BusinessTypesIndex'
-import BusinessTypeDetailPage from './pages/business-types/BusinessTypeDetailPage'
-import AboutPage from './pages/company/AboutPage'
-import CareersPage from './pages/company/CareersPage'
-import ContactPage from './pages/company/ContactPage'
-import WhyPage from './pages/company/WhyPage'
-import ResourcesIndex from './pages/resources/ResourcesIndex'
-import BlogPage from './pages/resources/BlogPage'
-import GuidesPage from './pages/resources/GuidesPage'
-import ToolsPage from './pages/resources/ToolsPage'
-import FaqPage from './pages/resources/FaqPage'
-import PricingPage from './pages/pricing/PricingPage'
-import AiPage from './pages/ai/AiPage'
-import OfficeRestorePage from './pages/office-restore/OfficeRestorePage'
-import IndividualOfficePage from './pages/office-restore/IndividualOfficePage'
-import CoworkingOfficePage from './pages/office-restore/CoworkingOfficePage'
-import EStampPage from './pages/estamp/EStampPage'
-import AgreementsPage from './pages/agreements/AgreementsPage'
-import AgreementDetailPage from './pages/agreements/AgreementDetailPage'
-import AgreementCheckout from './pages/agreements/AgreementCheckout'
-import StampWizard from './pages/estamp/wizard/StampWizard'
-import TermsPage from './pages/legal/TermsPage'
-import PrivacyPage from './pages/legal/PrivacyPage'
-import RefundPage from './pages/legal/RefundPage'
-import DisclaimerPage from './pages/legal/DisclaimerPage'
-import TransparencyPage from './pages/legal/TransparencyPage'
-import VirtualOfficePage from './pages/virtual-office/VirtualOfficePage'
-import PartnerRegister from './pages/partner/PartnerRegister'
-import SalesQuotationRedirect from './pages/SalesQuotationRedirect'
-import MarketIndex from './pages/market/MarketIndex'
-import CategoryPage from './pages/market/CategoryPage'
-import ProductPage from './pages/market/ProductPage'
+const DigitalMarketingPage = lazy(() => import('./pages/services/DigitalMarketingPage'))
+const SolutionsIndex = lazy(() => import('./pages/solutions/SolutionsIndex'))
+const SolutionDetailPage = lazy(() => import('./pages/solutions/SolutionDetailPage'))
+const BusinessTypesIndex = lazy(() => import('./pages/business-types/BusinessTypesIndex'))
+const BusinessTypeDetailPage = lazy(() => import('./pages/business-types/BusinessTypeDetailPage'))
+const AboutPage = lazy(() => import('./pages/company/AboutPage'))
+const CareersPage = lazy(() => import('./pages/company/CareersPage'))
+const ContactPage = lazy(() => import('./pages/company/ContactPage'))
+const WhyPage = lazy(() => import('./pages/company/WhyPage'))
+const ResourcesIndex = lazy(() => import('./pages/resources/ResourcesIndex'))
+const BlogPage = lazy(() => import('./pages/resources/BlogPage'))
+const GuidesPage = lazy(() => import('./pages/resources/GuidesPage'))
+const ToolsPage = lazy(() => import('./pages/resources/ToolsPage'))
+const FaqPage = lazy(() => import('./pages/resources/FaqPage'))
+const PricingPage = lazy(() => import('./pages/pricing/PricingPage'))
+const AiPage = lazy(() => import('./pages/ai/AiPage'))
+const OfficeRestorePage = lazy(() => import('./pages/office-restore/OfficeRestorePage'))
+const IndividualOfficePage = lazy(() => import('./pages/office-restore/IndividualOfficePage'))
+const CoworkingOfficePage = lazy(() => import('./pages/office-restore/CoworkingOfficePage'))
+const EStampPage = lazy(() => import('./pages/estamp/EStampPage'))
+const AgreementsPage = lazy(() => import('./pages/agreements/AgreementsPage'))
+const AgreementDetailPage = lazy(() => import('./pages/agreements/AgreementDetailPage'))
+const AgreementCheckout = lazy(() => import('./pages/agreements/AgreementCheckout'))
+const StampWizard = lazy(() => import('./pages/estamp/wizard/StampWizard'))
+const TermsPage = lazy(() => import('./pages/legal/TermsPage'))
+const PrivacyPage = lazy(() => import('./pages/legal/PrivacyPage'))
+const RefundPage = lazy(() => import('./pages/legal/RefundPage'))
+const DisclaimerPage = lazy(() => import('./pages/legal/DisclaimerPage'))
+const TransparencyPage = lazy(() => import('./pages/legal/TransparencyPage'))
+const VirtualOfficePage = lazy(() => import('./pages/virtual-office/VirtualOfficePage'))
+const PartnerRegister = lazy(() => import('./pages/partner/PartnerRegister'))
+const SalesQuotationRedirect = lazy(() => import('./pages/SalesQuotationRedirect'))
+const MarketIndex = lazy(() => import('./pages/market/MarketIndex'))
+const CategoryPage = lazy(() => import('./pages/market/CategoryPage'))
+const ProductPage = lazy(() => import('./pages/market/ProductPage'))
 // Legacy internal admin (website operations panel)
-import AdminLayout from './pages/admin/AdminLayout'
-import AdminDashboard from './pages/admin/pages/AdminDashboard'
-import AdminOrders from './pages/admin/pages/AdminOrders'
-import AdminNotifications from './pages/admin/pages/AdminNotifications'
-import AdminTickets from './pages/admin/pages/AdminTickets'
-import AdminContacts from './pages/admin/pages/AdminContacts'
-import AdminLeads from './pages/admin/pages/AdminLeads'
-import AdminQuotes from './pages/admin/pages/AdminQuotes'
-import AdminApplications from './pages/admin/pages/AdminApplications'
-import AdminOffice from './pages/admin/pages/AdminOffice'
-import AdminSettings from './pages/admin/pages/AdminSettings'
-import AdminPartners from './pages/admin/pages/AdminPartners'
-import AdminChats from './pages/admin/pages/AdminChats'
 
 function NotFound() {
   return (
@@ -172,6 +152,7 @@ export default function App() {
             <PartnerAuthProvider>
               <BrowserRouter>
                 <WorkspaceStyleSync />
+                <Suspense fallback={<main role="status" className="route-loading">Opening page…</main>}>
                 <Routes>
                   {/* ── Public website ── */}
                   <Route element={<Layout />}>
@@ -360,6 +341,7 @@ export default function App() {
                   <Route path="/admin/*" element={<PortalNotFoundPage />} />
                   <Route path="/client/*" element={<PortalNotFoundPage />} />
                 </Routes>
+                </Suspense>
               </BrowserRouter>
             </PartnerAuthProvider>
           </SalesAuthProvider>

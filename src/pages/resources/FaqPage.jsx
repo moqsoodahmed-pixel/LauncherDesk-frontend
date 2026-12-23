@@ -1,3 +1,4 @@
+import TopicArt from '../../components/TopicArt'
 import React from 'react'
 
 const CHEV = 'm9 18 6-6-6-6'
@@ -10,7 +11,7 @@ function FaqGroup({ section, faqs }) {
   const hasMore = faqs.length > 4
   return (
     <div style={{marginBottom:44}}>
-      <h2 style={{fontSize:20,fontWeight:700,color:'#FFFFFF',marginBottom:16,letterSpacing:'-.01em'}}>{section}</h2>
+      <h2 style={{fontSize:20,fontWeight:700,color:'var(--ink)',marginBottom:16,letterSpacing:'-.01em'}}>{section}</h2>
       <div className="faq" style={{maxWidth:'none',marginTop:0}}>
         {visible.map((item, i) => {
           const isOpen = openIdx === i
@@ -137,14 +138,19 @@ export default function FaqPage() {
     <>
       <header className="page-hero">
         <div className="wrap">
-          <nav className="crumb reveal-up in">
-            <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
-            <a href="/resources">Resources</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
-            <span className="cur">FAQ</span>
-          </nav>
-          <span className="eyebrow reveal-up in" style={{marginTop:16,display:'block'}}>Frequently asked questions</span>
-          <h1 className="reveal-up in">Questions we get asked most often.</h1>
-          <p className="lead reveal-up in">Everything worth knowing before you reach out. Still have a question? A real person will answer.</p>
+          <div className="topic-frame">
+            <div className="topic-copy">
+              <nav className="crumb reveal-up in">
+                <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
+                <a href="/resources">Resources</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
+                <span className="cur">FAQ</span>
+              </nav>
+              <span className="eyebrow reveal-up in" style={{marginTop:16,display:'block'}}>Frequently asked questions</span>
+              <h1 className="reveal-up in">Questions we get asked most often.</h1>
+              <p className="lead reveal-up in">Everything worth knowing before you reach out. Still have a question? A real person will answer.</p>
+            </div>
+            <TopicArt kind="contact" />
+          </div>
         </div>
       </header>
 

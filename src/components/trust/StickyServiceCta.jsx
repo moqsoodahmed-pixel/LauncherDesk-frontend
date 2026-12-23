@@ -38,10 +38,20 @@ export default function StickyServiceCta({ title, priceLabel, waMessage }) {
       if (sessionStorage.getItem(key) === '1') setDismissed(true)
     } catch { /* storage may be unavailable — fail open */ }
 
-    const onScroll = () => setVisible(window.scrollY > 480)
+    let footerVisible = false
+    const onScroll = () => setVisible(window.scrollY > 480 && !footerVisible)
+    const footer = document.querySelector('[data-site-footer]')
+    const observer = footer && window.IntersectionObserver && new IntersectionObserver(([entry]) => {
+      footerVisible = entry.isIntersecting
+      onScroll()
+    })
+    observer?.observe(footer)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   useEffect(() => {

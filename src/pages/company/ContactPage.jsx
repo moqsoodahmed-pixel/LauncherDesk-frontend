@@ -1,3 +1,4 @@
+import TopicArt from '../../components/TopicArt'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { API_BASE } from '../../config/api'
@@ -23,18 +24,18 @@ function RoadmapSummary({ roadmap }) {
   const priClass = { hi: 'hi', mid: 'mid', low: 'low' }
   return (
     <div style={{
-      background: 'rgba(22, 27, 34, 0.78)',
-      border: '1px solid rgba(255, 255, 255, 0.08)',
+      background: 'white',
+      border: '1px solid var(--edge)',
       borderRadius: 16,
       padding: '24px 26px',
       marginBottom: 24,
-      boxShadow: '0 16px 40px rgba(0,0,0,0.4)',
+      boxShadow: 'var(--lift)',
       backdropFilter: 'blur(20px)',
     }}>
       <div style={{ fontSize: 11, fontFamily: 'var(--font)', fontWeight: 800, letterSpacing: '.16em', textTransform: 'uppercase', color: '#2196F3', marginBottom: 6 }}>
         Your LauncherDesk Roadmap
       </div>
-      <h3 style={{ color: '#FFFFFF', fontSize: 18, marginBottom: 4 }}>Here's what your business needs next</h3>
+      <h3 style={{ color: 'var(--ink)', fontSize: 18, marginBottom: 4 }}>Here's what your business needs next</h3>
       {roadmap.answers && (
         <div style={{ fontSize: 13, color: 'var(--text-2)', marginBottom: 14, lineHeight: 1.6 }}>
           {roadmap.answers.type && <span><b>What you're building:</b> {roadmap.answers.type} &nbsp;, &nbsp; </span>}
@@ -55,7 +56,7 @@ function RoadmapSummary({ roadmap }) {
               {priLabel[item[2]] || item[2]}
             </span>
             <div>
-              <b style={{ fontFamily: 'var(--font)', fontSize: 14.5, color: '#FFFFFF', display: 'block' }}>{item[0]}</b>
+              <b style={{ fontFamily: 'var(--font)', fontSize: 14.5, color: 'var(--ink)', display: 'block' }}>{item[0]}</b>
               <p style={{ fontSize: 13, color: 'var(--text-2)', marginTop: 2 }}>{item[1]}</p>
             </div>
           </div>
@@ -161,12 +162,12 @@ function ContactForm({ roadmap }) {
         <div className="field"><input type="tel" required placeholder="Mobile number*" value={mobile} onChange={e => setMobile(e.target.value)} /></div>
         <div className="field"><input type="email" required placeholder="Email address*" value={email} onChange={e => setEmail(e.target.value)} /></div>
         <div className="field">
-          <label style={{fontSize:13,fontWeight:600,color:'#FFFFFF',marginBottom:8,display:'block'}}>What do you need help with? <span style={{color:'#B9C2CF',fontWeight:400}}>(select all that apply)</span></label>
+          <label style={{fontSize:13,fontWeight:600,color:'var(--ink)',marginBottom:8,display:'block'}}>What do you need help with? <span style={{color:'var(--copy)',fontWeight:400}}>(select all that apply)</span></label>
           <div style={{display:'flex',flexWrap:'wrap',gap:8}}>
             {REQUIREMENT_OPTIONS.map(o => {
               const selected = (requirement||'').split(',').map(s=>s.trim()).filter(Boolean).includes(o)
               return (
-                <button key={o} type="button"
+                <button key={o} type="button" aria-pressed={selected}
                   onClick={() => {
                     const current = (requirement||'').split(',').map(s=>s.trim()).filter(Boolean)
                     const next = selected ? current.filter(x=>x!==o) : [...current,o]
@@ -174,9 +175,9 @@ function ContactForm({ roadmap }) {
                   }}
                   style={{
                     padding: '7px 14px', borderRadius: 99, fontSize: 13, fontWeight: 600, cursor: 'pointer',
-                    border: selected ? '1px solid #38BDF8' : '1px solid rgba(255, 255, 255, 0.12)',
+                    border: selected ? '1px solid var(--action)' : '1px solid var(--edge)',
                     background: selected ? 'rgba(30, 111, 251, 0.22)' : 'rgba(255, 255, 255, 0.05)',
-                    color: selected ? '#38BDF8' : '#CBD5E1', transition: 'all .15s'
+                    color: selected ? 'var(--pressed)' : 'var(--copy)', transition: 'all .15s'
                   }}
                 >{o}</button>
               )
@@ -226,13 +227,18 @@ export default function ContactPage() {
     <>
       <header className="page-hero">
         <div className="wrap">
-          <nav className="crumb reveal-up in">
-            <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
-            <span className="cur">Contact Us</span>
-          </nav>
-          <span className="eyebrow reveal-up in" style={{ marginTop: 16, display: 'block' }}>Get in touch</span>
-          <h1 className="reveal-up in">Tell us what your business needs.</h1>
-          <p className="lead reveal-up in">Whether you're starting a company, managing compliance, building technology or looking to grow, start with a conversation. We'll do the rest.</p>
+          <div className="topic-frame">
+            <div className="topic-copy">
+              <nav className="crumb reveal-up in">
+                <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
+                <span className="cur">Contact Us</span>
+              </nav>
+              <span className="eyebrow reveal-up in" style={{ marginTop: 16, display: 'block' }}>Get in touch</span>
+              <h1 className="reveal-up in">Tell us what your business needs.</h1>
+              <p className="lead reveal-up in">Whether you're starting a company, managing compliance, building technology or looking to grow, start with a conversation. We'll do the rest.</p>
+            </div>
+            <TopicArt kind="contact" />
+          </div>
         </div>
       </header>
 
@@ -246,7 +252,7 @@ export default function ContactPage() {
                 </span>
                 <div>
                   <b>WhatsApp (fastest response)</b>
-                  <span><a href="https://wa.me/918548854859?text=Hi%20LauncherDesk%2C%20I'd%20like%20to%20get%20help%20with%20my%20business." style={{ color: 'var(--blue-dark)', fontWeight: 700 }}>+91 85488 54859</a></span>
+                  <span><a href="https://wa.me/918548854859?text=Hi%20LauncherDesk%2C%20I'd%20like%20to%20get%20help%20with%20my%20business." style={{ fontWeight: 700 }}>+91 85488 54859</a></span>
                   <span style={{ fontSize: 13, color: 'var(--text-3)', display: 'block', marginTop: 2 }}>We usually respond within minutes during business hours.</span>
                 </div>
               </div>

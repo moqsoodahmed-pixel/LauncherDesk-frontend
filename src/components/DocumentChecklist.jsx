@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { useUserAuth } from '../context/UserAuthContext'
 
 const STATUS_CFG = {
-  NOT_REQUIRED:          { label: 'Not required',    color: '#94A3B8', bg: '#F1F5F9' },
+  NOT_REQUIRED:          { label: 'Not required',    color: 'var(--copy)', bg: '#F1F5F9' },
   PENDING:               { label: 'Pending upload',  color: '#D97706', bg: '#FFFBEB' },
   pending:               { label: 'Pending upload',  color: '#D97706', bg: '#FFFBEB' },
   UPLOADED:              { label: 'Uploaded',        color: '#3B82F6', bg: '#EFF6FF' },
@@ -55,7 +55,7 @@ function DocRow({ doc, orderId, onChanged }) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
         <div style={{ minWidth: 0, flex: '1 1 180px', overflowWrap: 'anywhere' }}>
           <div style={{ fontSize: 14, fontWeight: 700, color: '#1A2F4E' }}>{doc.name}</div>
-          {doc.description && <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 2 }}>{doc.description}</div>}
+          {doc.description && <div style={{ fontSize: 12, color: 'var(--copy)', marginTop: 2 }}>{doc.description}</div>}
           {doc.filename && <div style={{ fontSize: 12, color: '#64748B', marginTop: 4 }}>📎 {doc.filename} {doc.fileSize ? `· ${fmtSize(doc.fileSize)}` : ''}</div>}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0, flexWrap: 'wrap' }}>
@@ -63,7 +63,7 @@ function DocRow({ doc, orderId, onChanged }) {
             <span style={{ width: 6, height: 6, borderRadius: '50%', background: cfg.color }} />{cfg.label}
           </span>
           {doc.filename && (
-            <button onClick={download} disabled={busy} title="Download what you uploaded" style={{ width: 30, height: 30, borderRadius: 7, border: '1px solid rgba(255, 255, 255, 0.12)', background: 'rgba(255, 255, 255, 0.08)', cursor: 'pointer', display: 'grid', placeItems: 'center' }}>
+            <button onClick={download} disabled={busy} title="Download what you uploaded" style={{ width: 30, height: 30, borderRadius: 7, border: '1px solid var(--edge)', background: 'rgba(255, 255, 255, 0.08)', cursor: 'pointer', display: 'grid', placeItems: 'center' }}>
               <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="#FFFFFF" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg>
             </button>
           )}
@@ -106,7 +106,7 @@ export default function DocumentChecklist({ orderId }) {
   useEffect(() => { load() }, [load])
 
   if (loading) return (
-    <div className="ud-card ud-pad" style={{ marginBottom: 16, textAlign: 'center', color: '#94A3B8', fontSize: 13 }}>
+    <div className="ud-card ud-pad" style={{ marginBottom: 16, textAlign: 'center', color: 'var(--copy)', fontSize: 13 }}>
       Loading documents…
     </div>
   )

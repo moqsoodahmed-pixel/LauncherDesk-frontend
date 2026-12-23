@@ -1,3 +1,4 @@
+import TopicArt from '../../components/TopicArt'
 const CHEV = 'm9 18 6-6-6-6'
 
 const GUIDES = [
@@ -11,14 +12,19 @@ export default function GuidesPage() {
     <>
       <header className="page-hero">
         <div className="wrap">
-          <nav className="crumb reveal-up in">
-            <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
-            <a href="/resources">Resources</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
-            <span className="cur">Guides</span>
-          </nav>
-          <span className="eyebrow reveal-up in" style={{marginTop:16,display:'block'}}>Resources / Guides</span>
-          <h1 className="reveal-up in">Step-by-step guides</h1>
-          <p className="lead reveal-up in">Deeper, structured walkthroughs of specific registrations and processes — the detail behind each service page.</p>
+          <div className="topic-frame">
+            <div className="topic-copy">
+              <nav className="crumb reveal-up in">
+                <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
+                <a href="/resources">Resources</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
+                <span className="cur">Guides</span>
+              </nav>
+              <span className="eyebrow reveal-up in" style={{marginTop:16,display:'block'}}>Resources / Guides</span>
+              <h1 className="reveal-up in">Step-by-step guides</h1>
+              <p className="lead reveal-up in">Deeper, structured walkthroughs of specific registrations and processes — the detail behind each service page.</p>
+            </div>
+            <TopicArt kind="library" />
+          </div>
         </div>
       </header>
 

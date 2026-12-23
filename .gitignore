@@ -62,15 +62,15 @@ desktop.ini
 scratch/
 /scratch_*/
 /scratch_*
-verify_*.js
-check_*.js
-audit_*.js
-inspect_*.js
-__tmp_*
+/verify_*.js
+/check_*.js
+/audit_*.js
+/inspect_*.js
+/__tmp_*
 *_scratch.*
-test_*.js
-test_*.mjs
-test_*.cjs
+/test_*.js
+/test_*.mjs
+/test_*.cjs
 playwright-report/
 test-results/
 audit-results/
@@ -80,20 +80,28 @@ audit-results/
 # verification, never meant to be committed.
 
 # Audit / report PDFs & other local-only test artifacts
-*.pdf
+/*.pdf
 /Reports/
 !src/components/portal/reports/**
-test_*.pdf
+/test_*.pdf
 *-Audit-Report.pdf
 
 # Proof screenshots & test images
-*.png
-*.jpg
-*.jpeg
-*.webp
-*.gif
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.gif
 !src/assets/**
 !public/**
 *_proof.*
 *_result.*
 *_screenshot.*
+
+# Local sprint evidence, traces and browser diagnostics at repository root
+/Sprint[1-9]-review/
+/Sprint10-review/
+/blob-report/
+/playwright/.cache/
+/.lighthouseci/
+/lighthouse-report.*

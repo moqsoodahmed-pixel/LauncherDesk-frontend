@@ -110,7 +110,7 @@ export function CardHead({ title, sub, actions }) {
     <div style={{ padding:'14px 20px', borderBottom:'1px solid #E2E8F0', display:'flex', alignItems:'center', justifyContent:'space-between', gap:12 }}>
       <div>
         <div style={{ fontSize:15, fontWeight:700, color:'#1C2434' }}>{title}</div>
-        {sub && <div style={{ fontSize:12, color:'#94A3B8', marginTop:2 }}>{sub}</div>}
+        {sub && <div style={{ fontSize:12, color:'var(--copy)', marginTop:2 }}>{sub}</div>}
       </div>
       {actions && <div style={{ display:'flex', gap:8 }}>{actions}</div>}
     </div>
@@ -161,7 +161,7 @@ export function Table({ head, children, empty='No records found.' }) {
         <thead>
           <tr>
             {head.map(h => (
-              <th key={h} style={{ textAlign:'left', padding:'10px 16px', fontSize:11.5, fontWeight:600, textTransform:'uppercase', letterSpacing:'.06em', color:'#94A3B8', background:'#F8FAFC', borderBottom:'1px solid #E2E8F0' }}>
+              <th key={h} style={{ textAlign:'left', padding:'10px 16px', fontSize:11.5, fontWeight:600, textTransform:'uppercase', letterSpacing:'.06em', color:'var(--copy)', background:'#F8FAFC', borderBottom:'1px solid #E2E8F0' }}>
                 {h}
               </th>
             ))}
@@ -240,7 +240,7 @@ export function InfoGrid({ rows }) {
       <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(180px,1fr))', gap:10 }}>
         {rows.map(([l, v]) => (
           <div key={l} style={{ background:'#F8FAFC', borderRadius:8, padding:'10px 14px' }}>
-            <div style={{ fontSize:11, fontWeight:600, color:'#94A3B8', textTransform:'uppercase', letterSpacing:'.06em', marginBottom:3 }}>{l}</div>
+            <div style={{ fontSize:11, fontWeight:600, color:'var(--copy)', textTransform:'uppercase', letterSpacing:'.06em', marginBottom:3 }}>{l}</div>
             <div style={{ fontSize:13.5, fontWeight:600, color:'#1C2434', wordBreak:'break-word' }}>{v || '—'}</div>
           </div>
         ))}
@@ -289,7 +289,7 @@ export function Spinner() {
 
 export function EmptyState({ msg = 'No records found.', icon }) {
   return (
-    <div style={{ textAlign:'center', padding:'48px 24px', color:'#94A3B8' }}>
+    <div style={{ textAlign:'center', padding:'48px 24px', color:'var(--copy)' }}>
       {icon && <div style={{ fontSize:36, marginBottom:12 }}>{icon}</div>}
       <div style={{ fontSize:14 }}>{msg}</div>
     </div>

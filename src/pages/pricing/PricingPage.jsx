@@ -1,3 +1,4 @@
+import TopicArt from '../../components/TopicArt'
 import { useEffect, useState } from 'react'
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom'
 import { useUserAuth } from '../../context/UserAuthContext'
@@ -214,20 +215,25 @@ export default function PricingPage() {
       {!isDM && (
         <header className="page-hero">
           <div className="wrap">
-            <nav className="crumb reveal-up in">
-              <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
-              <span className="cur">Pricing</span>
-            </nav>
-            <span className="eyebrow reveal-up in" style={{ marginTop: 16, display: 'inline-flex' }}>
-              Transparent pricing
-            </span>
-            <h1 className="reveal-up in">
-              Transparent pricing. Clear scope.
-            </h1>
-            <p className="lead reveal-up in">
-              Every business is different. Choose a plan that matches your stage, or tell us what you need and we'll put together a custom quote.
-            </p>
+          <div className="topic-frame">
+            <div className="topic-copy">
+              <nav className="crumb reveal-up in">
+                  <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
+                  <span className="cur">Pricing</span>
+                </nav>
+                <span className="eyebrow reveal-up in" style={{ marginTop: 16, display: 'inline-flex' }}>
+                  Transparent pricing
+                </span>
+                <h1 className="reveal-up in">
+                  Transparent pricing. Clear scope.
+                </h1>
+                <p className="lead reveal-up in">
+                  Every business is different. Choose a plan that matches your stage, or tell us what you need and we'll put together a custom quote.
+                </p>
+            </div>
+            <TopicArt kind="pricing" />
           </div>
+        </div>
         </header>
       )}
 
@@ -265,12 +271,12 @@ export default function PricingPage() {
                 : !isLoggedIn ? 'Login to Pay' : (plan.cta || `Pay ₹${plan.amount?.toLocaleString('en-IN') || plan.name}`)
 
               return (
-                <div key={plan.name} className="card reveal-up in" style={{
+                <div key={plan.name} className="card plan-comparison reveal-up in" data-featured={plan.primary} style={{
                   border: plan.primary ? '1.5px solid #38BDF8' : '1px solid var(--line)',
                   position: 'relative',
                   overflow: 'visible',
                   transform: plan.primary ? 'translateY(-8px)' : undefined,
-                  boxShadow: plan.primary ? '0 24px 64px rgba(0, 0, 0, 0.7), 0 0 32px rgba(30, 111, 251, 0.25)' : '0 12px 32px rgba(0, 0, 0, 0.45)',
+                  boxShadow: 'var(--lift)',
                   display: 'flex',
                   flexDirection: 'column',
                   height: '100%',
@@ -280,7 +286,7 @@ export default function PricingPage() {
                   
                   {/* Card top bar */}
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                    <div style={{fontSize:10.5,fontFamily:'var(--font)',fontWeight:800,letterSpacing:'.14em',textTransform:'uppercase',color:'#38BDF8'}}>{plan.name}</div>
+                    <div style={{fontSize:10.5,fontFamily:'var(--font)',fontWeight:800,letterSpacing:'.14em',textTransform:'uppercase',color:'var(--action)'}}>{plan.name}</div>
                     {isDM && plan.badge && (
                       <span style={{
                         fontSize: 11,
@@ -289,7 +295,7 @@ export default function PricingPage() {
                         padding: '3px 10px',
                         borderRadius: 99,
                         background: 'rgba(30,111,251,0.15)',
-                        color: '#38BDF8',
+                        color: 'var(--action)',
                         letterSpacing: '.02em'
                       }}>
                         {plan.badge}
@@ -297,7 +303,7 @@ export default function PricingPage() {
                     )}
                   </div>
 
-                  <h3 style={{fontSize:21,fontWeight:800,marginBottom:12,color:'#FFFFFF',minHeight: isDM ? 54 : undefined}}>{plan.subtitle}</h3>
+                  <h3 style={{fontSize:21,fontWeight:800,marginBottom:12,color:'var(--ink)',minHeight: isDM ? 54 : undefined}}>{plan.subtitle}</h3>
 
                   {/* Top Price Section (Sample style adapted to LauncherDesk theme) */}
                   {isDM && plan.amount ? (
@@ -312,7 +318,7 @@ export default function PricingPage() {
                       <span style={{
                         fontSize: 20,
                         fontWeight: 700,
-                        color: '#FFFFFF',
+                        color: 'var(--ink)',
                         fontFamily: 'var(--font)',
                         lineHeight: 1,
                       }}>
@@ -322,7 +328,7 @@ export default function PricingPage() {
                         fontSize: 'clamp(34px, 3.6vw, 42px)',
                         fontWeight: 900,
                         letterSpacing: '-.03em',
-                        color: '#FFFFFF',
+                        color: 'var(--ink)',
                         fontFamily: 'var(--font)',
                         lineHeight: 1,
                       }}>
@@ -390,11 +396,11 @@ export default function PricingPage() {
       {/* Custom */}
       <section className="section section-warm">
         <div className="wrap">
-          <div className="card reveal-up" style={{background:'linear-gradient(135deg, rgba(30, 136, 229, 0.16) 0%, rgba(124, 77, 255, 0.12) 100%)',border:'1px solid rgba(255,255,255,0.1)',backdropFilter:'blur(20px)',WebkitBackdropFilter:'blur(20px)',borderRadius:20,color:'#fff',display:'flex',justifyContent:'space-between',alignItems:'center',gap:24,flexWrap:'wrap',padding:'34px 38px',boxShadow:'0 16px 40px rgba(0,0,0,0.5)'}}>
+          <div className="card reveal-up" style={{background:'linear-gradient(135deg, rgba(30, 136, 229, 0.16) 0%, rgba(124, 77, 255, 0.12) 100%)',border:'1px solid var(--edge)',backdropFilter:'blur(20px)',WebkitBackdropFilter:'blur(20px)',borderRadius:20,color:'#fff',display:'flex',justifyContent:'space-between',alignItems:'center',gap:24,flexWrap:'wrap',padding:'34px 38px',boxShadow:'var(--lift)'}}>
             <div>
-              <div style={{fontSize:11,fontFamily:'var(--font)',fontWeight:800,letterSpacing:'.14em',textTransform:'uppercase',color:'#2196F3',marginBottom:8}}>CUSTOM REQUIREMENT</div>
-              <h3 style={{color:'#fff',fontSize:22,marginBottom:8}}>Need something specific?</h3>
-              <p style={{color:'#B9C2CF',maxWidth:520}}>Need a specific service not in the plans above? Or a combination of services tailored to your business? Tell us what you need — we'll put together the right recommendation and a clear quote.</p>
+              <div style={{fontSize:11,fontFamily:'var(--font)',fontWeight:800,letterSpacing:'.14em',textTransform:'uppercase',color:'var(--action)',marginBottom:8}}>CUSTOM REQUIREMENT</div>
+              <h3 style={{color:'var(--ink)',fontSize:22,marginBottom:8}}>Need something specific?</h3>
+              <p style={{color:'var(--copy)',maxWidth:520}}>Need a specific service not in the plans above? Or a combination of services tailored to your business? Tell us what you need — we'll put together the right recommendation and a clear quote.</p>
             </div>
             <a className="btn btn-primary" style={{flexShrink:0}} href="/company/contact">Get a Custom Quote</a>
           </div>

@@ -1,6 +1,6 @@
+import { useModal } from './useDialogFocus'
 import { useEffect, useRef, useState, useCallback } from 'react'
-import { motion } from 'framer-motion'
-import logoImg from '../assets/launcherdesk-logo-animated-BMOHLLXe.gif'
+import logoImg from '../assets/launcherdesk-logo-transparent.png'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useUserAuth } from '../context/UserAuthContext'
 import { usePortalAuth } from '../context/PortalAuthContext'
@@ -27,47 +27,40 @@ const I = {
 const SEARCH_STYLES = `
 .ld-search-wrap{position:relative;display:flex;align-items:center}
 .ld-search-btn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid rgba(0,0,0,.08);border-radius:999px;background:rgba(0,0,0,.04);box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;transition:all .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,background .18s,color .18s;color:#1E293B;flex-shrink:0}
-.ld-search-btn:hover{background:linear-gradient(135deg, #1E90FF 0%, #8B5CF6 100%) !important;color:#FFFFFF !important;transform:scale(1.04) !important;border-color:transparent !important;box-shadow:0 4px 18px rgba(30,144,255,.40), 0 2px 10px rgba(139,92,246,.35) !important}
+.ld-search-btn:hover{background:var(--grad) !important;color:var(--ink) !important;transform:scale(1.04) !important;border-color:transparent !important;box-shadow:0 4px 18px rgba(30,144,255,.40), 0 2px 10px rgba(139,92,246,.35) !important}
 .ld-search-btn svg{stroke:currentColor;transition:stroke .22s ease}
-.ld-search-btn:hover svg{stroke:#FFFFFF}
+.ld-search-btn:hover svg{stroke:var(--ink)}
 @media (max-width: 640px) {
   .ld-search-btn { width: 34px; height: 34px; }
   .ld-search-btn svg { width: 15px; height: 15px; }
 }
-.ld-search-overlay{position:fixed;inset:0;z-index:999;background:rgba(10,14,20,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:flex-start;justify-content:center;padding-top:80px;animation:srchIn .15s ease}
+.ld-search-overlay{position:fixed;inset:0;z-index:999;background:white;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:flex-start;justify-content:center;padding-top:80px;animation:srchIn .15s ease}
 @keyframes srchIn{from{opacity:0}to{opacity:1}}
-.ld-search-box{background:rgba(22,27,34,.96);border:1px solid rgba(255,255,255,.08);border-radius:18px;width:100%;max-width:620px;box-shadow:0 24px 64px rgba(0,0,0,.6),0 0 32px rgba(30,111,251,.15);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);overflow:hidden;animation:srchUp .2s cubic-bezier(.16,1,.3,1)}
+.ld-search-box{background:white;border:1px solid var(--edge);border-radius:18px;width:100%;max-width:620px;box-shadow:var(--lift);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);overflow:hidden;animation:srchUp .2s cubic-bezier(.16,1,.3,1)}
 @keyframes srchUp{from{transform:translateY(-16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
-.ld-search-input-row{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
-.ld-search-input{flex:1;border:none;outline:none;font-size:16px;font-family:inherit;color:#FFFFFF;background:transparent}
-.ld-search-input::placeholder{color:#B9C2CF}
-.ld-search-esc{display:flex;align-items:center;justify-content:center;width:26px;height:26px;color:#94A3B8;border:1px solid rgba(255,255,255,.12);border-radius:6px;background:rgba(255,255,255,.05);cursor:pointer;flex-shrink:0;padding:0;transition:all .15s}
-.ld-search-esc:hover{background:rgba(56,189,248,.12);color:#38BDF8;border-color:rgba(56,189,248,.3)}
+.ld-search-input-row{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--edge)}
+.ld-search-input{flex:1;border:none;outline:none;font-size:16px;font-family:inherit;color:var(--ink);background:transparent}
+.ld-search-input::placeholder{color:var(--copy)}
+.ld-search-esc{display:flex;align-items:center;justify-content:center;width:26px;height:26px;color:var(--copy);border:1px solid var(--edge);border-radius:6px;background:rgba(255,255,255,.05);cursor:pointer;flex-shrink:0;padding:0;transition:all .15s}
+.ld-search-esc:hover{background:rgba(56,189,248,.12);color:var(--action);border-color:rgba(56,189,248,.3)}
 .ld-search-result{display:flex;align-items:flex-start;gap:12px;padding:12px 20px;cursor:pointer;transition:background .12s;text-decoration:none;color:inherit}
 .ld-search-result:hover,.ld-search-result:focus{background:rgba(255,255,255,.06);outline:none}
-.ld-search-result-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(30,111,251,.15);color:#38BDF8;border:1px solid rgba(30,111,251,.25);flex-shrink:0;margin-top:2px;letter-spacing:.04em}
-.ld-search-result-title{font-size:13.5px;font-weight:700;color:#FFFFFF;line-height:1.3;margin-bottom:2px}
-.ld-search-result-desc{font-size:12px;color:#B9C2CF;line-height:1.4}
-.ld-search-empty{padding:32px 20px;text-align:center;color:#B9C2CF;font-size:14px}
-.ld-search-hint{padding:16px 20px;font-size:12px;color:#B9C2CF;line-height:1.8}
+.ld-search-result-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(30,111,251,.15);color:var(--action);border:1px solid rgba(30,111,251,.25);flex-shrink:0;margin-top:2px;letter-spacing:.04em}
+.ld-search-result-title{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:2px}
+.ld-search-result-desc{font-size:12px;color:var(--copy);line-height:1.4}
+.ld-search-empty{padding:32px 20px;text-align:center;color:var(--copy);font-size:14px}
+.ld-search-hint{padding:16px 20px;font-size:12px;color:var(--copy);line-height:1.8}
 .ld-search-hint-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.ld-search-chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;color:#FFFFFF;cursor:pointer;font-family:inherit;transition:all .15s}
-.ld-search-chip:hover{background:rgba(30,111,251,.15);border-color:rgba(30,111,251,.3);color:#38BDF8}
+.ld-search-chip{background:rgba(255,255,255,.06);border:1px solid var(--edge);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;font-family:inherit;transition:all .15s}
+.ld-search-chip:hover{background:rgba(30,111,251,.15);border-color:rgba(30,111,251,.3);color:var(--action)}
 `
 
 /* ─── Search overlay ─────────────────────────────────────────────────────── */
 function SearchOverlay({ onClose }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState([])
-  const inputRef = useRef(null)
+  const { ref: dialogRef, dismiss } = useModal(onClose)
   const navigate = useNavigate()
-
-  useEffect(() => {
-    inputRef.current?.focus()
-    const onKey = e => { if (e.key === 'Escape') onClose() }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [onClose])
 
   const handleQuery = useCallback(q => {
     setQuery(q)
@@ -82,12 +75,11 @@ function SearchOverlay({ onClose }) {
   const suggestions = ['Private Limited Registration', 'GST Registration', 'Trademark', 'Virtual Office', 'Payroll']
 
   return (
-    <div className="ld-search-overlay" onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="ld-search-box" role="dialog" aria-label="Site search" aria-modal="true">
+    <div className="ld-search-overlay" onClick={e => { if (e.target === e.currentTarget) dismiss() }}>
+      <div ref={dialogRef} className="ld-search-box" role="dialog" aria-label="Site search" aria-modal="true">
         <div className="ld-search-input-row">
           <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="#94A3B8" strokeWidth={2} strokeLinecap="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></svg>
           <input
-            ref={inputRef}
             className="ld-search-input"
             placeholder="Search services, registrations, compliance…"
             value={query}
@@ -95,7 +87,7 @@ function SearchOverlay({ onClose }) {
             aria-label="Search"
             autoComplete="off"
           />
-          <button className="ld-search-esc" onClick={onClose} aria-label="Close search">
+          <button className="ld-search-esc" onClick={dismiss} aria-label="Close search">
             <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
@@ -124,7 +116,7 @@ function SearchOverlay({ onClose }) {
           ))}
           {!query && (
             <div className="ld-search-hint">
-              <span style={{ fontWeight: 600, color: '#B9C2CF' }}>Quick searches</span>
+              <span style={{ fontWeight: 600, color: 'var(--copy)' }}>Quick searches</span>
               <div className="ld-search-hint-row">
                 {suggestions.map(s => (
                   <button key={s} className="ld-search-chip" onClick={() => handleQuery(s)}>{s}</button>
@@ -415,8 +407,7 @@ function LoginDropdown() {
               width: 26,
               height: 26,
               borderRadius: '50%',
-              background: 'linear-gradient(135deg, #1E90FF 0%, #8B5CF6 100%)',
-              color: '#FFFFFF',
+              background: 'var(--action)', color: 'white',
               fontSize: 12,
               fontWeight: 800,
               flexShrink: 0,
@@ -451,19 +442,19 @@ function LoginDropdown() {
               position: 'absolute',
               top: 'calc(100% + 8px)',
               right: 0,
-              background: 'rgba(15, 23, 42, 0.98)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
+              background: 'white',
+              border: '1px solid var(--edge)',
               backdropFilter: 'blur(24px)',
               WebkitBackdropFilter: 'blur(24px)',
               borderRadius: 14,
-              boxShadow: '0 20px 48px rgba(0, 0, 0, 0.45), 0 0 24px rgba(30, 111, 251, 0.18)',
-              minWidth: 240,
+              boxShadow: 'var(--lift)',
+              width: 'min(260px, calc(100vw - 80px))',
               overflow: 'hidden',
               zIndex: 200,
               animation: 'srchUp 0.18s cubic-bezier(0.16, 1, 0.3, 1)'
             }}
           >
-            <div style={{ padding: '14px 18px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+            <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--edge)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
                 <span
                   style={{
@@ -473,8 +464,7 @@ function LoginDropdown() {
                     width: 32,
                     height: 32,
                     borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #1E90FF 0%, #8B5CF6 100%)',
-                    color: '#FFFFFF',
+                    background: 'var(--action)', color: 'white',
                     fontSize: 13,
                     fontWeight: 800,
                     flexShrink: 0,
@@ -484,11 +474,11 @@ function LoginDropdown() {
                   {initial}
                 </span>
                 <div style={{ minWidth: 0, flex: 1 }}>
-                  <div style={{ fontSize: 13.5, fontWeight: 700, color: '#F8FAFC', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {activeUser.name || activeUser.fullName || activeUser.companyName || displayName}
                   </div>
                   {activeUser.email && (
-                    <div style={{ fontSize: 11, color: '#94A3B8', fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <div style={{ fontSize: 11, color: 'var(--copy)', fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {activeUser.email}
                     </div>
                   )}
@@ -498,7 +488,7 @@ function LoginDropdown() {
                 style={{
                   display: 'inline-block',
                   fontSize: 10,
-                  color: '#38BDF8',
+                  color: 'var(--action)',
                   fontWeight: 700,
                   textTransform: 'uppercase',
                   letterSpacing: '.06em',
@@ -521,7 +511,7 @@ function LoginDropdown() {
                 padding: '12px 18px',
                 fontSize: 13.5,
                 fontWeight: 600,
-                color: '#38BDF8',
+                color: 'var(--action)',
                 textDecoration: 'none',
                 transition: 'background .15s'
               }}
@@ -548,12 +538,12 @@ function LoginDropdown() {
                 padding: '12px 18px',
                 fontSize: 13.5,
                 fontWeight: 600,
-                color: '#F87171',
+                color: '#b42318',
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
                 fontFamily: 'inherit',
-                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+                borderTop: '1px solid var(--edge)',
                 transition: 'background .15s'
               }}
               onMouseEnter={e => e.currentTarget.style.background = 'rgba(239, 68, 68, 0.10)'}
@@ -575,31 +565,7 @@ function LoginDropdown() {
       <Link
         to="/user/login"
         className="nav-login-btn"
-        style={{
-          display: 'flex', alignItems: 'center', gap: 6,
-          border: '1px solid rgba(0,0,0,.10)',
-          background: 'rgba(0,0,0,.04)',
-          borderRadius: 999, padding: '0 18px', height: 38,
-          fontSize: 13.5, fontWeight: 700, cursor: 'pointer',
-          color: '#1E293B', fontFamily: 'inherit', letterSpacing: '.01em',
-          boxShadow: '0 1px 2px rgba(0,0,0,.05)',
-          textDecoration: 'none',
-          transition: 'all .22s cubic-bezier(.16,1,.3,1)'
-        }}
-        onMouseEnter={e => {
-          e.currentTarget.style.background = '#FFFFFF'
-          e.currentTarget.style.borderColor = '#1E90FF'
-          e.currentTarget.style.color = '#1E90FF'
-          e.currentTarget.style.boxShadow = '0 4px 16px rgba(30,144,255,.25)'
-          e.currentTarget.style.transform = 'translateY(-1px)'
-        }}
-        onMouseLeave={e => {
-          e.currentTarget.style.background = 'rgba(0,0,0,.04)'
-          e.currentTarget.style.borderColor = 'rgba(0,0,0,.10)'
-          e.currentTarget.style.color = '#1E293B'
-          e.currentTarget.style.boxShadow = '0 1px 2px rgba(0,0,0,.05)'
-          e.currentTarget.style.transform = 'none'
-        }}
+        aria-label="Login"
       >
         <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2}><circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" /></svg>
         <span>Login</span>
@@ -624,71 +590,18 @@ export default function Navbar({ activePage = '' }) {
   )
 
   const navRef = useRef(null)
-  const mainNavRef = useRef(null)
   const [searchOpen, setSearchOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [hoveredNav, setHoveredNav] = useState(null)
-  const [pill, setPill] = useState({ left: 0, width: 0, opacity: 0 })
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  // Sliding active-item pill: settle on the active item, glide to whichever is hovered
-  const movePillTo = useCallback(el => {
-    const nav = mainNavRef.current
-    if (!nav || !el) return
-    const navRect = nav.getBoundingClientRect()
-    const rect = el.getBoundingClientRect()
-    setPill({ left: rect.left - navRect.left, width: rect.width, opacity: 1 })
-  }, [])
-
-  const restorePill = useCallback(() => {
-    const nav = mainNavRef.current
-    if (!nav) return
-    const activeEl = nav.querySelector('.nav-item.active')
-    if (activeEl) movePillTo(activeEl)
-    else setPill(p => ({ ...p, opacity: 0 }))
-  }, [movePillTo])
-
-  useEffect(() => { restorePill() }, [activePage, restorePill])
-
-  useEffect(() => {
-    window.addEventListener('resize', restorePill)
-    return () => window.removeEventListener('resize', restorePill)
-  }, [restorePill])
-
-  const onNavMouseOver = e => {
-    const item = e.target.closest('.nav-item')
-    if (item && mainNavRef.current?.contains(item)) {
-      if (item.classList.contains('nav-item--reg')) setHoveredNav('registrations')
-      else if (item.classList.contains('nav-item--it')) setHoveredNav('it-services')
-      else if (item.classList.contains('nav-item--market')) setHoveredNav('market')
-      else if (item.classList.contains('nav-item--office')) setHoveredNav('office-restore')
-      else if (item.classList.contains('nav-item--agreements')) setHoveredNav('agreements')
-      else if (item.classList.contains('nav-item--vo')) setHoveredNav('virtual-office')
-      else if (item.classList.contains('nav-item--estamp')) setHoveredNav('estamp')
-    }
-  }
-
-  // Close search/drawer on route change
+  // Highlight the group containing the current service.
   const location = useLocation()
-  useEffect(() => { setSearchOpen(false); setDrawerOpen(false) }, [location.pathname])
+  const registration = activePage === 'services' && /registration|incorporation|compliance|filing|startup-india-dpiit|iso-certification/.test(location.pathname)
 
-  // Prevent body scroll when search is open
-  useEffect(() => {
-    document.body.style.overflow = searchOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
-  }, [searchOpen])
+  useEffect(() => { setSearchOpen(false); setDrawerOpen(false) }, [location.pathname])
 
   // Keyboard shortcut: Ctrl+K / Cmd+K
   useEffect(() => {
     const handler = e => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); setSearchOpen(o => !o) }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k' && !document.querySelector('[role=dialog]:not([inert]):not(.ld-search-box)')) { e.preventDefault(); setSearchOpen(o => !o) }
     }
     document.addEventListener('keydown', handler)
     return () => document.removeEventListener('keydown', handler)
@@ -699,43 +612,86 @@ export default function Navbar({ activePage = '' }) {
     if (!nav) return
     const drops = nav.querySelectorAll('.nav-item[data-drop]')
 
+    const controller = new AbortController()
+    const options = { signal: controller.signal }
+    const toggle = (item, open) => {
+      item.classList.toggle('open', open)
+      item.querySelector('button').setAttribute('aria-expanded', String(open))
+    }
+    let leaveTimer
+    let switchTimer
+    function cancelTimers() {
+      clearTimeout(leaveTimer)
+      clearTimeout(switchTimer)
+    }
+    const closeAll = () => {
+      cancelTimers()
+      drops.forEach(item => toggle(item, false))
+    }
     drops.forEach(d => {
-      let t
       const btn = d.querySelector('button')
       const mega = d.querySelector('.mega')
-
+      toggle(d, false)
       function positionMega() {
         if (!mega) return
-        mega.style.left = ''; mega.style.right = ''; mega.style.transform = ''
-        const isWide = mega.classList.contains('mp-mega')
-        if (isWide) {
-          const vw = window.innerWidth
-          const mw = Math.min(mega.offsetWidth || 860, vw - 32)
-          const rect = d.getBoundingClientRect()
-          const cx = rect.left + rect.width / 2
-          let l = cx - mw / 2
-          if (l < 16) l = 16
-          if (l + mw > vw - 16) l = vw - 16 - mw
-          mega.style.left = (l - rect.left) + 'px'
-        } else {
-          const r = d.getBoundingClientRect()
-          const mwn = mega ? mega.offsetWidth || 320 : 320
-          if (r.left + mwn > window.innerWidth - 16) { mega.style.left = 'auto'; mega.style.right = '0' }
-        }
+        const rect = d.getBoundingClientRect()
+        const width = mega.offsetWidth
+        const ideal = rect.left + (rect.width - width) / 2
+        const left = Math.max(16, Math.min(ideal, document.documentElement.clientWidth - width - 16))
+        mega.style.left = (left - rect.left) + 'px'
+        mega.style.right = 'auto'
       }
 
-      const onEnter = () => { clearTimeout(t); drops.forEach(x => { if (x !== d) x.classList.remove('open') }); d.classList.add('open'); positionMega() }
-      const onLeave = () => { t = setTimeout(() => d.classList.remove('open'), 140) }
-      const onBtnClick = e => { e.preventDefault(); const o = d.classList.contains('open'); drops.forEach(x => x.classList.remove('open')); if (!o) { d.classList.add('open'); positionMega() } }
-
-      d.addEventListener('mouseenter', onEnter)
-      d.addEventListener('mouseleave', onLeave)
-      btn && btn.addEventListener('click', onBtnClick)
-      if (mega) { mega.addEventListener('mouseenter', () => clearTimeout(t)); mega.addEventListener('mouseleave', onLeave) }
+      const show = () => {
+        cancelTimers()
+        if (d.classList.contains('open')) return
+        closeAll()
+        toggle(d, true)
+        positionMega()
+      }
+      d.addEventListener('pointerenter', e => {
+        if (e.pointerType !== 'mouse') return
+        cancelTimers()
+        // Crossing a neighbouring trigger on the way into a wide panel
+        // should not switch categories unless the pointer settles there.
+        if (nav.querySelector('.nav-item.open') && !d.classList.contains('open')) {
+          switchTimer = setTimeout(show, 65)
+        } else show()
+      }, options)
+      d.addEventListener('pointerleave', e => {
+        if (e.pointerType !== 'mouse') return
+        cancelTimers()
+        leaveTimer = setTimeout(() => {
+          if (!nav.querySelector('.nav-item.open:hover, .nav-item.open :focus-visible')) closeAll()
+        }, 155)
+      }, options)
+      window.addEventListener('resize', () => {
+        if (d.classList.contains('open')) positionMega()
+      }, options)
+      btn.addEventListener('click', e => {
+        if (d.classList.contains('open') && (!e.detail || e.pointerType === 'touch')) closeAll()
+        else show()
+      }, options)
+      d.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeAll()
+          btn.focus()
+        } else if (e.key === 'ArrowDown' && e.target === btn) {
+          e.preventDefault()
+          show()
+          mega.querySelector('button, a')?.focus()
+        }
+      }, options)
+      d.addEventListener('focusout', e => {
+        if (!d.contains(e.relatedTarget)) toggle(d, false)
+      }, options)
     })
-
-    const onDocClick = e => { if (!e.target.closest('.nav-item')) drops.forEach(x => x.classList.remove('open')) }
-    document.addEventListener('click', onDocClick)
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeAll()
+    }, options)
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.nav-item') || e.target.closest('a')) closeAll()
+    }, options)
 
     nav.querySelectorAll('.mp-mega').forEach(mega => {
       const cats = mega.querySelectorAll('.mp-cat')
@@ -745,26 +701,18 @@ export default function Navbar({ activePage = '' }) {
         panels.forEach(p => p.classList.toggle('mp-panel--active', p.dataset.mpPanel === key))
       }
       cats.forEach(c => {
-        c.addEventListener('mouseenter', () => activate(c.dataset.mpCat))
-        c.addEventListener('click', e => { e.preventDefault(); activate(c.dataset.mpCat) })
+        c.addEventListener('mouseenter', () => activate(c.dataset.mpCat), options)
+        c.addEventListener('click', e => { e.preventDefault(); activate(c.dataset.mpCat) }, options)
       })
     })
 
-    return () => { document.removeEventListener('click', onDocClick) }
+    return () => {
+      cancelTimers()
+      controller.abort()
+    }
   }, [])
 
   const closeSearch = useCallback(() => setSearchOpen(false), [])
-
-  // Subtle mouse-following glass highlight across the navbar surface
-  const onHeaderMouseMove = e => {
-    const el = navRef.current
-    if (!el) return
-    const r = el.getBoundingClientRect()
-    el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`)
-    el.style.setProperty('--my', `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`)
-  }
-  const onHeaderMouseEnter = () => navRef.current?.classList.add('mouse-glow')
-  const onHeaderMouseLeave = () => navRef.current?.classList.remove('mouse-glow')
 
   return (
     <>
@@ -773,189 +721,54 @@ export default function Navbar({ activePage = '' }) {
       {searchOpen && <SearchOverlay onClose={closeSearch} />}
 
       <header
-        className={`site-header${scrolled ? ' is-scrolled' : ''}`}
+        className="site-header"
         ref={navRef}
-        onMouseMove={onHeaderMouseMove}
-        onMouseEnter={onHeaderMouseEnter}
-        onMouseLeave={onHeaderMouseLeave}
       >
         <div className="header-in">
           <Link to="/" className="nav-logo-link" aria-label="LauncherDesk Home">
             <img src={logoImg} alt="LauncherDesk" className="nav-logo-img" />
           </Link>
 
-          <nav className="main-nav" id="mainNav" ref={mainNavRef} onMouseOver={onNavMouseOver} onMouseLeave={() => setHoveredNav(null)}>
-            <motion.div
-              className={`nav-item${activePage === 'registrations' ? ' active' : ''} nav-item--reg`}
+          <nav className="main-nav" id="mainNav" aria-label="Main">
+            <div
+              className={`nav-item${registration || ['home','registrations','business-types'].includes(activePage) ? ' active' : ''} nav-item--reg`}
               data-drop="true"
-              onMouseEnter={() => setHoveredNav('registrations')}
-              animate={{ scale: hoveredNav === 'registrations' ? 1.03 : 1 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
               style={{ position: 'relative' }}
             >
-              {hoveredNav === 'registrations' && (
-                <motion.div
-                  layoutId="navHoverPill"
-                  className="nav-hover-pill"
-                  transition={{ type: "spring", stiffness: 450, damping: 32, mass: 0.6 }}
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 999,
-                    background: 'linear-gradient(135deg, #1E90FF 0%, #8B5CF6 100%)',
-                    boxShadow: '0 4px 18px rgba(30, 144, 255, 0.40), 0 2px 10px rgba(139, 92, 246, 0.35)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                  }}
-                />
-              )}
-              {activePage === 'registrations' && hoveredNav !== 'registrations' && (
-                <div
-                  className="nav-active-pill"
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 999,
-                    background: 'linear-gradient(135deg, #197AD9 0%, #764ED1 100%)',
-                    boxShadow: '0 2px 10px rgba(25, 122, 217, 0.30)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                  }}
-                />
-              )}
-              <button style={{ position: 'relative', zIndex: 1, color: (hoveredNav === 'registrations' || activePage === 'registrations') ? '#FFFFFF' : '#1E293B', transition: 'color 0.22s ease' }}>
+              <button style={{ position: 'relative', zIndex: 1, color: 'inherit', transition: 'color 0.22s ease' }}>
                 Start a Business <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d={I.chev} /></svg>
               </button>
               <MegaRegistrations />
-            </motion.div>
+            </div>
 
-            <motion.div
-              className={`nav-item${activePage === 'it-services' ? ' active' : ''} nav-item--wide nav-item--it`}
+            <div
+              className={`nav-item${!registration && ['services','it-services'].includes(activePage) ? ' active' : ''} nav-item--wide nav-item--it`}
               data-drop="true"
-              onMouseEnter={() => setHoveredNav('it-services')}
-              animate={{ scale: hoveredNav === 'it-services' ? 1.03 : 1 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
               style={{ position: 'relative' }}
             >
-              {hoveredNav === 'it-services' && (
-                <motion.div
-                  layoutId="navHoverPill"
-                  className="nav-hover-pill"
-                  transition={{ type: "spring", stiffness: 450, damping: 32, mass: 0.6 }}
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 999,
-                    background: 'linear-gradient(135deg, #1E90FF 0%, #8B5CF6 100%)',
-                    boxShadow: '0 4px 18px rgba(30, 144, 255, 0.40), 0 2px 10px rgba(139, 92, 246, 0.35)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                  }}
-                />
-              )}
-              {activePage === 'it-services' && hoveredNav !== 'it-services' && (
-                <div
-                  className="nav-active-pill"
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 999,
-                    background: 'linear-gradient(135deg, #197AD9 0%, #764ED1 100%)',
-                    boxShadow: '0 2px 10px rgba(25, 122, 217, 0.30)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                  }}
-                />
-              )}
-              <button style={{ position: 'relative', zIndex: 1, color: (hoveredNav === 'it-services' || activePage === 'it-services') ? '#FFFFFF' : '#1E293B', transition: 'color 0.22s ease' }}>
+              <button style={{ position: 'relative', zIndex: 1, color: 'inherit', transition: 'color 0.22s ease' }}>
                 IT Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d={I.chev} /></svg>
               </button>
               <MegaIT />
-            </motion.div>
+            </div>
 
-            <motion.div
+            <div
               className={`nav-item${activePage === 'market' ? ' active' : ''} nav-item--market`}
               data-drop="true"
-              onMouseEnter={() => setHoveredNav('market')}
-              animate={{ scale: hoveredNav === 'market' ? 1.03 : 1 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
               style={{ position: 'relative' }}
             >
-              {hoveredNav === 'market' && (
-                <motion.div
-                  layoutId="navHoverPill"
-                  className="nav-hover-pill"
-                  transition={{ type: "spring", stiffness: 450, damping: 32, mass: 0.6 }}
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 999,
-                    background: 'linear-gradient(135deg, #1E90FF 0%, #8B5CF6 100%)',
-                    boxShadow: '0 4px 18px rgba(30, 144, 255, 0.40), 0 2px 10px rgba(139, 92, 246, 0.35)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                  }}
-                />
-              )}
-              {activePage === 'market' && hoveredNav !== 'market' && (
-                <div
-                  className="nav-active-pill"
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 999,
-                    background: 'linear-gradient(135deg, #197AD9 0%, #764ED1 100%)',
-                    boxShadow: '0 2px 10px rgba(25, 122, 217, 0.30)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                  }}
-                />
-              )}
-              <button style={{ position: 'relative', zIndex: 1, color: (hoveredNav === 'market' || activePage === 'market') ? '#FFFFFF' : '#1E293B', transition: 'color 0.22s ease' }}>
+              <button style={{ position: 'relative', zIndex: 1, color: 'inherit', transition: 'color 0.22s ease' }}>
                 Marketplace <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d={I.chev} /></svg>
               </button>
               <MegaMarket />
-            </motion.div>
+            </div>
 
-            <motion.div
+            <div
               className={`nav-item${activePage === 'office-restore' ? ' active' : ''} nav-item--office`}
               data-drop="true"
-              onMouseEnter={() => setHoveredNav('office-restore')}
-              animate={{ scale: hoveredNav === 'office-restore' ? 1.03 : 1 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
               style={{ position: 'relative' }}
             >
-              {hoveredNav === 'office-restore' && (
-                <motion.div
-                  layoutId="navHoverPill"
-                  className="nav-hover-pill"
-                  transition={{ type: "spring", stiffness: 450, damping: 32, mass: 0.6 }}
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 999,
-                    background: 'linear-gradient(135deg, #1E90FF 0%, #8B5CF6 100%)',
-                    boxShadow: '0 4px 18px rgba(30, 144, 255, 0.40), 0 2px 10px rgba(139, 92, 246, 0.35)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                  }}
-                />
-              )}
-              {activePage === 'office-restore' && hoveredNav !== 'office-restore' && (
-                <div
-                  className="nav-active-pill"
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 999,
-                    background: 'linear-gradient(135deg, #197AD9 0%, #764ED1 100%)',
-                    boxShadow: '0 2px 10px rgba(25, 122, 217, 0.30)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                  }}
-                />
-              )}
-              <button style={{ position: 'relative', zIndex: 1, color: (hoveredNav === 'office-restore' || activePage === 'office-restore') ? '#FFFFFF' : '#1E293B', transition: 'color 0.22s ease' }}>
+              <button style={{ position: 'relative', zIndex: 1, color: 'inherit', transition: 'color 0.22s ease' }}>
                 Office Setup <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d={I.chev} /></svg>
               </button>
               <div className="mega" style={{ minWidth: 300, padding: '8px 0' }}>
@@ -966,47 +779,14 @@ export default function Navbar({ activePage = '' }) {
                   <SvcLink href="/office-restore/coworking" title="Co-working" desc="Hot desks, cabins & meeting rooms" />
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
+            <div
               className={`nav-item${activePage === 'agreements' ? ' active' : ''} nav-item--wide nav-item--agreements`}
               data-drop="true"
-              onMouseEnter={() => setHoveredNav('agreements')}
-              animate={{ scale: hoveredNav === 'agreements' ? 1.03 : 1 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
               style={{ position: 'relative' }}
             >
-              {hoveredNav === 'agreements' && (
-                <motion.div
-                  layoutId="navHoverPill"
-                  className="nav-hover-pill"
-                  transition={{ type: "spring", stiffness: 450, damping: 32, mass: 0.6 }}
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 999,
-                    background: 'linear-gradient(135deg, #1E90FF 0%, #8B5CF6 100%)',
-                    boxShadow: '0 4px 18px rgba(30, 144, 255, 0.40), 0 2px 10px rgba(139, 92, 246, 0.35)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                  }}
-                />
-              )}
-              {activePage === 'agreements' && hoveredNav !== 'agreements' && (
-                <div
-                  className="nav-active-pill"
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 999,
-                    background: 'linear-gradient(135deg, #197AD9 0%, #764ED1 100%)',
-                    boxShadow: '0 2px 10px rgba(25, 122, 217, 0.30)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                  }}
-                />
-              )}
-              <button style={{ position: 'relative', zIndex: 1, color: (hoveredNav === 'agreements' || activePage === 'agreements') ? '#FFFFFF' : '#1E293B', transition: 'color 0.22s ease' }}>
+              <button style={{ position: 'relative', zIndex: 1, color: 'inherit', transition: 'color 0.22s ease' }}>
                 Agreements <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d={I.chev} /></svg>
               </button>
               <div className="mega" style={{ minWidth: 640, padding: '18px 20px' }}>
@@ -1037,109 +817,43 @@ export default function Navbar({ activePage = '' }) {
                   <SvcLink href="/agreements" title="View all Deeds & Agreements" desc="Browse every document type" />
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
+            <div
               className={`nav-item${activePage === 'virtual-office' ? ' active' : ''} nav-item--vo`}
-              onMouseEnter={() => setHoveredNav('virtual-office')}
-              animate={{ scale: hoveredNav === 'virtual-office' ? 1.03 : 1 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
               style={{ position: 'relative' }}
             >
-              {hoveredNav === 'virtual-office' && (
-                <motion.div
-                  layoutId="navHoverPill"
-                  className="nav-hover-pill"
-                  transition={{ type: "spring", stiffness: 450, damping: 32, mass: 0.6 }}
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 999,
-                    background: 'linear-gradient(135deg, #1E90FF 0%, #8B5CF6 100%)',
-                    boxShadow: '0 4px 18px rgba(30, 144, 255, 0.40), 0 2px 10px rgba(139, 92, 246, 0.35)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                  }}
-                />
-              )}
-              {activePage === 'virtual-office' && hoveredNav !== 'virtual-office' && (
-                <div
-                  className="nav-active-pill"
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 999,
-                    background: 'linear-gradient(135deg, #197AD9 0%, #764ED1 100%)',
-                    boxShadow: '0 2px 10px rgba(25, 122, 217, 0.30)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                  }}
-                />
-              )}
               <a
                 href="/virtual-office"
                 className="nav-restore"
                 style={{
                   position: 'relative',
                   zIndex: 1,
-                  color: (hoveredNav === 'virtual-office' || activePage === 'virtual-office') ? '#FFFFFF' : '#1E293B',
+                  color: 'inherit',
                   transition: 'color 0.22s ease'
                 }}
               >
                 Virtual Office
               </a>
-            </motion.div>
+            </div>
 
-            <motion.div
+            <div
               className={`nav-item${activePage === 'estamp' ? ' active' : ''} nav-item--estamp`}
-              onMouseEnter={() => setHoveredNav('estamp')}
-              animate={{ scale: hoveredNav === 'estamp' ? 1.03 : 1 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
               style={{ position: 'relative' }}
             >
-              {hoveredNav === 'estamp' && (
-                <motion.div
-                  layoutId="navHoverPill"
-                  className="nav-hover-pill"
-                  transition={{ type: "spring", stiffness: 450, damping: 32, mass: 0.6 }}
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 999,
-                    background: 'linear-gradient(135deg, #1E90FF 0%, #8B5CF6 100%)',
-                    boxShadow: '0 4px 18px rgba(30, 144, 255, 0.40), 0 2px 10px rgba(139, 92, 246, 0.35)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                  }}
-                />
-              )}
-              {activePage === 'estamp' && hoveredNav !== 'estamp' && (
-                <div
-                  className="nav-active-pill"
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    borderRadius: 999,
-                    background: 'linear-gradient(135deg, #197AD9 0%, #764ED1 100%)',
-                    boxShadow: '0 2px 10px rgba(25, 122, 217, 0.30)',
-                    zIndex: 0,
-                    pointerEvents: 'none'
-                  }}
-                />
-              )}
               <a
                 href="/estamp"
                 className="nav-restore"
                 style={{
                   position: 'relative',
                   zIndex: 1,
-                  color: (hoveredNav === 'estamp' || activePage === 'estamp') ? '#FFFFFF' : '#1E293B',
+                  color: 'inherit',
                   transition: 'color 0.22s ease'
                 }}
               >
                 E-Stamp
               </a>
-            </motion.div>
+            </div>
           </nav>
 
           <div className="header-cta">
@@ -1158,24 +872,6 @@ export default function Navbar({ activePage = '' }) {
               <a
                 className="btn btn-primary btn-sm hide-mobile nav-get-started-btn"
                 href="/services#finder"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 7,
-                  borderRadius: 999,
-                  padding: '0 20px',
-                  height: 38,
-                  fontSize: 13.5,
-                  fontWeight: 700,
-                  whiteSpace: 'nowrap',
-                  flexShrink: 0,
-                  background: 'linear-gradient(135deg, #1E90FF 0%, #8B5CF6 100%)',
-                  color: '#FFFFFF',
-                  boxShadow: '0 4px 18px rgba(30,144,255,0.38), 0 0 12px rgba(139,92,246,0.22)',
-                  border: 'none',
-                  textDecoration: 'none',
-                  transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)'
-                }}
               >
                 <span>Get Started</span>
                 <svg className="nav-arrow-icon" viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2.5}>

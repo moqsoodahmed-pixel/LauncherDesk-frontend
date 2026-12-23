@@ -45,7 +45,7 @@ function ProgressBar({ steps=[] }) {
   const pct  = Math.round((done/steps.length)*100)
   return (
     <div style={{marginTop:10}}>
-      <div style={{display:'flex',justifyContent:'space-between',fontSize:11.5,color:'#94A3B8',marginBottom:5}}><span>{done}/{steps.length} steps</span><span>{pct}%</span></div>
+      <div style={{display:'flex',justifyContent:'space-between',fontSize:11.5,color:'var(--copy)',marginBottom:5}}><span>{done}/{steps.length} steps</span><span>{pct}%</span></div>
       <div style={{height:5,borderRadius:99,background:'#E2E8F0'}}><div style={{height:'100%',width:`${pct}%`,background:'linear-gradient(90deg,#1D6FE0,#3B8FEF)',borderRadius:99}}/></div>
     </div>
   )
@@ -82,7 +82,7 @@ export default function UserServices() {
       </div>
       {error && <div style={{background:'#FEF2F2',border:'1px solid #FECACA',borderRadius:10,padding:'12px 16px',fontSize:14,color:'#DC2626',marginBottom:16}}>{error}</div>}
       {loading ? (
-        <div style={{textAlign:'center',padding:'60px 0',color:'#94A3B8'}}><style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style><div style={{width:32,height:32,border:'3px solid #E2E8F0',borderTopColor:'#1D6FE0',borderRadius:'50%',animation:'spin 1s linear infinite',margin:'0 auto 12px'}}/>Loading…</div>
+        <div style={{textAlign:'center',padding:'60px 0',color:'var(--copy)'}}><style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style><div style={{width:32,height:32,border:'3px solid #E2E8F0',borderTopColor:'#1D6FE0',borderRadius:'50%',animation:'spin 1s linear infinite',margin:'0 auto 12px'}}/>Loading…</div>
       ) : !orders.length ? (
         <div style={{background:'#fff',borderRadius:16,border:'1px solid #E8EEF6',padding:'60px 24px',textAlign:'center'}}>
           <div style={{fontSize:48,marginBottom:14}}>📋</div>
@@ -97,12 +97,12 @@ export default function UserServices() {
               <div className="ud-row-between" style={{marginBottom:10}}>
                 <div style={{flex:1,minWidth:0}}>
                   <h3 title={order.serviceTitle} style={{fontSize:15,fontWeight:700,color:'#1A2F4E',marginBottom:3,lineHeight:1.35,overflow:'hidden',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',overflowWrap:'anywhere'}}>{order.serviceTitle}</h3>
-                  {order.assignedProfessional?.name ? <p style={{fontSize:12,color:'#64748B',margin:0}}>{order.assignedProfessional.designation&&`${order.assignedProfessional.designation} · `}{order.assignedProfessional.name}</p> : <p style={{fontSize:12,color:'#94A3B8',margin:0}}>Professional being assigned</p>}
+                  {order.assignedProfessional?.name ? <p style={{fontSize:12,color:'#64748B',margin:0}}>{order.assignedProfessional.designation&&`${order.assignedProfessional.designation} · `}{order.assignedProfessional.name}</p> : <p style={{fontSize:12,color:'var(--copy)',margin:0}}>Professional being assigned</p>}
                 </div>
                 <div style={{flexShrink:0}}><StatusBadge status={order.status}/></div>
               </div>
               <ProgressBar steps={order.steps}/>
-              <div style={{display:'flex',justifyContent:'space-between',flexWrap:'wrap',gap:'4px 12px',fontSize:12,color:'#94A3B8',marginTop:10}}>
+              <div style={{display:'flex',justifyContent:'space-between',flexWrap:'wrap',gap:'4px 12px',fontSize:12,color:'var(--copy)',marginTop:10}}>
                 <span>Started {new Date(order.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span>
                 {order.expectedBy&&<span>Expected {new Date(order.expectedBy).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</span>}
               </div>

@@ -1,0 +1,146 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140">
+<defs>
+  <linearGradient id="blue" x2=".75" y2="1"><stop stop-color="#65c7ff"/><stop offset=".36" stop-color="#197af0"/><stop offset="1" stop-color="#073686"/></linearGradient>
+  <linearGradient id="navy" x2=".5" y2="1"><stop stop-color="#37679b"/><stop offset=".6" stop-color="#123567"/><stop offset="1" stop-color="#061633"/></linearGradient>
+  <linearGradient id="sheet" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#f9fcff"/><stop offset="1" stop-color="#c0d7f2"/></linearGradient>
+  <linearGradient id="silver"><stop stop-color="#849ab8"/><stop offset=".22" stop-color="#fff"/><stop offset=".55" stop-color="#c3d5e9"/><stop offset="1" stop-color="#627ca1"/></linearGradient>
+  <linearGradient id="brass"><stop stop-color="#9a5317"/><stop offset=".23" stop-color="#ffd487"/><stop offset=".46" stop-color="#fff2c2"/><stop offset=".8" stop-color="#dd9034"/><stop offset="1" stop-color="#9d5413"/></linearGradient>
+  <linearGradient id="glass" x2=".9" y2="1"><stop stop-color="#c5f4ff"/><stop offset=".45" stop-color="#4ab6ff"/><stop offset="1" stop-color="#154a98"/></linearGradient>
+  <linearGradient id="jade" x2=".6" y2="1"><stop stop-color="#50eed2"/><stop offset="1" stop-color="#027a75"/></linearGradient>
+  <radialGradient id="shadow"><stop stop-color="#123862" stop-opacity=".32"/><stop offset="1" stop-color="#275793" stop-opacity="0"/></radialGradient>
+  <pattern id="lines" width="58" height="7" patternUnits="userSpaceOnUse"><path d="M0 2H52" stroke="#85a3c7" stroke-width="2"/></pattern>
+  <pattern id="keys" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="7" height="5" rx="1" fill="#254773"/></pattern>
+  <pattern id="panes" width="10" height="11" patternUnits="userSpaceOnUse"><rect width="7" height="8" fill="url(#glass)"/></pattern>
+  <pattern id="pads" width="14" height="12" patternUnits="userSpaceOnUse"><rect width="11" height="9" y="2" rx="2" fill="#081831"/><rect width="11" height="9" rx="2" fill="url(#sheet)"/></pattern>
+  <g id="paper">
+    <rect x="-1" y="3" width="76" height="94" rx="5" fill="#90aacd"/>
+    <rect width="75" height="94" rx="5" fill="url(#sheet)" stroke="#b0c7e3"/>
+    <rect x="11" y="12" width="25" height="5" rx="2" fill="#1256ad"/>
+    <rect x="11" y="24" width="52" height="35" fill="url(#lines)"/>
+    <path d="M11 78h28m7 0h17" stroke="#9bb2cd" stroke-width="2"/>
+  </g>
+  <g id="plant">
+    <path d="M0 0Q-25-30-10-29Q-2-28 0 0Q-3-42 7-38Q14-35 0 0Q13-32 20-24Q23-17 0 0" fill="url(#jade)"/>
+    <path d="M-13-6H13L10 12Q0 16-10 12Z" fill="url(#silver)"/>
+    <ellipse cy="-6" rx="13" ry="3" fill="#e7edf3"/>
+  </g>
+  <!-- Formation folder and glass office tower -->
+  <g id="formation-back">
+    <g transform="translate(32 36) skewY(-7)">
+      <path d="M0 7Q0 0 7 0H41L53 10H108Q115 10 115 17V80Q115 90 105 90H10Q0 90 0 80Z" fill="url(#navy)"/>
+      <use href="#paper" transform="translate(15 5) rotate(-6) scale(.87)"/>
+      <use href="#paper" transform="translate(32 -5) rotate(4) scale(.91)"/>
+    </g>
+  </g>
+  <g id="formation-front">
+    <path d="M32 117L23 65Q22 57 31 56L80 51L92 58L149 52L145 103Q144 110 136 111L42 123Q34 123 32 117" fill="url(#blue)" stroke="#3986d9"/>
+    <path d="M27 59L79 53L92 60L146 54" stroke="#a8e2ff" stroke-width="2" fill="none"/>
+    <path d="M42 78L70 75M43 84L60 82" stroke="white" stroke-width="3"/>
+    <g transform="translate(113 49)">
+      <path d="M0 13L34 0L54 10V70L33 79L0 67Z" fill="url(#navy)"/>
+      <path d="M0 13L34 23V79L0 67" fill="url(#sheet)"/>
+      <path d="M0 13L34 0L54 10L34 23Z" fill="#fff"/>
+      <path d="M5 17H31V64H5Z" fill="url(#panes)" transform="skewY(17)"/>
+      <path d="M37 41H51V91H37Z" transform="skewY(-24)" fill="url(#panes)"/>
+    </g>
+  </g>
+  <!-- Licences -->
+  <g id="licence-back" transform="translate(49 12) rotate(8 42 50)">
+    <rect x="-3" y="4" width="91" height="110" rx="10" fill="#083370"/>
+    <rect width="90" height="110" rx="10" fill="url(#blue)"/>
+    <rect x="8" y="9" width="74" height="94" rx="5" fill="url(#sheet)"/>
+    <path d="M25 15V6Q25 0 36 0Q45-15 54 0Q65 0 65 6V15Z" fill="url(#silver)" stroke="#8aa4c5"/>
+    <path d="M34 35H70M34 54H63M34 73H69M34 91H54" stroke="#829ebe" stroke-width="4" stroke-linecap="round"/>
+    <path d="M16 33l5 5 8-11M16 52l5 5 8-11M16 71l5 5 8-11" stroke="#088e87" stroke-width="3" fill="none"/>
+  </g>
+  <g id="licence-front" transform="translate(133 87) rotate(14)">
+    <circle r="30" cy="4" fill="#073771"/><circle r="30" fill="url(#silver)"/>
+    <circle r="25" fill="url(#jade)" stroke="#fff"/>
+    <path d="M-13 0l9 9 17-19" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <!-- Contract and fountain pen -->
+  <g id="deed-back">
+    <use href="#paper" transform="translate(41 22) rotate(-8) scale(1.12 1.04)"/>
+    <use href="#paper" transform="translate(61 14) rotate(9) scale(1.1 1.06)"/>
+    <path d="M60 93q26-33 10 0t12-9q-2 15 16 5" stroke="#154baa" stroke-width="2" fill="none"/>
+    <path d="M52 39L43 81" stroke="#246bd4" stroke-width="4"/>
+  </g>
+  <g id="deed-front" transform="translate(150 24) rotate(28)">
+    <rect x="-8" width="16" height="86" rx="7" fill="url(#navy)" stroke="#061631"/>
+    <path d="M-5 6V74" stroke="#6c9ad5" stroke-width="2"/>
+    <path d="M-8 9H8V14H-8ZM-8 38H8V42H-8ZM-7 78H7L5 85H-5Z" fill="url(#brass)"/>
+    <rect x="1" y="10" width="3" height="22" rx="1" fill="#ffd090"/>
+    <path d="M-4 85H4L7 94L0 111L-7 94Z" fill="url(#brass)"/><path d="M0 95V111" stroke="#65441d"/>
+  </g>
+  <!-- Accounts -->
+  <g id="finance-back" transform="translate(22 34) rotate(-13)"><use href="#paper"/>
+    <path d="M13 65H63M13 52H63M40 27V66" stroke="#426eb1" fill="none"/>
+  </g>
+  <g id="finance-front" transform="translate(95 14) rotate(12)">
+    <rect x="-3" y="6" width="79" height="98" rx="10" fill="#071932"/>
+    <rect width="79" height="99" rx="10" fill="url(#navy)" stroke="#4775a5"/>
+    <rect x="8" y="9" width="63" height="20" rx="4" fill="url(#glass)" stroke="#061933" stroke-width="3"/>
+    <path d="M16 16H45" stroke="#e8ffff" stroke-width="2"/>
+    <path d="M14 36H70V96H14Z" fill="url(#pads)"/>
+    <rect x="56" y="72" width="11" height="21" rx="3" fill="#ffa336"/>
+    <path d="M58 82H65M61.5 78V86" stroke="#7d3616" stroke-width="2"/>
+  </g>
+  <!-- Software workstation -->
+  <g id="tech-back">
+    <g transform="translate(49 14) skewY(6)">
+      <rect x="-3" width="120" height="79" rx="7" fill="#496788"/>
+      <rect width="120" height="79" rx="7" fill="#081a38"/>
+      <rect x="6" y="6" width="108" height="65" rx="3" fill="url(#blue)"/>
+      <path d="M6 18H114M33 19V71" stroke="#97cbff"/>
+      <path d="M12 25H27M12 33H23M12 41H25" stroke="white" stroke-width="2"/>
+    </g>
+    <path d="M14 110L48 88L169 101L134 128L14 115Z" fill="#4b658e"/>
+    <path d="M14 110L48 88L169 101L134 123Z" fill="url(#silver)"/>
+    <path d="M33 107L54 92L154 102L132 118Z" fill="url(#keys)"/>
+  </g>
+  <g id="tech-front" transform="translate(91 42) skewY(-7)">
+    <rect y="4" width="85" height="56" rx="7" fill="#103976"/>
+    <rect width="85" height="56" rx="7" fill="url(#sheet)" stroke="#aed8ff"/>
+    <path d="M0 12H85" stroke="#aec8e7"/><path d="M8 6H21" stroke="#1376df" stroke-width="4" stroke-dasharray="3 2"/>
+    <path d="M32 23L21 34L32 44M54 23L65 34L54 44M47 20L39 47" stroke="#0961cc" stroke-linejoin="round" stroke-width="5" fill="none"/>
+  </g>
+  <!-- Office -->
+  <g id="workspace-back">
+    <path d="M20 100L91 63L181 91V99L113 132L20 108Z" fill="#7693b8"/>
+    <path d="M20 100L91 63L181 91L113 125Z" fill="url(#sheet)"/>
+    <path d="M20 100V42L91 10V64Z" fill="url(#glass)"/>
+    <path d="M91 10L181 39V91L91 64" fill="url(#sheet)"/>
+    <path d="M23 100V42L91 12V65M45 32V86M68 23V77" stroke="#285180" stroke-width="4" fill="none"/>
+    <path d="M100 22L140 35V56L100 43Z" fill="url(#navy)"/>
+    <path d="M104 27L136 37V52L104 42Z" fill="url(#blue)"/>
+    <use href="#plant" transform="translate(156 77) scale(.8)"/>
+    <path d="M60 66V98M104 80V110M127 69V94" stroke="#15304b" stroke-width="5"/>
+    <path d="M55 63L82 51L135 68V73L106 86L55 69Z" fill="#9b602e"/>
+    <path d="M55 63L82 51L135 68L106 80Z" fill="#f8c789"/>
+    <path d="M77 59L91 54L105 59L92 66Z" fill="#859cbb"/>
+    <path d="M77 59L74 45L91 51L92 66Z" fill="url(#navy)"/>
+  </g>
+  <g id="workspace-front" transform="translate(78 97)">
+    <path d="M0-9V13M-14 15L0 10L14 15M0 11L-3 19" stroke="#163768" stroke-width="4" fill="none"/>
+    <path d="M-16-7L0-18L21-13V-7L3 2L-16-2Z" fill="#153971"/>
+    <path d="M-16-9L0-18L21-13L4-5Z" fill="url(#blue)"/>
+    <rect x="-20" y="-27" width="24" height="25" rx="5" fill="url(#blue)" transform="skewY(16)"/>
+  </g>
+  <!-- Address and secured paperwork -->
+  <g id="address-back">
+    <path d="M18 94L70 63L109 72L145 56L181 88L125 123L85 114L49 128Z" fill="#859ebd"/>
+    <path d="M18 89L70 58L109 67L145 51L181 83L125 118L85 109L49 123Z" fill="url(#sheet)"/>
+    <path d="M70 58L85 109L125 118L109 67Z" fill="#b9d2f1"/>
+    <path d="M38 80L104 97L157 64M63 116L110 85L143 92" stroke="#fff" stroke-width="5" fill="none"/>
+    <ellipse cx="73" cy="91" rx="25" ry="9" fill="url(#shadow)"/>
+    <path d="M73 93C59 76 39 57 39 42A34 34 0 0 1 107 42C107 57 87 76 73 93" fill="url(#blue)"/>
+    <circle cx="73" cy="41" r="17" fill="url(#navy)"/><circle cx="74" cy="43" r="14" fill="white"/>
+  </g>
+  <g id="address-front" transform="translate(113 39) rotate(9)">
+    <use href="#paper" transform="scale(.72)"/>
+    <path d="M41 40L59 47V61Q56 77 41 83Q26 77 23 61V47Z" fill="url(#navy)" stroke="#81baff" stroke-width="2"/>
+    <path d="M36 58V54a5 5 0 0 1 10 0V58" stroke="white" stroke-width="3" fill="none"/>
+    <rect x="32" y="57" width="18" height="13" rx="3" fill="url(#brass)"/>
+  </g>
+</defs>
+</svg>

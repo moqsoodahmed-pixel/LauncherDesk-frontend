@@ -44,12 +44,12 @@ export const CERT_CSS = `
 .ldc-title em { display:block; font-style:normal; font-size:11px; margin-top:2px; color:#4B5B75; }
 .ldc-duty { flex:none; min-width:58px; text-align:center; border-radius:4px; padding:4px 6px 5px; color:#fff;
   background:linear-gradient(180deg,#1E4080,#1D5DB8); font-family:'Manrope',system-ui,sans-serif; }
-.ldc-duty small { display:block; font-size:8.5px; opacity:.8; }
+.ldc-duty small { display:block; font-size:10px; }
 .ldc-duty b { font-size:15px; font-weight:800; }
 .ldc-rows { display:grid; grid-template-columns:auto minmax(0,1fr); gap:5px 10px; font-size:11.5px; line-height:1.35; margin-top:8px; max-width:100%; }
 .ldc-rows dt { color:#4B5B75; white-space:nowrap; }
 .ldc-rows dd { margin:0; font-weight:700; color:#23324A; min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:break-word; }
-.ldc-rows dd.empty { font-weight:400; color:#9AA6B8; font-style:italic; }
+.ldc-rows dd.empty { font-weight:400; color:var(--hint); font-style:italic; }
 .ldc-rows dd.clamp { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .ldc-foot { display:flex; align-items:center; gap:10px; margin-top:12px; padding-top:10px; border-top:1px dashed #C5D1E3; }
 .ldc-qr { width:38px; height:38px; flex:none; border-radius:3px;

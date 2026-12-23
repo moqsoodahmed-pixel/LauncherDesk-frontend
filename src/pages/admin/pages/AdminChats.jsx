@@ -165,13 +165,13 @@ export default function AdminChats() {
                         <div style={{ fontWeight: 600 }}>{whoName(s)}</div>
                         {s.user
                           ? <span style={{ fontSize: 11, color: '#16A34A', fontWeight: 600 }}>Registered customer</span>
-                          : <span style={{ fontSize: 11, color: '#94A3B8' }}>Not linked to an account</span>}
+                          : <span style={{ fontSize: 11, color: 'var(--copy)' }}>Not linked to an account</span>}
                       </div>
                     </div>
                   </Td>
                   <Td>
                     <div style={{ fontSize: 13 }}>{whoPhone(s) || '—'}</div>
-                    <div style={{ fontSize: 11.5, color: '#94A3B8' }}>{whoEmail(s)}</div>
+                    <div style={{ fontSize: 11.5, color: 'var(--copy)' }}>{whoEmail(s)}</div>
                   </Td>
                   <Td style={{ maxWidth: 260 }}>
                     {s.lastMessage ? (
@@ -187,7 +187,7 @@ export default function AdminChats() {
                   <Td>
                     {s.convertedToLead ? <Badge type="success">Lead created</Badge> : <Badge type="neutral">Chat only</Badge>}
                   </Td>
-                  <Td style={{ color: '#94A3B8', fontSize: 12.5 }}>{fmtDateTime(s.updatedAt)}</Td>
+                  <Td style={{ color: 'var(--copy)', fontSize: 12.5 }}>{fmtDateTime(s.updatedAt)}</Td>
                   <Td>
                     <Btn variant="outline" size="sm" onClick={e => { e.stopPropagation(); openChat(s._id) }}>
                       <Ic d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8|M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6" size={12} />
@@ -250,7 +250,7 @@ export default function AdminChats() {
                   )}
                 </div>
                 {payments.length === 0 ? (
-                  <div style={{ fontSize: 13, color: '#94A3B8', background: '#F8FAFC', borderRadius: 8, padding: '10px 14px' }}>
+                  <div style={{ fontSize: 13, color: 'var(--copy)', background: '#F8FAFC', borderRadius: 8, padding: '10px 14px' }}>
                     No payments yet.
                   </div>
                 ) : (
@@ -260,13 +260,13 @@ export default function AdminChats() {
                         style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', fontSize: 13, borderTop: i ? '1px solid #E2E8F0' : 0, flexWrap: 'wrap' }}>
                         <div style={{ flex: 1, minWidth: 180 }}>
                           <div style={{ fontWeight: 600, color: '#1C2434' }}>{p.serviceTitle || 'Service payment'}</div>
-                          <div style={{ fontSize: 11.5, color: '#94A3B8', wordBreak: 'break-all' }}>
+                          <div style={{ fontSize: 11.5, color: 'var(--copy)', wordBreak: 'break-all' }}>
                             {p.razorpayPaymentId || p.razorpayOrderId}
                           </div>
                         </div>
                         <div style={{ fontWeight: 700 }}>₹{(p.amountRupees || 0).toLocaleString('en-IN')}</div>
                         <Badge type={PAY_BADGE[p.status] || 'neutral'}>{p.status}</Badge>
-                        <div style={{ fontSize: 12, color: '#94A3B8' }}>{fmtDate(p.verifiedAt || p.createdAt)}</div>
+                        <div style={{ fontSize: 12, color: 'var(--copy)' }}>{fmtDate(p.verifiedAt || p.createdAt)}</div>
                       </div>
                     ))}
                   </div>
@@ -285,7 +285,7 @@ export default function AdminChats() {
                   const isUser = m.role === 'user'
                   return (
                     <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: isUser ? 'flex-end' : 'flex-start' }}>
-                      <div style={{ fontSize: 11, fontWeight: 600, color: '#94A3B8', marginBottom: 3 }}>
+                      <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--copy)', marginBottom: 3 }}>
                         {isUser ? whoName(detail) : 'Sneha (bot)'}
                       </div>
                       <div style={{

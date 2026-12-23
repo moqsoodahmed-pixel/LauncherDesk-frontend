@@ -101,14 +101,14 @@ export default function AdminContacts() {
                   </Td>
                   <Td>
                     <div style={{ fontSize:13 }}>{c.mobile}</div>
-                    <div style={{ fontSize:11.5, color:'#94A3B8' }}>{c.email}</div>
+                    <div style={{ fontSize:11.5, color:'var(--copy)' }}>{c.email}</div>
                   </Td>
                   <Td><span style={{ fontSize:12,background:'#EEF2FF',color:'#3B5BDB',padding:'2px 9px',borderRadius:6,fontWeight:600 }}>{c.service||'General'}</span></Td>
                   <Td style={{ color:'#64748B',fontSize:13 }}>{c.state||'—'}</Td>
                   <Td style={{ color:'#64748B',fontSize:13 }}>{c.source||'website'}</Td>
                   <Td><span style={{ fontSize:13, color:c.whatsappOptin?'#16A34A':'#94A3B8', fontWeight:600 }}>{c.whatsappOptin?'✓ Yes':'—'}</span></Td>
                   <Td><StatusBadge s={c.status}/></Td>
-                  <Td style={{ color:'#94A3B8',fontSize:12.5 }}>{fmt(c.createdAt)}</Td>
+                  <Td style={{ color:'var(--copy)',fontSize:12.5 }}>{fmt(c.createdAt)}</Td>
                   <Td>
                     <div style={{ display:'flex', gap:5 }}>
                       <Btn variant="outline" size="sm" onClick={()=>openDetail(c)}>
@@ -151,7 +151,7 @@ export default function AdminContacts() {
             ]}/>
             {selected.message && (
               <div style={{ background:'#F8FAFC', borderRadius:8, padding:'12px 14px' }}>
-                <div style={{ fontSize:11,fontWeight:600,color:'#94A3B8',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:5 }}>Message</div>
+                <div style={{ fontSize:11,fontWeight:600,color:'var(--copy)',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:5 }}>Message</div>
                 <p style={{ fontSize:13.5, color:'#1C2434', lineHeight:1.6 }}>{selected.message}</p>
               </div>
             )}

@@ -1,0 +1,126 @@
+body .hp-services .directory .hp-svc-cat-head {
+  grid-template-rows: auto minmax(2.6em,auto);
+  align-content: space-between;
+  gap: 8px 4px;
+  padding: 6px clamp(11px,1vw,16px) 15px;
+  border-radius: 16px;
+  background: linear-gradient(155deg,#f2f8ff,#fff 68%);
+  box-shadow: 0 3px 6px #15376c08, inset 0 1px white;
+  transition: box-shadow .2s, border-color .2s;
+  filter: none;
+}
+.service-object {
+  grid-column: 1/-1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  height: clamp(108px,8.5vw,138px);
+  pointer-events: none;
+  isolation: isolate;
+}
+.service-object::before, .service-object::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.service-object::before {
+  background: radial-gradient(ellipse,#d4e9ff 0%,transparent 69%);
+  transform: translate(calc(var(--tilt-x,0) * -15%),calc(var(--tilt-y,0) * -12%));
+  transition: transform 300ms ease-out;
+}
+.service-object::after {
+  inset: auto 5% -5%;
+  height: 23%;
+  background: radial-gradient(ellipse,#11396d40,transparent 67%);
+}
+.service-object svg {
+  position: absolute;
+  width: 114%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 3px #14397424);
+}
+.object-front { transform-origin: center; transform-box: fill-box }
+body .hp-services .directory .hp-svc-cat-head:is(:hover,:focus-visible,[aria-expanded=true]) {
+  border-color: #4784d6;
+  box-shadow: 0 8px 22px #14387318, inset 0 -3px var(--action);
+}
+body .hp-services .directory .hp-svc-cat-head:is(:hover,:focus-visible,[aria-expanded=true]) .hp-svc-cat-chev {
+  background: var(--action);
+  border-color: var(--action);
+  stroke: white;
+}
+body .hp-services .directory .hp-svc-cat-name { overflow-wrap: anywhere }
+body .hp-services .directory .hp-svc-cat-chev { align-self: center }
+@keyframes object-detail {
+  0%, 16%, 100% { translate: 0 0 }
+  7% { translate: 0 -5px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-reduce-motion]) .directory .object-front {
+    animation: object-detail 16s ease-in-out calc(var(--sequence) * 2.28s) infinite paused;
+    transition: transform .32s ease-out;
+  }
+  html:not([data-reduce-motion]) .objects-running .object-front { animation-play-state: running }
+  .service-object svg { transition: transform .32s cubic-bezier(.2,.75,.25,1) }
+  html:not([data-reduce-motion]) .directory .hp-svc-cat-head:active .service-object svg { transform: scale(.96) }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html:not([data-reduce-motion]) .hp-svc-cat-head:is(:hover,:focus-visible) .service-object svg {
+    transform: perspective(500px) rotateY(calc(18deg * var(--tilt-x,0))) rotateX(calc(-14deg * var(--tilt-y,0))) scale(1.06);
+  }
+  html:not([data-reduce-motion]) .hp-svc-cat-head:is(:hover,:focus-visible) .object-front {
+    transform: translate(calc(12px * var(--tilt-x,0)),calc(9px * var(--tilt-y,0) - 3px));
+    animation-play-state: paused;
+  }
+}
+@media(max-width:959px) {
+  body .hp-services .directory .hp-svc-cat-head { padding: 6px 12px 12px; grid-template-columns: minmax(0,1fr) 23px }
+  .service-object { height: clamp(96px,23vw,135px) }
+  body .hp-services .directory .hp-svc-cat:last-child .hp-svc-cat-head {
+    grid-column: 1/-1;
+    grid-template-columns: 36% 1fr 28px;
+    grid-template-rows: auto;
+    min-height: 92px;
+  }
+  .hp-svc-cat:last-child .service-object { grid-column: 1; height: 90px }
+}
+@media(max-width:359px) {
+  body .hp-services .directory .hp-svc-cat:nth-child(n) .hp-svc-cat-head {
+    grid-template-columns: 32% 1fr 24px;
+    grid-template-rows: auto;
+    gap: 10px;
+    min-height: 82px;
+    padding: 6px 10px;
+  }
+  .hp-svc-cat:nth-child(n) .service-object { grid-column: 1; height: 72px }
+}
+
+/* Business HQ connects the four stages with a single continuous rail. */
+.business-directory .business-links {
+  gap: 0;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: linear-gradient(175deg,white 40%,var(--paper));
+}
+.business-directory .business-links a {
+  position: relative;
+  padding: clamp(16px,1.7vw,28px);
+  border: 0;
+  grid-template-rows: auto auto 1fr auto auto;
+  border-radius: 14px;
+  transition: background-color var(--ease),box-shadow var(--ease);
+}
+.business-links a + a::before {
+  content: ""; position: absolute; inset: 12% auto 12% 0; width: 1px; background: var(--edge);
+}
+.business-directory .business-links strong { font-size: clamp(18px,1.5vw,24px) }
+.business-directory .business-links small { color: var(--action); font-weight: 650 }
+.business-directory .business-links b { color: var(--ink) }
+.business-directory .business-links a:is(:hover,:focus-visible) { background: white; box-shadow: 0 6px 24px #12386618 }
+.business-directory .business-links span:last-child { font-weight: 650 }
+@media(max-width:700px) {
+  .business-directory .business-links a + a::before { inset: 0 16px auto; height: 1px; width: auto }
+}

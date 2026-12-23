@@ -96,15 +96,15 @@ export default function AdminPartners() {
                   </Td>
                   <Td>
                     <div style={{ fontSize:13, fontWeight:600 }}>{p.contactName}</div>
-                    <div style={{ fontSize:12, color:'#94A3B8' }}>{p.email}</div>
-                    <div style={{ fontSize:12, color:'#94A3B8' }}>{p.mobile}</div>
+                    <div style={{ fontSize:12, color:'var(--copy)' }}>{p.email}</div>
+                    <div style={{ fontSize:12, color:'var(--copy)' }}>{p.mobile}</div>
                   </Td>
                   <Td>
                     <div style={{ display:'flex', gap:4, flexWrap:'wrap' }}>
                       {(p.categories||[]).slice(0,2).map(cat=>(
                         <span key={cat} style={{ fontSize:10.5, background:'#EEF2FF', color:'#3B5BDB', padding:'2px 7px', borderRadius:5, fontWeight:600 }}>{cat}</span>
                       ))}
-                      {(p.categories||[]).length > 2 && <span style={{ fontSize:10.5, color:'#94A3B8' }}>+{p.categories.length-2}</span>}
+                      {(p.categories||[]).length > 2 && <span style={{ fontSize:10.5, color:'var(--copy)' }}>+{p.categories.length-2}</span>}
                     </div>
                   </Td>
                   <Td>
@@ -117,7 +117,7 @@ export default function AdminPartners() {
                       {p.status}
                     </span>
                   </Td>
-                  <Td style={{ fontSize:12, color:'#94A3B8' }}>{fmt(p.createdAt)}</Td>
+                  <Td style={{ fontSize:12, color:'var(--copy)' }}>{fmt(p.createdAt)}</Td>
                   <Td>
                     <Btn variant="outline" size="sm" onClick={()=>openDetail(p)}>
                       <Ic d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7|M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" size={12}/>
@@ -154,7 +154,7 @@ export default function AdminPartners() {
 
             {selected.categories?.length > 0 && (
               <div style={{ background:'#F8FAFC', borderRadius:8, padding:'12px 14px' }}>
-                <div style={{ fontSize:11, fontWeight:600, color:'#94A3B8', textTransform:'uppercase', letterSpacing:'.06em', marginBottom:8 }}>Service Categories</div>
+                <div style={{ fontSize:11, fontWeight:600, color:'var(--copy)', textTransform:'uppercase', letterSpacing:'.06em', marginBottom:8 }}>Service Categories</div>
                 <div style={{ display:'flex', flexWrap:'wrap', gap:6 }}>
                   {selected.categories.map(cat=><span key={cat} style={{ fontSize:12, background:'#EEF2FF', color:'#3B5BDB', padding:'3px 10px', borderRadius:6, fontWeight:600 }}>{cat}</span>)}
                 </div>
@@ -163,7 +163,7 @@ export default function AdminPartners() {
 
             {selected.description && (
               <div style={{ background:'#F8FAFC', borderRadius:8, padding:'12px 14px' }}>
-                <div style={{ fontSize:11, fontWeight:600, color:'#94A3B8', textTransform:'uppercase', letterSpacing:'.06em', marginBottom:6 }}>Product Description</div>
+                <div style={{ fontSize:11, fontWeight:600, color:'var(--copy)', textTransform:'uppercase', letterSpacing:'.06em', marginBottom:6 }}>Product Description</div>
                 <p style={{ fontSize:13.5, color:'#1C2434', lineHeight:1.6 }}>{selected.description}</p>
               </div>
             )}

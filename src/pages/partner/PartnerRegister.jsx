@@ -39,7 +39,7 @@ const S = `
   font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
   color:var(--blue);margin-bottom:20px;
 }
-.pr-hero h1 { font-size:clamp(30px,4.5vw,54px);font-weight:900;color:#FFFFFF;letter-spacing:-.04em;line-height:1.04;margin-bottom:16px; }
+.pr-hero h1 { font-size:clamp(30px,4.5vw,54px);font-weight:900;color:var(--ink);letter-spacing:-.04em;line-height:1.04;margin-bottom:16px; }
 .pr-hero p  { font-size:16px;color:var(--text-2);line-height:1.7; }
 
 /* Benefits strip */
@@ -48,14 +48,14 @@ const S = `
 .pr-benefit { display:flex;align-items:flex-start;gap:12px; }
 .pr-benefit-icon { width:40px;height:40px;border-radius:10px;background:rgba(47,128,255,0.12);border:1px solid rgba(47,128,255,0.25);display:grid;place-items:center;flex:none; }
 .pr-benefit-icon svg { width:20px;height:20px;stroke:var(--blue);fill:none;stroke-width:2; }
-.pr-benefit h4 { font-size:14px;font-weight:700;color:#FFFFFF;margin-bottom:3px; }
+.pr-benefit h4 { font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px; }
 .pr-benefit p  { font-size:12.5px;color:var(--text-2);line-height:1.5; }
 
 /* Form section */
 .pr-form-section { padding:64px 0 80px; }
 .pr-form-inner   { max-width:760px;margin:0 auto;padding:0 28px; }
-.pr-form-card    { background:rgba(22, 27, 34, 0.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:20px;border:1px solid rgba(255, 255, 255, 0.08);padding:40px 44px;box-shadow:0 12px 32px rgba(0,0,0,.5);color:#fff; }
-.pr-form-title   { font-size:22px;font-weight:800;color:#FFFFFF;margin-bottom:6px; }
+.pr-form-card    { background:white;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:20px;border:1px solid var(--edge);padding:40px 44px;box-shadow:var(--lift);color:#fff; }
+.pr-form-title   { font-size:22px;font-weight:800;color:var(--ink);margin-bottom:6px; }
 .pr-form-sub     { font-size:14px;color:var(--text-2);margin-bottom:32px; }
 
 .pr-form { display:flex;flex-direction:column;gap:20px; }
@@ -63,26 +63,26 @@ const S = `
 .pr-row    { display:grid;grid-template-columns:1fr 1fr;gap:16px; }
 .pr-field  { display:flex;flex-direction:column;gap:6px; }
 .pr-field.full { grid-column:1/-1; }
-.pr-label  { font-size:12.5px;font-weight:600;color:#CBD5E1; }
+.pr-label  { font-size:12.5px;font-weight:600;color:var(--copy); }
 .pr-input  {
-  height:44px;border:1px solid rgba(255, 255, 255, 0.10);border-radius:9px;padding:0 14px;
-  font-size:14px;color:#FFFFFF;outline:none;font-family:inherit;
-  transition:border-color .15s;background:rgba(16, 23, 34, 0.85);width:100%;box-sizing:border-box;
+  height:44px;border:1px solid var(--edge);border-radius:9px;padding:0 14px;
+  font-size:14px;color:var(--ink);outline:none;font-family:inherit;
+  transition:border-color .15s;background:white;width:100%;box-sizing:border-box;
 }
-.pr-input:focus { border-color:var(--blue);background:rgba(22, 27, 34, 0.95);box-shadow:0 0 0 3px rgba(47,128,255,.18); }
+.pr-input:focus { border-color:var(--blue);background:white;box-shadow:0 0 0 3px rgba(47,128,255,.18); }
 .pr-input.error { border-color:#DC2626; }
 .pr-select {
-  height:44px;border:1px solid rgba(255, 255, 255, 0.10);border-radius:9px;padding:0 14px;
-  font-size:14px;color:#FFFFFF;outline:none;font-family:inherit;
-  transition:border-color .15s;background:rgba(16, 23, 34, 0.85);cursor:pointer;width:100%;box-sizing:border-box;
+  height:44px;border:1px solid var(--edge);border-radius:9px;padding:0 14px;
+  font-size:14px;color:var(--ink);outline:none;font-family:inherit;
+  transition:border-color .15s;background:white;cursor:pointer;width:100%;box-sizing:border-box;
 }
-.pr-select:focus { border-color:var(--blue);background:rgba(22, 27, 34, 0.95); }
+.pr-select:focus { border-color:var(--blue);background:white; }
 .pr-textarea {
-  border:1px solid rgba(255, 255, 255, 0.10);border-radius:9px;padding:12px 14px;
-  font-size:14px;color:#FFFFFF;outline:none;font-family:inherit;
-  transition:border-color .15s;background:rgba(16, 23, 34, 0.85);resize:vertical;min-height:90px;width:100%;box-sizing:border-box;
+  border:1px solid var(--edge);border-radius:9px;padding:12px 14px;
+  font-size:14px;color:var(--ink);outline:none;font-family:inherit;
+  transition:border-color .15s;background:white;resize:vertical;min-height:90px;width:100%;box-sizing:border-box;
 }
-.pr-textarea:focus { border-color:var(--blue);background:rgba(22, 27, 34, 0.95);box-shadow:0 0 0 3px rgba(47,128,255,.18); }
+.pr-textarea:focus { border-color:var(--blue);background:white;box-shadow:0 0 0 3px rgba(47,128,255,.18); }
 
 /* Password field wrapper */
 .pr-pw-wrap { position:relative; }
@@ -90,10 +90,10 @@ const S = `
 .pr-pw-eye {
   position:absolute;right:12px;top:50%;transform:translateY(-50%);
   background:none;border:0;cursor:pointer;display:flex;align-items:center;
-  color:#94A3B8;padding:0;
+  color:var(--copy);padding:0;
 }
 .pr-pw-eye:hover { color:var(--blue); }
-.pr-pw-hint { font-size:11.5px;color:#94A3B8;margin-top:4px; }
+.pr-pw-hint { font-size:11.5px;color:var(--copy);margin-top:4px; }
 .pr-pw-hint.ok  { color:#059669; }
 .pr-pw-hint.bad { color:#DC2626; }
 
@@ -104,7 +104,7 @@ const S = `
 /* Info tip */
 .pr-tip {
   display:flex;align-items:flex-start;gap:10px;background:rgba(47,128,255,0.1);
-  border:1px solid rgba(47,128,255,0.25);border-radius:10px;padding:12px 16px;font-size:13px;color:#93C5FD;
+  border:1px solid rgba(47,128,255,0.25);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--action);
 }
 .pr-tip svg { flex:none;margin-top:1px; }
 
@@ -121,7 +121,7 @@ const S = `
 
 /* Submit */
 .pr-submit {
-  height:52px;border-radius:11px;background:linear-gradient(135deg, #1E6FFB 0%, #8B5CF6 100%);color:#fff;
+  height:52px;border-radius:11px;background:var(--grad);color:#fff;
   font-weight:800;font-size:15.5px;border:0;cursor:pointer;font-family:inherit;
   transition:all .15s;box-shadow:0 6px 20px rgba(30,111,251,.35);
 }
@@ -131,19 +131,19 @@ const S = `
 /* Success */
 .pr-success { text-align:center;padding:48px 32px; }
 .pr-success-icon { font-size:56px;margin-bottom:18px; }
-.pr-success h2   { font-size:26px;font-weight:900;color:#FFFFFF;margin-bottom:10px; }
+.pr-success h2   { font-size:26px;font-weight:900;color:var(--ink);margin-bottom:10px; }
 .pr-success p    { font-size:15px;color:var(--text-2);line-height:1.7;max-width:480px;margin:0 auto; }
 .pr-success-cta  { margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap; }
 .pr-redirect-bar {
   background:rgba(47,128,255,0.1);border:1px solid rgba(47,128,255,0.25);border-radius:9px;
-  padding:12px 18px;font-size:13.5px;color:#93C5FD;font-weight:600;
+  padding:12px 18px;font-size:13.5px;color:var(--action);font-weight:600;
   display:flex;align-items:center;gap:10px;margin-top:16px;justify-content:center;
 }
 
 /* Existing partners strip */
 .pr-partners { background:var(--bg-secondary, #08111D);border-top:1px solid var(--line);padding:56px 0; }
 .pr-partners-inner { max-width:1100px;margin:0 auto;padding:0 28px; }
-.pr-partners h2 { font-size:22px;font-weight:800;color:#FFFFFF;margin-bottom:24px; }
+.pr-partners h2 { font-size:22px;font-weight:800;color:var(--ink);margin-bottom:24px; }
 .pr-partner-card {
   display:flex;align-items:center;gap:16px;padding:18px 22px;
   border:1.5px solid var(--line);border-radius:14px;background:var(--card);backdrop-filter:blur(16px);
@@ -152,7 +152,7 @@ const S = `
   width:52px;height:52px;border-radius:12px;font-size:17px;font-weight:800;
   color:#fff;display:grid;place-items:center;flex:none;background:#6B21A8;
 }
-.pr-partner-name { font-size:17px;font-weight:800;color:#FFFFFF;margin-bottom:3px; }
+.pr-partner-name { font-size:17px;font-weight:800;color:var(--ink);margin-bottom:3px; }
 .pr-partner-cat  { font-size:12px;font-weight:600;color:var(--blue);background:rgba(47,128,255,0.12);padding:2px 9px;border-radius:99px;display:inline-block; }
 .pr-partner-desc { font-size:13px;color:var(--text-2);margin-top:4px; }
 .pr-partner-badge{ font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(107,33,168,.12);color:#C084FC;border:1px solid rgba(107,33,168,.3);margin-left:auto;flex:none; }
@@ -186,14 +186,14 @@ function EyeIcon({ open }) {
 }
 
 function pwStrength(pw) {
-  if (!pw) return { score: 0, label: '', color: '#E2E8F0', width: '0%' }
+  if (!pw) return { score: 0, label: '', color: 'var(--ink)', width: '0%' }
   let score = 0
   if (pw.length >= 8)  score++
   if (/[A-Z]/.test(pw)) score++
   if (/[0-9]/.test(pw)) score++
   if (/[^A-Za-z0-9]/.test(pw)) score++
   const map = [
-    { label: '',        color: '#E2E8F0', width: '0%'   },
+    { label: '',        color: 'var(--ink)', width: '0%'   },
     { label: 'Weak',    color: '#EF4444', width: '25%'  },
     { label: 'Fair',    color: 'var(--blue)', width: '50%'  },
     { label: 'Good',    color: '#EAB308', width: '75%'  },
@@ -516,7 +516,7 @@ export default function PartnerRegister() {
                     value={form.description} onChange={e=>set('description',e.target.value)} rows={4}/>
                 </div>
                 <div className="pr-field full">
-                  <label className="pr-label">Service Categories * <span style={{fontWeight:400,color:'#94A3B8'}}>(select all that apply)</span></label>
+                  <label className="pr-label">Service Categories * <span style={{fontWeight:400,color:'var(--copy)'}}>(select all that apply)</span></label>
                   <div style={{position:'relative'}}>
                     <div
                       className="pr-input"
@@ -526,11 +526,11 @@ export default function PartnerRegister() {
                         if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block'
                       }}
                     >
-                      {form.categories.length === 0 && <span style={{color:'#94A3B8',fontSize:14}}>Select categories...</span>}
+                      {form.categories.length === 0 && <span style={{color:'var(--copy)',fontSize:14}}>Select categories...</span>}
                       {form.categories.map(cat => (
                         <span key={cat} style={{
                           display:'inline-flex',alignItems:'center',gap:4,padding:'3px 10px',
-                          borderRadius:99,background:'rgba(33, 150, 243, 0.15)',color:'#42D9FF',fontSize:12,fontWeight:600,
+                          borderRadius:99,background:'rgba(33, 150, 243, 0.15)',color:'var(--action)',fontSize:12,fontWeight:600,
                           border:'1px solid rgba(33, 150, 243, 0.3)',
                         }}>
                           {cat}
@@ -546,7 +546,7 @@ export default function PartnerRegister() {
                       id="pr-cat-dropdown"
                       style={{
                         display:'none',position:'absolute',top:'calc(100% + 4px)',left:0,right:0,
-                        background:'rgba(22, 27, 34, 0.96)',border:'1px solid rgba(255, 255, 255, 0.10)',backdropFilter:'blur(20px)',borderRadius:12,
+                        background:'white',border:'1px solid var(--edge)',backdropFilter:'blur(20px)',borderRadius:12,
                         boxShadow:'0 12px 40px rgba(0, 0, 0, 0.6)',zIndex:10,maxHeight:220,overflowY:'auto',
                         padding:'6px 0',
                       }}
@@ -556,7 +556,7 @@ export default function PartnerRegister() {
                           key={cat}
                           style={{
                             display:'flex',alignItems:'center',gap:10,padding:'9px 16px',
-                            cursor:'pointer',fontSize:13.5,fontWeight:500,color:'#FFFFFF',
+                            cursor:'pointer',fontSize:13.5,fontWeight:500,color:'var(--ink)',
                             transition:'background .1s',
                           }}
                           onMouseEnter={e => e.currentTarget.style.background='rgba(255, 255, 255, 0.06)'}

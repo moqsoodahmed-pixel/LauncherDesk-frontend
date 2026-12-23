@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageHeader from '../../../components/portal/PageHeader';
 import LoadingState from '../../../components/portal/LoadingState';
@@ -6,9 +6,9 @@ import ErrorState from '../../../components/portal/ErrorState';
 import { getWorkflowStats, listTasks, completeTask, updateTask } from '../../../services/portal/tasksApi';
 
 const PRIORITY_COLORS = {
-  LOW: '#94a3b8',
+  LOW: '#50627a',
   MEDIUM: '#2563eb',
-  HIGH: '#d97706',
+  HIGH: 'var(--warning-text)',
   URGENT: '#dc2626',
 };
 
@@ -16,7 +16,7 @@ const STATUS_COLORS = {
   OPEN: { background: '#eff6ff', color: '#1d4ed8' },
   IN_PROGRESS: { background: '#fefce8', color: '#854d0e' },
   DONE: { background: '#f0fdf4', color: '#166534' },
-  CANCELLED: { background: '#f1f5f9', color: '#64748b' },
+  CANCELLED: { background: '#f1f5f9', color: '#50627a' },
 };
 
 const TEAM_ICONS = {
@@ -54,9 +54,13 @@ function StatBox({ label, value, color, onClick, sub }) {
 export default function WorkflowDashboardPage() {
   const navigate = useNavigate();
   const [stats, setStats] = useState(null);
-  const [tasks, setTasks] = useState([]);
+  const [page, setPage] = useState(null);
+  const latest = useRef(0);
+  const refreshCurrent = useRef(null);
   const [filter, setFilter] = useState('OPEN');
   const [teamFilter, setTeamFilter] = useState('');
+  const pageKey = JSON.stringify([filter, teamFilter]);
+  const tasks = page?.key === pageKey ? page.tasks : null;
   const [loadingStats, setLoadingStats] = useState(true);
   const [loadingTasks, setLoadingTasks] = useState(true);
   const [error, setError] = useState('');
@@ -73,22 +77,28 @@ export default function WorkflowDashboardPage() {
   }, []);
 
   const loadTasks = useCallback(async () => {
+    const request = ++latest.current;
+    setError('');
     setLoadingTasks(true);
     try {
       const params = { limit: 50 };
       if (filter) params.status = filter;
       if (teamFilter) params.team = teamFilter;
       const result = await listTasks(params);
-      setTasks(result.tasks);
+      if (request === latest.current) setPage({ key: pageKey, tasks: result.tasks });
     } catch (err) {
-      setError(err.response?.data?.message || 'Could not load tasks.');
+      if (request === latest.current) setError(err.response?.data?.message || 'Could not load tasks.');
     } finally {
-      setLoadingTasks(false);
+      if (request === latest.current) setLoadingTasks(false);
     }
-  }, [filter, teamFilter]);
+  }, [filter, teamFilter, pageKey]);
 
   useEffect(() => { loadStats(); }, [loadStats]);
-  useEffect(() => { loadTasks(); }, [loadTasks]);
+  useEffect(() => {
+    refreshCurrent.current = loadTasks;
+    loadTasks();
+    return () => { latest.current += 1; refreshCurrent.current = null; };
+  }, [loadTasks]);
 
   // Poll every 30s for live updates
   useEffect(() => {
@@ -106,7 +116,7 @@ export default function WorkflowDashboardPage() {
       await completeTask(taskId);
       showToast('Task marked complete.');
       loadStats();
-      loadTasks();
+      refreshCurrent.current?.();
     } catch (err) {
       showToast(err.response?.data?.message || 'Could not complete task.');
     }
@@ -117,14 +127,14 @@ export default function WorkflowDashboardPage() {
       await updateTask(taskId, { status: 'IN_PROGRESS' });
       showToast('Task started.');
       loadStats();
-      loadTasks();
+      refreshCurrent.current?.();
     } catch (err) {
       showToast(err.response?.data?.message || 'Could not update task.');
     }
   }
 
   if (loadingStats && !stats) return <LoadingState />;
-  if (error) return <ErrorState message={error} />;
+
 
   const teams = stats?.teamBreakdown ? Object.entries(stats.teamBreakdown).sort((a, b) => b[1] - a[1]) : [];
 
@@ -155,7 +165,7 @@ export default function WorkflowDashboardPage() {
         <StatBox
           label="In Progress"
           value={stats?.inProgress ?? '…'}
-          color="#d97706"
+          color="var(--warning-text)"
           onClick={() => setFilter('IN_PROGRESS')}
         />
         <StatBox
@@ -248,9 +258,10 @@ export default function WorkflowDashboardPage() {
           </div>
         </div>
 
-        {loadingTasks ? (
+        {error && <ErrorState message={error} onRetry={loadTasks} />}
+        {loadingTasks && !tasks ? (
           <div style={{ padding: 32, textAlign: 'center', color: 'var(--ld-text-muted)', fontSize: 13 }}>Loading…</div>
-        ) : tasks.length === 0 ? (
+        ) : !tasks ? null : tasks.length === 0 ? (
           <div style={{ padding: 32, textAlign: 'center', color: 'var(--ld-text-muted)', fontSize: 13 }}>
             No tasks found for this filter.
           </div>

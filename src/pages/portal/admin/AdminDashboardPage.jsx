@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import useDashboard from '../../../components/portal/useDashboard';
 import { useNavigate } from 'react-router-dom';
 import PageHeader from '../../../components/portal/PageHeader';
 import StatCard from '../../../components/portal/StatCard';
@@ -31,38 +31,20 @@ function SectionHeader({ title }) {
 }
 
 export default function AdminDashboardPage() {
-  const [data, setData] = useState(null);
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(true);
-  const intervalRef = useRef(null);
   const navigate = useNavigate();
-
-  function load(showLoader = false) {
-    if (showLoader) setLoading(true);
-    setError('');
-    fetchAdminDashboard()
-      .then(setData)
-      .catch((err) => setError(err.response?.data?.message || 'Failed to load dashboard.'))
-      .finally(() => { if (showLoader) setLoading(false); });
-  }
-
-  useEffect(() => {
-    load(true);
-    intervalRef.current = setInterval(() => load(false), POLL_INTERVAL);
-    return () => clearInterval(intervalRef.current);
-  }, []);
+  const { data, error, loading, load } = useDashboard(fetchAdminDashboard, POLL_INTERVAL);
 
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
         <PageHeader title="My Dashboard" subtitle="Your assigned clients, orders, tasks, and activity" />
-        <button className="ld-btn-secondary ld-btn-sm" onClick={() => load(false)} style={{ alignSelf: 'flex-start', marginTop: 2 }}>
+        <button className="ld-btn-secondary ld-btn-sm" onClick={load} disabled={loading} aria-busy={loading} style={{ alignSelf: 'flex-start', marginTop: 2 }}>
           ↻ Refresh
         </button>
       </div>
 
-      {loading && <LoadingState />}
-      {!loading && error && <ErrorState message={error} />}
+      {loading && !data && <LoadingState />}
+      {!loading && error && <ErrorState message={error} onRetry={load} />}
 
       {data && (
         <>

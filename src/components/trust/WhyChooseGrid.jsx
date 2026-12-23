@@ -18,7 +18,7 @@ export default function WhyChooseGrid({ heading = 'Why choose LauncherDesk?', it
               <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
             </span>
             <div>
-              <h4>{f.title}</h4>
+              <h3>{f.title}</h3>
               <p>{f.desc}</p>
               {f.href && (
                 // Plain <a> for hash-anchor targets (e.g. "/#how-it-works"):

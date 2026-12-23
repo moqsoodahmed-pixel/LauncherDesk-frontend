@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import PageHeader from '../../../components/portal/PageHeader';
 import LoadingState from '../../../components/portal/LoadingState';
@@ -14,9 +14,9 @@ const STATUS_COLORS = {
 };
 
 const PRIORITY_COLORS = {
-  LOW: '#94a3b8',
+  LOW: '#50627a',
   MEDIUM: '#2563eb',
-  HIGH: '#d97706',
+  HIGH: 'var(--warning-text)',
   URGENT: '#dc2626',
 };
 
@@ -26,7 +26,11 @@ export default function SupportPage() {
   const selectedId = searchParams.get('ticket');
   const orderIdParam = searchParams.get('orderId');
 
-  const [tickets, setTickets] = useState([]);
+  const [tickets, setTickets] = useState(null);
+  const listRequest = useRef(0);
+  const detailRequest = useRef(0);
+  const currentTicket = useRef(null);
+  const [failedTicket, setFailedTicket] = useState(null);
   const [total, setTotal] = useState(0);
   const [selectedTicket, setSelectedTicket] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -40,33 +44,53 @@ export default function SupportPage() {
   const [toast, setToast] = useState(null);
 
   const loadTickets = useCallback(async () => {
+    const request = ++listRequest.current;
     setLoading(true);
     setError('');
     try {
       const result = await listMyTickets({ limit: 50 });
+      if (request !== listRequest.current) return;
+      if (!Array.isArray(result?.tickets)) {
+        setError('The ticket list is unavailable. Please try again.');
+        return;
+      }
       setTickets(result.tickets);
       setTotal(result.total);
     } catch (err) {
-      setError(err.response?.data?.message || 'Could not load tickets.');
+      if (request === listRequest.current) setError(err.response?.data?.message || 'Could not load tickets.');
     } finally {
-      setLoading(false);
+      if (request === listRequest.current) setLoading(false);
     }
   }, []);
 
   const loadDetail = useCallback(async (id) => {
+    if (currentTicket.current !== id) return;
+    const request = ++detailRequest.current;
+    setFailedTicket(null);
     setLoadingDetail(true);
     try {
       const ticket = await getMyTicket(id);
-      setSelectedTicket(ticket);
+      if (String(ticket?.id) !== id) throw new Error("Invalid ticket");
+      if (request === detailRequest.current) setSelectedTicket(ticket);
     } catch {
-      setSelectedTicket(null);
+      if (request === detailRequest.current) {
+        setSelectedTicket(null);
+        setFailedTicket(id);
+      }
     } finally {
-      setLoadingDetail(false);
+      if (request === detailRequest.current) setLoadingDetail(false);
     }
   }, []);
 
   useEffect(() => { loadTickets(); }, [loadTickets]);
-  useEffect(() => { if (selectedId) loadDetail(selectedId); }, [selectedId, loadDetail]);
+  useEffect(() => {
+    currentTicket.current = selectedId;
+    if (selectedId) loadDetail(selectedId);
+    return () => {
+      currentTicket.current = null;
+      detailRequest.current += 1;
+    };
+  }, [selectedId, loadDetail]);
 
   useEffect(() => {
     if (orderIdParam) {
@@ -125,8 +149,16 @@ export default function SupportPage() {
     }
   }
 
-  if (loading) return <LoadingState />;
-  if (error) return <ErrorState message={error} />;
+  if (selectedId && String(selectedTicket?.id) !== selectedId) {
+    return (
+      <div>
+        <button className="ld-btn-secondary" onClick={clearDetail}>Back to Support</button>
+        {loadingDetail || failedTicket !== selectedId
+          ? <LoadingState label="Opening ticket…" />
+          : <ErrorState message="Could not open this ticket." onRetry={() => loadDetail(selectedId)} />}
+      </div>
+    );
+  }
 
   // Detail view
   if (selectedId && selectedTicket) {
@@ -254,7 +286,8 @@ export default function SupportPage() {
         </div>
       )}
 
-      {tickets.length === 0 ? (
+      {error && <ErrorState message={error} onRetry={loadTickets} />}
+      {loading && !tickets ? <LoadingState label="Loading tickets…" /> : !tickets ? null : tickets.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--ld-text-muted)' }}>
           <div style={{ fontSize: 32, marginBottom: 8 }}>🎧</div>
           <div style={{ fontWeight: 600, marginBottom: 4 }}>No tickets yet</div>

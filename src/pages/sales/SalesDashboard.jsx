@@ -68,11 +68,11 @@ export default function SalesDashboard() {
       <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:12,marginBottom:28}}>
         {[
           { label:'View all Leads', to:'/sales/leads', color:'#3B5BDB' },
-          { label:'View all Contacts', to:'/sales/contacts', color:'#1E6FFB' },
+          { label:'View all Contacts', to:'/sales/contacts', color:'var(--action)' },
           { label:'View all Quotes', to:'/sales/quotes', color:'#7C3AED' },
         ].map(a => (
-          <Link key={a.to} to={a.to} style={{display:'block',padding:'14px',background:a.color,color:'#fff',borderRadius:12,fontWeight:700,fontSize:14,textDecoration:'none',textAlign:'center',transition:'opacity .15s'}}
-            onMouseEnter={e=>e.currentTarget.style.opacity='.88'} onMouseLeave={e=>e.currentTarget.style.opacity='1'}>
+          <Link key={a.to} to={a.to} style={{display:'block',padding:'14px',background:a.color,color:'#fff',borderRadius:12,fontWeight:700,fontSize:14,textDecoration:'none',textAlign:'center',transition:'filter .15s'}}
+            onMouseEnter={e=>e.currentTarget.style.filter='brightness(.9)'} onMouseLeave={e=>e.currentTarget.style.filter='none'}>
             {a.label} →
           </Link>
         ))}
@@ -100,7 +100,7 @@ export default function SalesDashboard() {
                     </td>
                   </tr>
                 ))}
-                {!recent?.leads?.length && <tr><td colSpan={2} style={{padding:'20px',textAlign:'center',color:'#94A3B8',fontSize:13}}>No leads yet</td></tr>}
+                {!recent?.leads?.length && <tr><td colSpan={2} style={{padding:'20px',textAlign:'center',color:'var(--copy)',fontSize:13}}>No leads yet</td></tr>}
               </tbody>
             </table>
           </div>
@@ -126,7 +126,7 @@ export default function SalesDashboard() {
                     </td>
                   </tr>
                 ))}
-                {!recent?.contacts?.length && <tr><td colSpan={2} style={{padding:'20px',textAlign:'center',color:'#94A3B8',fontSize:13}}>No contacts yet</td></tr>}
+                {!recent?.contacts?.length && <tr><td colSpan={2} style={{padding:'20px',textAlign:'center',color:'var(--copy)',fontSize:13}}>No contacts yet</td></tr>}
               </tbody>
             </table>
           </div>

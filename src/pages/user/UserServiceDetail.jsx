@@ -50,7 +50,7 @@ export default function UserServiceDetail() {
     }).finally(()=>setLoading(false))
   }, [apiFetch, id, navigate])
 
-  if (loading) return <div style={{textAlign:'center',padding:'80px 0',color:'#94A3B8'}}><style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style><div style={{width:32,height:32,border:'3px solid #E2E8F0',borderTopColor:'#1D6FE0',borderRadius:'50%',animation:'spin 1s linear infinite',margin:'0 auto'}}/></div>
+  if (loading) return <div style={{textAlign:'center',padding:'80px 0',color:'var(--copy)'}}><style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style><div style={{width:32,height:32,border:'3px solid #E2E8F0',borderTopColor:'#1D6FE0',borderRadius:'50%',animation:'spin 1s linear infinite',margin:'0 auto'}}/></div>
   if (error||!order) return <div style={{background:'#FEF2F2',border:'1px solid #FECACA',borderRadius:10,padding:'20px',textAlign:'center'}}><p style={{color:'#DC2626',marginBottom:12}}>{error||'Order not found'}</p><Link to="/user/services" style={{color:'#1D6FE0',fontWeight:600}}>← Back to services</Link></div>
 
   const cfg = STATUS_CFG[order.status] || STATUS_CFG.received
@@ -106,7 +106,7 @@ export default function UserServiceDetail() {
 
           {order.steps?.length>0&&(
             <div className="ud-card ud-pad" style={{marginBottom:16}}>
-              <h2 style={{fontSize:15,fontWeight:700,color:'#FFFFFF',marginBottom:20}}>Service Progress</h2>
+              <h2 style={{fontSize:15,fontWeight:700,color:'var(--ink)',marginBottom:20}}>Service Progress</h2>
               <ol style={{listStyle:'none',position:'relative',padding:0,margin:0}}>
                 <div style={{position:'absolute',left:17,top:18,bottom:18,width:2,background:'rgba(255,255,255,0.08)',zIndex:0}}/>
                 {order.steps.map((step,idx)=>{
@@ -118,7 +118,7 @@ export default function UserServiceDetail() {
                       </div>
                       <div style={{paddingTop:6,minWidth:0}} className="ud-break">
                         <div style={{fontSize:14,fontWeight:700,color:step.status==='pending'?'#64748B':'#FFFFFF',marginBottom:2}}>{step.title}</div>
-                        {step.description&&<div style={{fontSize:13,color:'#94A3B8',lineHeight:1.5}}>{step.description}</div>}
+                        {step.description&&<div style={{fontSize:13,color:'var(--copy)',lineHeight:1.5}}>{step.description}</div>}
                         {step.completedAt&&<div style={{fontSize:12,color:'rgba(255,255,255,0.45)',marginTop:4}}>Completed {new Date(step.completedAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>}
                       </div>
                     </li>
@@ -132,22 +132,22 @@ export default function UserServiceDetail() {
         </div>
         <aside className="ud-detail-side">
           <div className="ud-card" style={{padding:'20px',marginBottom:14}}>
-            <h3 style={{fontSize:13.5,fontWeight:700,color:'#FFFFFF',marginBottom:14}}>Your Professional</h3>
+            <h3 style={{fontSize:13.5,fontWeight:700,color:'var(--ink)',marginBottom:14}}>Your Professional</h3>
             {order.assignedProfessional?.name ? (
               <div>
                 <div style={{width:44,height:44,borderRadius:'50%',background:'linear-gradient(135deg,#1E6FFB,#8B5CF6)',color:'#fff',fontSize:16,fontWeight:700,display:'grid',placeItems:'center',marginBottom:10}}>{order.assignedProfessional.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)}</div>
-                <div style={{fontWeight:700,color:'#FFFFFF',fontSize:14}}>{order.assignedProfessional.name}</div>
-                {order.assignedProfessional.designation&&<div style={{fontSize:12.5,color:'#94A3B8',marginTop:2}}>{order.assignedProfessional.designation}</div>}
-                {order.assignedProfessional.email&&<a href={`mailto:${order.assignedProfessional.email}`} className="ud-break" style={{fontSize:12,color:'#38BDF8',display:'block',marginTop:8}}>{order.assignedProfessional.email}</a>}
+                <div style={{fontWeight:700,color:'var(--ink)',fontSize:14}}>{order.assignedProfessional.name}</div>
+                {order.assignedProfessional.designation&&<div style={{fontSize:12.5,color:'var(--copy)',marginTop:2}}>{order.assignedProfessional.designation}</div>}
+                {order.assignedProfessional.email&&<a href={`mailto:${order.assignedProfessional.email}`} className="ud-break" style={{fontSize:12,color:'var(--action)',display:'block',marginTop:8}}>{order.assignedProfessional.email}</a>}
               </div>
-            ) : <p style={{fontSize:13,color:'#94A3B8',margin:0}}>A professional will be assigned once your service starts.</p>}
+            ) : <p style={{fontSize:13,color:'var(--copy)',margin:0}}>A professional will be assigned once your service starts.</p>}
           </div>
           {order.payment&&(
             <div className="ud-card" style={{padding:'20px',marginBottom:14}}>
-              <h3 style={{fontSize:13.5,fontWeight:700,color:'#FFFFFF',marginBottom:12}}>Payment</h3>
-              <div style={{display:'flex',justifyContent:'space-between',fontSize:13,marginBottom:6}}><span style={{color:'#94A3B8'}}>Amount paid</span><span style={{fontWeight:700,color:'#FFFFFF'}}>₹{order.payment.amountRupees?.toLocaleString('en-IN')}</span></div>
+              <h3 style={{fontSize:13.5,fontWeight:700,color:'var(--ink)',marginBottom:12}}>Payment</h3>
+              <div style={{display:'flex',justifyContent:'space-between',fontSize:13,marginBottom:6}}><span style={{color:'var(--copy)'}}>Amount paid</span><span style={{fontWeight:700,color:'var(--ink)'}}>₹{order.payment.amountRupees?.toLocaleString('en-IN')}</span></div>
               <div style={{display:'flex',justifyContent:'space-between',fontSize:12,color:'rgba(255,255,255,0.45)',marginBottom:10}}><span>Status</span><span style={{color:'#34D399',fontWeight:600}}>✓ Paid</span></div>
-              <Link to="/user/invoices" style={{display:'block',textAlign:'center',padding:'9px',borderRadius:8,background:'rgba(255,255,255,0.06)',color:'#38BDF8',fontWeight:700,fontSize:12.5,textDecoration:'none',border:'1px solid rgba(255,255,255,0.08)'}}>View Invoice</Link>
+              <Link to="/user/invoices" style={{display:'block',textAlign:'center',padding:'9px',borderRadius:8,background:'rgba(255,255,255,0.06)',color:'var(--action)',fontWeight:700,fontSize:12.5,textDecoration:'none',border:'1px solid var(--edge)'}}>View Invoice</Link>
             </div>
           )}
           <div style={{background:'linear-gradient(135deg, rgba(14, 22, 38, 0.85) 0%, rgba(20, 32, 56, 0.85) 100%)',border:'1px solid rgba(56, 189, 248, 0.25)',backdropFilter:'blur(16px)',borderRadius:14,padding:'20px',color:'#fff',boxShadow:'0 8px 32px rgba(0,0,0,0.35)'}}>

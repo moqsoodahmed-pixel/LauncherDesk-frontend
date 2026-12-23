@@ -58,7 +58,7 @@
   transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
 }
 .mk-card:hover { transform: translateY(-3px); box-shadow: var(--sh); border-color: rgba(47, 128, 255, 0.4); }
-.mk-card--soon { opacity: 0.6; cursor: default; }
+.mk-card--soon { background: var(--paper); border-style: dashed; cursor: default; }
 .mk-card--soon:hover { transform: none; box-shadow: var(--sh-xs); border-color: var(--line); }
 .mk-badge--soon {
   background: var(--bg-2); color: var(--text-3);
@@ -118,7 +118,7 @@
   background: radial-gradient(800px 380px at 80% -10%, rgba(47, 128, 255, 0.12), transparent 60%);
 }
 .mk-hero > * { position: relative; z-index: 1; }
-.mk-hero h1 { font-size: clamp(26px, 4.3vw, 54px); font-weight: 800; letter-spacing: -0.03em; max-width: 720px; margin-top: 12px; color: #FFFFFF; }
+.mk-hero h1 { font-size: clamp(26px, 4.3vw, 54px); font-weight: 800; letter-spacing: -0.03em; max-width: 720px; margin-top: 12px; color: var(--ink); }
 .mk-hero .lead { font-size: clamp(14.5px, 1.9vw, 18px); color: var(--text-2); margin-top: 16px; max-width: 560px; line-height: 1.7; }
 .mk-hero-stats { display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap; }
 .mk-hero-stats .n { font-family: var(--font); font-weight: 800; font-size: clamp(20px, 2.8vw, 28px); color: var(--text); letter-spacing: -0.02em; }
@@ -142,7 +142,7 @@
   white-space: nowrap;
 }
 .mk-chip:hover { border-color: var(--blue); color: var(--blue); background: rgba(47, 128, 255, 0.12); }
-.mk-chip.on { background: var(--blue); color: #fff; border-color: transparent; }
+.mk-chip.on { background: var(--action); color: #fff; border-color: transparent; }
 .mk-chip.on svg { stroke: #fff; }
 .mk-toolbar {
   display: flex; align-items: center; justify-content: space-between;
@@ -152,7 +152,7 @@
 .mk-search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; stroke: var(--text-3); fill: none; stroke-width: 2; }
 .mk-search input {
   width: 100%; height: 44px; border: 1.5px solid var(--line);
-  border-radius: var(--r2); background: rgba(18, 30, 48, 0.72);
+  border-radius: var(--r2); background: white;
   padding: 0 14px 0 40px; font-family: var(--font-body); font-size: 14px;
   color: var(--text); outline: none; transition: border-color 0.14s, box-shadow 0.14s;
 }
@@ -161,7 +161,7 @@
 .mk-result { font-size: 13.5px; color: var(--text-2); }
 .mk-sort {
   height: 44px; border: 1.5px solid var(--line); border-radius: var(--r2);
-  background: rgba(18, 30, 48, 0.72); padding: 0 14px; font-family: var(--font); font-weight: 600;
+  background: white; padding: 0 14px; font-family: var(--font); font-weight: 600;
   font-size: 14px; color: var(--text); cursor: pointer; outline: none;
 }
 .mk-empty {
@@ -173,7 +173,7 @@
 /* ---------- product page ---------- */
 .mk-p-grid   { display: grid; grid-template-columns: 1fr 330px; gap: 36px; align-items: start; padding-top: 12px; }
 .mk-p-head   { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 24px; }
-.mk-p-head h1 { font-size: clamp(22px, 3.4vw, 38px); font-weight: 800; letter-spacing: -0.025em; margin: 8px 0 4px; color: #FFFFFF; }
+.mk-p-head h1 { font-size: clamp(22px, 3.4vw, 38px); font-weight: 800; letter-spacing: -0.025em; margin: 8px 0 4px; color: var(--ink); }
 .mk-p-tag    { font-size: 16px; color: var(--blue); font-weight: 600; font-family: var(--font); }
 .mk-p-meta   { display: flex; align-items: center; gap: 14px; margin-top: 12px; flex-wrap: wrap; }
 .mk-gallery  { margin: 8px 0 28px; }
@@ -187,7 +187,7 @@
 .mk-thumb:hover { border-color: var(--blue-bright); }
 .mk-thumb.on { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47, 128, 255, 0.18); }
 .mk-p-section { margin-top: 28px; }
-.mk-p-section h2 { font-size: clamp(17px, 2.3vw, 21px); margin-bottom: 12px; color: #FFFFFF; }
+.mk-p-section h2 { font-size: clamp(17px, 2.3vw, 21px); margin-bottom: 12px; color: var(--ink); }
 .mk-p-section p  { color: var(--text-2); font-size: 15px; line-height: 1.7; }
 .mk-feats { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 11px 20px; }
 .mk-feats li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--text); font-weight: 500; }

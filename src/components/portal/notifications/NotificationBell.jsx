@@ -189,16 +189,18 @@ export default function NotificationBell() {
     return () => document.removeEventListener('mousedown', handleClick);
   }, [open]);
 
+  const recentRequest = useRef(0);
   const loadRecent = useCallback(async () => {
+    const request = ++recentRequest.current;
     setLoading(true);
     setError('');
     try {
       const result = await getNotifications({ page: 1, limit: 10 });
-      setItems(result.data);
+      if (request === recentRequest.current) setItems(result.data);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to load notifications.');
+      if (request === recentRequest.current) setError(err.response?.data?.message || 'Failed to load notifications.');
     } finally {
-      setLoading(false);
+      if (request === recentRequest.current) setLoading(false);
     }
   }, []);
 
@@ -236,12 +238,17 @@ export default function NotificationBell() {
   if (!user) return null;
 
   return (
-    <div ref={rootRef} style={{ position: 'relative' }}>
+    <div ref={rootRef} onKeyDown={event => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        rootRef.current.querySelector('button').focus();
+      }
+    }} style={{ position: 'relative' }}>
       <button
         type="button"
         className="ld-logout-btn"
         onClick={toggleOpen}
-        aria-label="Notifications"
+        aria-label="Notifications" aria-expanded={open}
         style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 6 }}
       >
         <span aria-hidden="true">🔔</span>
@@ -268,7 +275,7 @@ export default function NotificationBell() {
       </button>
 
       {open && (
-        <div
+        <div className="notice-panel"
           style={{
             position: 'absolute',
             top: 'calc(100% + 10px)',
@@ -277,10 +284,10 @@ export default function NotificationBell() {
             maxWidth: 'calc(100vw - 24px)',
             maxHeight: 460,
             overflowY: 'auto',
-            background: 'rgba(11, 17, 32, 0.96)',
+            background: 'white',
             backdropFilter: 'blur(28px)',
             WebkitBackdropFilter: 'blur(28px)',
-            border: '1px solid rgba(255, 255, 255, 0.14)',
+            border: '1px solid var(--edge)',
             borderRadius: 16,
             boxShadow: '0 20px 48px rgba(0, 0, 0, 0.65), 0 0 24px rgba(30, 111, 251, 0.20)',
             zIndex: 200,
@@ -292,13 +299,13 @@ export default function NotificationBell() {
               alignItems: 'center',
               justifyContent: 'space-between',
               padding: '12px 16px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+              borderBottom: '1px solid var(--edge)',
               background: 'rgba(255, 255, 255, 0.02)',
               gap: 8,
             }}
           >
-            <strong style={{ fontSize: 13.5, fontWeight: 700, color: '#F8FAFC' }}>
-              Notifications {unreadCount > 0 && <span style={{ color: '#38BDF8', fontSize: 12, fontWeight: 800 }}>({unreadCount})</span>}
+            <strong style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--ink)' }}>
+              Notifications {unreadCount > 0 && <span style={{ color: 'var(--action)', fontSize: 12, fontWeight: 800 }}>({unreadCount})</span>}
             </strong>
             <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
               <button
@@ -309,8 +316,8 @@ export default function NotificationBell() {
                   fontSize: 13,
                   padding: '3px 8px',
                   background: 'rgba(255, 255, 255, 0.08)',
-                  border: '1px solid rgba(255, 255, 255, 0.14)',
-                  color: '#CBD5E1',
+                  border: '1px solid var(--edge)',
+                  color: 'var(--copy)',
                   borderRadius: 8,
                   cursor: 'pointer',
                   display: 'flex',
@@ -330,7 +337,7 @@ export default function NotificationBell() {
                   borderRadius: 8,
                   background: unreadCount > 0 ? 'rgba(56, 189, 248, 0.16)' : 'rgba(255, 255, 255, 0.04)',
                   border: unreadCount > 0 ? '1px solid rgba(56, 189, 248, 0.35)' : '1px solid rgba(255, 255, 255, 0.08)',
-                  color: unreadCount > 0 ? '#38BDF8' : '#64748B',
+                  color: unreadCount > 0 ? 'var(--action)' : 'var(--copy)',
                   cursor: unreadCount > 0 ? 'pointer' : 'default',
                   transition: 'all .15s',
                 }}
@@ -341,12 +348,12 @@ export default function NotificationBell() {
           </div>
 
           {/* View all link */}
-          <div style={{ padding: '8px 16px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', background: 'rgba(56, 189, 248, 0.06)' }}>
+          <div style={{ padding: '8px 16px', borderBottom: '1px solid var(--edge)', background: 'rgba(56, 189, 248, 0.06)' }}>
             <button
               type="button"
               style={{
                 fontSize: 12.5,
-                color: '#38BDF8',
+                color: 'var(--action)',
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
@@ -362,14 +369,14 @@ export default function NotificationBell() {
             </button>
           </div>
 
-          {loading && (
-            <div style={{ padding: '24px 16px', textAlign: 'center', color: '#94A3B8', fontSize: 13 }}>
+          {loading && items.length === 0 && (
+            <div style={{ padding: '24px 16px', textAlign: 'center', color: 'var(--copy)', fontSize: 13 }}>
               Loading…
             </div>
           )}
           {!loading && error && (
-            <div style={{ padding: '20px 16px', textAlign: 'center', color: '#F87171', fontSize: 13 }}>
-              {error}
+            <div style={{ padding: '20px 16px', textAlign: 'center', color: '#aa251a', fontSize: 13 }}>
+              {error} <button type="button" onClick={loadRecent}>Try again</button>
             </div>
           )}
           {!loading && !error && items.length === 0 && (
@@ -378,9 +385,7 @@ export default function NotificationBell() {
             </div>
           )}
 
-          {!loading &&
-            !error &&
-            items.map((notification) => {
+          {items.map((notification) => {
               const colors = getSeverityColors(notification.severity);
               const isUnread = !notification.isRead;
               return (
@@ -395,7 +400,7 @@ export default function NotificationBell() {
                     background: isUnread ? 'rgba(30, 111, 251, 0.08)' : 'transparent',
                     border: 'none',
                     borderLeft: `3.5px solid ${isUnread ? (colors.fg || '#38BDF8') : 'transparent'}`,
-                    borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+                    borderBottom: '1px solid var(--edge)',
                     padding: '12px 16px',
                     cursor: 'pointer',
                     transition: 'background .15s',
@@ -405,10 +410,10 @@ export default function NotificationBell() {
                     e.currentTarget.style.background = isUnread ? 'rgba(30, 111, 251, 0.08)' : 'transparent';
                   }}
                 >
-                  <div style={{ fontSize: 13, fontWeight: isUnread ? 700 : 500, color: isUnread ? '#FFFFFF' : '#CBD5E1', marginBottom: 2 }}>
+                  <div style={{ fontSize: 13, fontWeight: isUnread ? 700 : 500, color: isUnread ? 'var(--ink)' : 'var(--copy)', marginBottom: 2 }}>
                     {notification.title || formatNotificationEvent(notification.type)}
                   </div>
-                  <div style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.45, marginBottom: 4 }}>
+                  <div style={{ fontSize: 12, color: 'var(--copy)', lineHeight: 1.45, marginBottom: 4 }}>
                     {notification.message}
                   </div>
                   <div style={{ fontSize: 10.5, color: '#64748B', fontWeight: 600 }}>

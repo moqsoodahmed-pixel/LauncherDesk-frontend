@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import useDashboard from '../../../components/portal/useDashboard';
+import { useCallback, useRef, useState } from 'react';
+import apiClient from '../../../services/portal/apiClient';
 import { useNavigate } from 'react-router-dom';
 import QuickActionsPanel from '../../../components/portal/dashboard/QuickActionsPanel';
 import {
@@ -101,7 +103,7 @@ function MiniDoughnut({ data }) {
           iconType="circle"
           iconSize={8}
           wrapperStyle={{ fontSize: 12, paddingTop: 8 }}
-          formatter={(value) => <span style={{ color: '#94A3B8' }}>{value}</span>}
+          formatter={(value) => <span style={{ color: 'var(--copy)' }}>{value}</span>}
         />
       </PieChart>
     </ResponsiveContainer>
@@ -115,7 +117,7 @@ function MiniBar({ data, color = '#38BDF8' }) {
         <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
         <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#94A3B8' }} interval={0} stroke="rgba(255,255,255,0.2)" />
         <YAxis tick={{ fontSize: 11, fill: '#94A3B8' }} allowDecimals={false} stroke="rgba(255,255,255,0.2)" />
-        <Tooltip contentStyle={{ background: 'rgba(18,26,44,0.92)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 8, color: '#fff' }} />
+        <Tooltip contentStyle={{ background: 'white', border: '1px solid var(--edge)', borderRadius: 8, color: 'var(--ink)' }} />
         <Bar dataKey="value" fill={color} radius={[4, 4, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
@@ -124,41 +126,23 @@ function MiniBar({ data, color = '#38BDF8' }) {
 
 export default function SuperAdminDashboardPage() {
   const navigate = useNavigate();
-  const [data, setData] = useState(null);
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(true);
+  // Health is supplemental. An unavailable health endpoint must not delay the dashboard.
   const [sysHealth, setSysHealth] = useState(null);
-  const intervalRef = useRef(null);
-
-  async function load(showLoader = false) {
-    if (showLoader) setLoading(true);
-    setError('');
-    try {
-      const [result, healthRes] = await Promise.allSettled([
-        fetchSuperAdminDashboard(),
-        import('../../../services/portal/apiClient').then(m => m.default.get('/health/modules')),
-      ]);
-      if (result.status === 'fulfilled') setData(result.value);
-      else setError(result.reason?.response?.data?.message || 'Failed to load dashboard.');
-      if (healthRes.status === 'fulfilled') setSysHealth(healthRes.value.data);
-    } catch (err) {
-      setError(err.response?.data?.message || 'Failed to load dashboard.');
-    } finally {
-      if (showLoader) setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    load(true);
-    intervalRef.current = setInterval(() => load(false), POLL_INTERVAL);
-    return () => clearInterval(intervalRef.current);
+  const healthRequest = useRef(0);
+  const fetchDashboard = useCallback(() => {
+    const id = ++healthRequest.current;
+    apiClient.get('/health/modules').then(({ data }) => {
+      if (healthRequest.current === id) setSysHealth(data);
+    }).catch(() => { /* Keep the previous health reading. */ });
+    return fetchSuperAdminDashboard();
   }, []);
+  const { data, error, loading, load } = useDashboard(fetchDashboard, POLL_INTERVAL);
 
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
         <PageHeader title="Super Admin Dashboard" subtitle="Platform-wide overview — auto-refreshes every 30 s" />
-        <button className="ld-btn-secondary ld-btn-sm" onClick={() => load(false)} style={{ alignSelf: 'flex-start', marginTop: 2 }}>
+        <button className="ld-btn-secondary ld-btn-sm" onClick={load} disabled={loading} aria-busy={loading} style={{ alignSelf: 'flex-start', marginTop: 2 }}>
           ↻ Refresh
         </button>
       </div>
@@ -168,8 +152,8 @@ export default function SuperAdminDashboardPage() {
         </div>
       )}
 
-      {loading && <LoadingState />}
-      {error && <ErrorState message={error} />}
+      {loading && !data && <LoadingState />}
+      {error && <ErrorState message={error} onRetry={load} />}
 
       {data && (
         <>
@@ -177,7 +161,7 @@ export default function SuperAdminDashboardPage() {
           {data && (
             <div style={{
               background: 'linear-gradient(135deg, rgba(30,111,251,0.12) 0%, rgba(139,92,246,0.06) 100%)',
-              border: '1px solid rgba(255,255,255,0.1)',
+              border: '1px solid var(--edge)',
               borderRadius: 'var(--ld-radius-lg)',
               padding: '20px 28px',
               marginBottom: 24,

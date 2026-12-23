@@ -49,10 +49,10 @@ export default function OrderTimeline({ orderId, createdAt, expectedBy, complete
       </div>
 
       {rows === null ? (
-        <p style={{ fontSize: 12.5, color: '#94A3B8' }}>Loading status history…</p>
+        <p style={{ fontSize: 12.5, color: 'var(--copy)' }}>Loading status history…</p>
       ) : rows.length > 0 && (
         <div>
-          <div style={{ fontSize: 11.5, fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '.05em', marginBottom: 12 }}>Status history</div>
+          <div style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--copy)', textTransform: 'uppercase', letterSpacing: '.05em', marginBottom: 12 }}>Status history</div>
           <ol style={{ listStyle: 'none', position: 'relative', padding: 0, margin: 0 }}>
             <div style={{ position: 'absolute', left: 4, top: 6, bottom: 6, width: 2, background: '#E2E8F0' }} />
             {rows.map((r, i) => (
@@ -60,7 +60,7 @@ export default function OrderTimeline({ orderId, createdAt, expectedBy, complete
                 <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#1D6FE0', marginTop: 4, flexShrink: 0, zIndex: 1, boxShadow: '0 0 0 3px #fff' }} />
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: 13.5, fontWeight: 700, color: '#1A2F4E' }}>{label(r.newStatus)}</div>
-                  <div style={{ fontSize: 11.5, color: '#94A3B8', marginTop: 2 }}>{fmt(r.createdAt)} · {fmtTime(r.createdAt)}</div>
+                  <div style={{ fontSize: 11.5, color: 'var(--copy)', marginTop: 2 }}>{fmt(r.createdAt)} · {fmtTime(r.createdAt)}</div>
                 </div>
               </li>
             ))}

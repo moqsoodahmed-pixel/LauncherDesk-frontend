@@ -1,4 +1,6 @@
-import { Outlet, useLocation } from 'react-router-dom'
+import '../styles/publicExperience.css'
+import usePageMotion from './usePageMotion'
+import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useEffect } from 'react'
 import Navbar from './Navbar'
 import Footer from './Footer'
@@ -26,53 +28,22 @@ export default function Layout() {
   const location = useLocation()
   const activePage = getActivePage(location.pathname)
 
-  /* Scroll to top on navigation unless a hash anchor is present */
-  useEffect(() => {
-    if (!location.hash) {
-      window.scrollTo(0, 0)
-    }
-  }, [location.pathname, location.hash])
+  const main = usePageMotion(location)
+  const navigate = useNavigate()
 
-  /* Reveal-up scroll animation (mirrors launcherdesk.js IntersectionObserver) */
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion:reduce)').matches
-    if (reduced) {
-      document.querySelectorAll('.reveal-up').forEach(e => e.classList.add('in'))
-      document.querySelectorAll('[data-fill]').forEach(b => { b.style.width = b.dataset.fill + '%' })
-      return
-    }
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting) {
-          en.target.classList.add('in')
-          en.target.querySelectorAll('[data-count]').forEach(countUp)
-          if (en.target.hasAttribute('data-count')) countUp(en.target)
-          en.target.querySelectorAll('[data-fill]').forEach(b => { b.style.width = b.dataset.fill + '%' })
-          io.unobserve(en.target)
-        }
-      })
-    }, { threshold: 0.05, rootMargin: '0px 0px 50px 0px' })
-    document.querySelectorAll('.reveal-up,.cc-panel,.dash').forEach(e => io.observe(e))
-
-    // Fallback: Ensure elements already visible in viewport have .in class added
-    const checkVisible = () => {
-      const vh = window.innerHeight
-      document.querySelectorAll('.reveal-up:not(.in)').forEach(el => {
-        const rect = el.getBoundingClientRect()
-        if (rect.top < vh && rect.bottom > 0) {
-          el.classList.add('in')
-        }
-      })
-    }
-    const t1 = setTimeout(checkVisible, 100)
-    const t2 = setTimeout(checkVisible, 400)
-
-    return () => {
-      io.disconnect()
-      clearTimeout(t1)
-      clearTimeout(t2)
-    }
-  }, [location.pathname, location.hash])
+  // Legacy content also uses plain anchors. Keep native downloads, external URLs,
+  // modified clicks, and same-document fragments intact.
+  function followInternalLink(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const link = event.target.closest('a[href]')
+    if (!link || link.target || link.hasAttribute('download') || link.origin !== window.location.origin) return
+    const { pathname, search, hash } = link
+    if (pathname === location.pathname && hash && search === location.search) return
+    if (pathname !== '/' && !/^\/(services|solutions|digital-marketing|business-types|company|careers|resources|pricing|ai|office-restore|agreements|estamp|market|marketplace|virtual-office|partner-register|legal|transparency|disclaimer)(\/|$)/.test(pathname)) return
+    if (/\.[a-z0-9]+$/i.test(pathname)) return
+    event.preventDefault()
+    navigate({ pathname, search, hash })
+  }
 
   /* FAQ accordion */
   useEffect(() => {
@@ -91,29 +62,14 @@ export default function Layout() {
   }, [location.pathname])
 
   return (
-    <div data-page={activePage}>
+    <div data-page={activePage} onClick={followInternalLink}>
       <Navbar activePage={activePage} />
-      <main key={location.pathname} className="page-transition">
-        <Outlet />
+      <main ref={main} className="page-transition">
+        {/* Reset per-service forms when the service or jurisdiction changes. */}
+        <Outlet key={location.pathname} />
       </main>
       <Footer />
-      <AIAssistant />
+      <div className="support-anchor"><AIAssistant /></div>
     </div>
   )
-}
-
-function countUp(el) {
-  const end = +el.dataset.count
-  const dur = 1200
-  let t0 = null
-  const span = el.querySelector('span')
-  const suf = span ? span.outerHTML : ''
-  function tick(ts) {
-    if (!t0) t0 = ts
-    const p = Math.min((ts - t0) / dur, 1)
-    const v = Math.floor((0.5 - Math.cos(p * Math.PI) / 2) * end)
-    el.innerHTML = v + suf
-    if (p < 1) requestAnimationFrame(tick)
-  }
-  requestAnimationFrame(tick)
 }

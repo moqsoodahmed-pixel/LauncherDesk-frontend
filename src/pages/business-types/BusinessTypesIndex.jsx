@@ -1,3 +1,4 @@
+import TopicArt from '../../components/TopicArt'
 const CHEV = 'm9 18 6-6-6-6'
 
 // Change 2: Removed 'Restaurant & Food' and 'Retail' entries
@@ -13,14 +14,19 @@ export default function BusinessTypesIndex() {
     <>
       <header className="page-hero">
         <div className="wrap">
-          <nav className="crumb reveal-up in">
-            <a href="/">Home</a>
-            <svg viewBox="0 0 24 24"><path d={CHEV} /></svg>
-            <span className="cur">Business Types</span>
-          </nav>
-          <span className="eyebrow reveal-up in" style={{ marginTop: 16, display: 'block' }}>Find your journey</span>
-          <h1 className="reveal-up in">What kind of business are you building?</h1>
-          <p className="lead reveal-up in">Every business type has a different mix of registrations, compliance and growth priorities. Pick yours to see the exact journey.</p>
+          <div className="topic-frame">
+            <div className="topic-copy">
+              <nav className="crumb reveal-up in">
+                <a href="/">Home</a>
+                <svg viewBox="0 0 24 24"><path d={CHEV} /></svg>
+                <span className="cur">Business Types</span>
+              </nav>
+              <span className="eyebrow reveal-up in" style={{ marginTop: 16, display: 'block' }}>Find your journey</span>
+              <h1 className="reveal-up in">What kind of business are you building?</h1>
+              <p className="lead reveal-up in">Every business type has a different mix of registrations, compliance and growth priorities. Pick yours to see the exact journey.</p>
+            </div>
+            <TopicArt kind="formation" />
+          </div>
         </div>
       </header>
 

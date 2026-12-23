@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import useDashboard from '../../../components/portal/useDashboard';
 import { useNavigate } from 'react-router-dom';
 import PageHeader from '../../../components/portal/PageHeader';
 import StatCard from '../../../components/portal/StatCard';
@@ -13,23 +13,14 @@ import { formatMoney } from '../../../utils/portal/money';
 export default function ClientDashboardPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [data, setData] = useState(null);
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchClientDashboard()
-      .then(setData)
-      .catch((err) => setError(err.response?.data?.message || 'Failed to load dashboard.'))
-      .finally(() => setLoading(false));
-  }, []);
+  const { data, error, loading, load } = useDashboard(fetchClientDashboard);
 
   return (
     <div>
       <PageHeader title={`Welcome, ${user?.name || ''}`} subtitle="Here's an overview of your account and services" />
 
-      {loading && <LoadingState />}
-      {error && <ErrorState message={error} />}
+      {loading && !data && <LoadingState />}
+      {error && <ErrorState message={error} onRetry={load} />}
 
       {data && (
         <>

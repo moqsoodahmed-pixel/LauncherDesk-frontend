@@ -24,7 +24,8 @@ export default function CategoryPage() {
     let list = inCat(cat.slug)
     const q = query.toLowerCase().trim()
     if (q) list = list.filter(p => (p.name + ' ' + p.tagline + ' ' + p.desc).toLowerCase().includes(q))
-    if (sort === 'az') list = [...list].sort((a, b) => (a.soon - b.soon) || a.name.localeCompare(b.name))
+    const direction = sort === 'za' ? -1 : 1
+    list = [...list].sort((a, b) => (a.soon - b.soon) || direction * a.name.localeCompare(b.name))
     return list
   }, [cat.slug, query, sort])
 
@@ -95,7 +96,7 @@ export default function CategoryPage() {
                 aria-label="Sort tools"
               >
                 <option value="az">A–Z</option>
-                <option value="az">A–Z</option>
+                <option value="za">Z–A</option>
               </select>
             </div>
           </div>

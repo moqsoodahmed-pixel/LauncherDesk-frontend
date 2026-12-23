@@ -95,7 +95,7 @@ export default function AdminOffice() {
                         <div style={{ width:32,height:32,borderRadius:8,background:COLORS[i%6],display:'grid',placeItems:'center',fontSize:12,fontWeight:700,color:'#fff',flexShrink:0 }}>{initials(item.name)}</div>
                         <div>
                           <div style={{ fontWeight:600,fontSize:13.5 }}>{item.name}</div>
-                          <div style={{ fontSize:11.5,color:'#94A3B8' }}>{item.email}</div>
+                          <div style={{ fontSize:11.5,color:'var(--copy)' }}>{item.email}</div>
                         </div>
                       </div>
                     </Td>
@@ -104,7 +104,7 @@ export default function AdminOffice() {
                     <Td><span style={{ fontSize:11.5,background:'#EEF2FF',color:'#3B5BDB',padding:'2px 9px',borderRadius:6,fontWeight:600 }}>{item.service||'Office Setup'}</span></Td>
                     <Td><span style={{ fontSize:13,color:item.whatsappOptin?'#16A34A':'#94A3B8',fontWeight:600 }}>{item.whatsappOptin?'✓ Yes':'—'}</span></Td>
                     <Td><StatusBadge s={item.status}/></Td>
-                    <Td style={{ fontSize:12,color:'#94A3B8' }}>{fmt(item.createdAt)}</Td>
+                    <Td style={{ fontSize:12,color:'var(--copy)' }}>{fmt(item.createdAt)}</Td>
                     <Td>
                       <div style={{ display:'flex',gap:5 }}>
                         <Btn variant="outline" size="sm" onClick={()=>openDetail(item)}><Ic d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8|M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6" size={12}/></Btn>
@@ -132,7 +132,7 @@ export default function AdminOffice() {
             ]}/>
             {selected.message && (
               <div style={{ background:'#F8FAFC',borderRadius:8,padding:'12px 14px' }}>
-                <div style={{ fontSize:11,fontWeight:600,color:'#94A3B8',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:5 }}>Message / Requirements</div>
+                <div style={{ fontSize:11,fontWeight:600,color:'var(--copy)',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:5 }}>Message / Requirements</div>
                 <p style={{ fontSize:13.5,color:'#1C2434',lineHeight:1.6 }}>{selected.message}</p>
               </div>
             )}

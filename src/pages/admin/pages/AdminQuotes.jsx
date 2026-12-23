@@ -88,14 +88,14 @@ export default function AdminQuotes() {
                   </Td>
                   <Td>
                     <div style={{ fontSize:13 }}>{q.mobile}</div>
-                    <div style={{ fontSize:11.5,color:'#94A3B8' }}>{q.email}</div>
+                    <div style={{ fontSize:11.5,color:'var(--copy)' }}>{q.email}</div>
                   </Td>
                   <Td><span style={{ fontSize:11.5,background:'#EEF2FF',color:'#3B5BDB',padding:'2px 9px',borderRadius:6,fontWeight:600 }}>{q.serviceTitle||q.serviceSlug}</span></Td>
                   <Td style={{ fontSize:13,color:'#64748B' }}>{q.state||'—'}</Td>
                   <Td style={{ fontSize:13,color:'#64748B' }}>{q.businessType||'—'}</Td>
                   <Td><StatusBadge s={q.status}/></Td>
-                  <Td style={{ fontWeight:700,color:'#1C2434' }}>{q.quotedAmount ? '₹'+q.quotedAmount.toLocaleString('en-IN') : <span style={{ color:'#94A3B8',fontSize:12 }}>Not quoted</span>}</Td>
-                  <Td style={{ fontSize:12,color:'#94A3B8' }}>{fmt(q.createdAt)}</Td>
+                  <Td style={{ fontWeight:700,color:'#1C2434' }}>{q.quotedAmount ? '₹'+q.quotedAmount.toLocaleString('en-IN') : <span style={{ color:'var(--copy)',fontSize:12 }}>Not quoted</span>}</Td>
+                  <Td style={{ fontSize:12,color:'var(--copy)' }}>{fmt(q.createdAt)}</Td>
                   <Td>
                     <Btn variant="outline" size="sm" onClick={()=>openDetail(q)}>
                       <Ic d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7|M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" size={12}/>
@@ -120,7 +120,7 @@ export default function AdminQuotes() {
             ]}/>
             {selected.additionalInfo && (
               <div style={{ background:'#F8FAFC',borderRadius:8,padding:'12px 14px' }}>
-                <div style={{ fontSize:11,fontWeight:600,color:'#94A3B8',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:5 }}>Additional Info</div>
+                <div style={{ fontSize:11,fontWeight:600,color:'var(--copy)',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:5 }}>Additional Info</div>
                 <p style={{ fontSize:13.5,color:'#1C2434',lineHeight:1.6 }}>{selected.additionalInfo}</p>
               </div>
             )}

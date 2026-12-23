@@ -1,3 +1,5 @@
+import TopicArt from './TopicArt'
+import usePaymentAvailability from './usePaymentAvailability'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useUserAuth } from '../context/UserAuthContext'
@@ -33,7 +35,7 @@ function Toc({ items }) {
   }, [items])
   return (
     <nav className="toc" aria-label="On this page">
-      <h5>On this page</h5>
+      <h2>On this page</h2>
       {items.filter(i => i.href !== '#pricing').map(item => (
         <a key={item.href} href={item.href} className={activeHref === item.href ? 'active' : ''} aria-current={activeHref === item.href ? 'true' : undefined}>
           {item.label}
@@ -53,7 +55,7 @@ function SectionContent({ id, data }) {
     <section id={id} style={{ marginBottom: 48 }}>
       <SectionHeading>{data.heading}</SectionHeading>
       <div style={{
-        color: '#CBD5E1', fontSize: 15.5, lineHeight: 1.8,
+        color: 'var(--copy)', fontSize: 15.5, lineHeight: 1.8,
       }} dangerouslySetInnerHTML={{ __html: data.content }} />
     </section>
   )
@@ -64,37 +66,9 @@ function SectionContent({ id, data }) {
       <SectionHeading>{data.heading}</SectionHeading>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         {data.items.slice(0, 6).map((item, i) => (
-          <div key={i} style={{
-            display: 'flex', alignItems: 'flex-start', gap: 14,
-            background: 'rgba(14, 22, 38, 0.70)', borderRadius: 14,
-            border: '1px solid rgba(255, 255, 255, 0.10)',
-            padding: '16px 18px',
-            backdropFilter: 'blur(20px)',
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
-            transition: 'border-color .18s, box-shadow .18s, transform .18s',
-          }}
-            onMouseEnter={e => {
-              e.currentTarget.style.borderColor = 'rgba(56, 189, 248, 0.35)'
-              e.currentTarget.style.boxShadow = '0 12px 32px rgba(0, 0, 0, 0.5), 0 0 16px rgba(30, 111, 251, 0.2)'
-              e.currentTarget.style.transform = 'translateX(3px)'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.10)'
-              e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.35)'
-              e.currentTarget.style.transform = 'translateX(0)'
-            }}
-          >
-            {/* Standardized Numbered Badge (36px, glowing blue circle) */}
-            <span style={{
-              width: 36, height: 36, borderRadius: '50%', flexShrink: 0,
-              background: 'linear-gradient(135deg, #1E6FFB 0%, #174EA6 100%)',
-              border: '1px solid rgba(56, 189, 248, 0.45)',
-              boxShadow: '0 0 14px rgba(30, 111, 251, 0.35)',
-              color: '#FFFFFF', fontWeight: 800, fontSize: 13,
-              display: 'grid', placeItems: 'center', fontFamily: 'var(--font)',
-              marginTop: 1,
-            }}>{i + 1}</span>
-            <span style={{ fontSize: 14.5, lineHeight: 1.6, color: '#E2E8F0' }}
+          <div key={i} className="svc-numbered-row">
+            <span className="svc-number">{i + 1}</span>
+            <span style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--ink)' }}
               dangerouslySetInnerHTML={{ __html: item }} />
           </div>
         ))}
@@ -109,39 +83,10 @@ function SectionContent({ id, data }) {
       <SectionHeading>{data.heading}</SectionHeading>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         {data.steps.slice(0, 6).map((step, i) => (
-          <div key={i} style={{
-            display: 'flex', gap: 16, alignItems: 'flex-start',
-            background: 'rgba(14, 22, 38, 0.70)', borderRadius: 14,
-            border: '1px solid rgba(255, 255, 255, 0.10)',
-            padding: '18px 20px',
-            position: 'relative', zIndex: 1,
-            backdropFilter: 'blur(20px)',
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
-            transition: 'border-color .18s, box-shadow .18s, transform .18s',
-          }}
-            onMouseEnter={e => {
-              e.currentTarget.style.borderColor = 'rgba(56, 189, 248, 0.35)'
-              e.currentTarget.style.boxShadow = '0 12px 32px rgba(0, 0, 0, 0.5), 0 0 16px rgba(30, 111, 251, 0.2)'
-              e.currentTarget.style.transform = 'translateX(3px)'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.10)'
-              e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.35)'
-              e.currentTarget.style.transform = 'translateX(0)'
-            }}
-          >
-            {/* Standardized Numbered Badge (36px, glowing blue circle) */}
-            <span style={{
-              width: 36, height: 36, borderRadius: '50%', flexShrink: 0,
-              background: 'linear-gradient(135deg, #1E6FFB 0%, #174EA6 100%)',
-              border: '1px solid rgba(56, 189, 248, 0.45)',
-              boxShadow: '0 0 14px rgba(30, 111, 251, 0.35)',
-              color: '#FFFFFF', fontWeight: 800, fontSize: 13,
-              display: 'grid', placeItems: 'center', fontFamily: 'var(--font)',
-              marginTop: 1,
-            }}>{i + 1}</span>
+          <div key={i} className="svc-numbered-row svc-process-row">
+            <span className="svc-number">{i + 1}</span>
             <div style={{ flex: 1 }}>
-              <strong style={{ fontSize: 15.5, fontWeight: 700, color: '#FFFFFF', display: 'block', marginBottom: 4 }}>
+              <strong style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: 4 }}>
                 {step.title}
               </strong>
               <p style={{ fontSize: 14, color: 'var(--text-2)', lineHeight: 1.65, margin: 0 }}>
@@ -159,9 +104,9 @@ function SectionContent({ id, data }) {
     <section id={id} style={{ marginBottom: 48 }}>
       <SectionHeading>{data.heading}</SectionHeading>
       <div style={{
-        background: 'rgba(14, 22, 38, 0.75)', borderRadius: 14, overflow: 'hidden',
-        border: '1px solid rgba(255, 255, 255, 0.10)',
-        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
+        background: 'white', borderRadius: 14, overflow: 'hidden',
+        border: '1px solid var(--edge)',
+        boxShadow: 'var(--lift)',
         backdropFilter: 'blur(20px)',
       }} dangerouslySetInnerHTML={{ __html: data.tableHtml }} />
     </section>
@@ -178,9 +123,9 @@ function SectionHeading({ children }) {
   return (
     <h2 style={{
       fontSize: 'clamp(20px,2.4vw,27px)', fontWeight: 800,
-      letterSpacing: '-.02em', color: '#FFFFFF',
+      letterSpacing: '-.02em', color: 'var(--ink)',
       marginBottom: 20, paddingBottom: 12,
-      borderBottom: '2px solid rgba(255, 255, 255, 0.08)',
+      borderBottom: '2px solid var(--edge)',
       position: 'relative',
     }}>
       {children}
@@ -208,8 +153,8 @@ function FaqItemRow({ item, index, isOpen, onToggle }) {
         background: isOpen
           ? 'rgba(30, 111, 251, 0.14)'
           : isHovered
-            ? 'rgba(22, 34, 58, 0.88)'
-            : 'rgba(14, 22, 38, 0.70)',
+            ? 'var(--paper)'
+            : 'white',
         borderRadius: 14,
         border: `1.5px solid ${
           isOpen
@@ -218,15 +163,9 @@ function FaqItemRow({ item, index, isOpen, onToggle }) {
               ? 'rgba(56, 189, 248, 0.35)'
               : 'rgba(255, 255, 255, 0.10)'
         }`,
-        boxShadow: isOpen
-          ? '0 10px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(30, 111, 251, 0.25)'
-          : isHovered
-            ? '0 8px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(30, 111, 251, 0.15)'
-            : '0 4px 16px rgba(0, 0, 0, 0.35)',
+        boxShadow: isOpen || isHovered ? 'var(--lift)' : 'none',
         overflow: 'hidden',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-        transition: 'all 0.28s cubic-bezier(0.16, 1, 0.3, 1)',
+        transition: 'background-color var(--feedback), border-color var(--feedback), box-shadow var(--feedback)',
         cursor: 'pointer',
       }}
     >
@@ -255,7 +194,7 @@ function FaqItemRow({ item, index, isOpen, onToggle }) {
           style={{
             fontSize: 15.5,
             fontWeight: 700,
-            color: isOpen ? '#38BDF8' : isHovered ? '#FFFFFF' : '#F1F5F9',
+            color: isOpen || isHovered ? 'var(--action)' : 'var(--ink)',
             lineHeight: 1.4,
             transition: 'color 0.25s ease',
           }}
@@ -269,7 +208,7 @@ function FaqItemRow({ item, index, isOpen, onToggle }) {
             borderRadius: '50%',
             flexShrink: 0,
             background: isOpen
-              ? 'linear-gradient(135deg, #1E6FFB 0%, #8B5CF6 100%)'
+              ? 'var(--action)'
               : isHovered
                 ? 'rgba(30, 111, 251, 0.25)'
                 : 'rgba(255, 255, 255, 0.08)',
@@ -299,7 +238,7 @@ function FaqItemRow({ item, index, isOpen, onToggle }) {
           <svg
             viewBox="0 0 24 24"
             fill="none"
-            stroke={isOpen ? '#FFFFFF' : isHovered ? '#38BDF8' : 'var(--blue)'}
+            stroke={isOpen ? '#FFFFFF' : isHovered ? 'var(--pressed)' : 'var(--blue)'}
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -323,7 +262,7 @@ function FaqItemRow({ item, index, isOpen, onToggle }) {
       >
         <p
           style={{
-            color: '#CBD5E1',
+            color: 'var(--copy)',
             fontSize: 14.5,
             lineHeight: 1.75,
             margin: 0,
@@ -376,15 +315,14 @@ function FaqSection({ data }) {
 
 function RelatedServices({ items }) {
   return (
-    <section className="section-sm" style={{ background: 'var(--sec-b)' }}>
+    <section className="service-links" aria-label="Related services">
       <div className="wrap">
-        <h2 style={{ fontSize: 'clamp(22px,3vw,32px)', marginBottom: 28 }}>Related services</h2>
-        <div className="related reveal-up" style={{ marginTop: 0 }}>
+        <h2>Related services</h2>
+        <div className="service-links-grid">
           {items.map(item => (
-            <Link key={item.href} to={item.href} className="card">
-              <h3 style={{ fontSize: 16, marginBottom: 6 }}>{item.label}</h3>
-              <p style={{ fontSize: 13.5, color: 'var(--text-2)', marginBottom: 12 }}>{item.note}</p>
-              <span className="arrow" style={{ color: 'var(--blue)', fontWeight: 600, fontSize: 13.5 }}>Learn more</span>
+            <Link key={item.href} to={item.href}>
+              <strong>{item.label}</strong><span aria-hidden="true">→</span>
+              {item.note && <small>{item.note}</small>}
             </Link>
           ))}
         </div>
@@ -401,8 +339,8 @@ function QuoteForm({ svc }) {
   const [done, setDone] = useState(false)
   const [err, setErr] = useState('')
   const set = k => e => setForm(f => ({ ...f, [k]: e.target.value }))
-  const inp = { border: '1px solid rgba(255, 255, 255, 0.12)', borderRadius: 8, padding: '0 12px', fontSize: 13.5, color: '#F1F5F9', outline: 'none', fontFamily: 'inherit', background: 'rgba(10, 16, 28, 0.65)', width: '100%', height: 38, boxSizing: 'border-box' }
-  const lbl = { fontSize: 12, fontWeight: 600, color: '#94A3B8', display: 'block', marginBottom: 4 }
+  const inp = { border: '1px solid var(--control-edge)', borderRadius: 8, padding: '0 12px', fontSize: 13.5, color: 'var(--ink)', outline: 'none', fontFamily: 'inherit', background: 'white', width: '100%', height: 38, boxSizing: 'border-box' }
+  const lbl = { fontSize: 12, fontWeight: 600, color: 'var(--copy)', display: 'block', marginBottom: 4 }
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -421,16 +359,16 @@ function QuoteForm({ svc }) {
 
   if (done) return (
     <div style={{ background: 'rgba(34, 197, 94, 0.1)', border: '1px solid rgba(34, 197, 94, 0.3)', borderRadius: 12, padding: '20px 18px', textAlign: 'center' }} role="status">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#4ADE80" strokeWidth="2" style={{ width: 36, height: 36, margin: '0 auto 10px' }} aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
-      <div style={{ fontWeight: 700, color: '#4ADE80', fontSize: 15, marginBottom: 4 }}>Request received!</div>
-      <div style={{ fontSize: 13, color: '#86EFAC' }}>Our expert will contact you within one business day.</div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--success-text)" strokeWidth="2" style={{ width: 36, height: 36, margin: '0 auto 10px' }} aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+      <div style={{ fontWeight: 700, color: 'var(--success-text)', fontSize: 15, marginBottom: 4 }}>Request received!</div>
+      <div style={{ fontSize: 13, color: 'var(--success-text)' }}>Our expert will contact you within one business day.</div>
     </div>
   )
 
   return (
-    <div style={{ background: 'rgba(14, 22, 38, 0.75)', border: '1px solid rgba(255, 255, 255, 0.08)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderRadius: 14, padding: '20px 18px', boxShadow: '0 8px 32px rgba(0,0,0,.3)' }}>
-      <div style={{ fontSize: 14, fontWeight: 800, color: '#F1F5F9', marginBottom: 4 }}>Get an exact quote</div>
-      <div style={{ fontSize: 12.5, color: '#94A3B8', marginBottom: 16 }}>Free consultation · No commitment</div>
+    <div style={{ background: 'white', border: '1px solid var(--edge)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderRadius: 14, padding: '20px 18px', boxShadow: 'var(--lift)' }}>
+      <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--ink)', marginBottom: 4 }}>Get an exact quote</div>
+      <div style={{ fontSize: 12.5, color: 'var(--copy)', marginBottom: 16 }}>Free consultation · No commitment</div>
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 11 }} noValidate>
         <div><label htmlFor="qf-name" style={lbl}>Full Name *</label><input id="qf-name" style={inp} value={form.name} onChange={set('name')} placeholder="Your name" required aria-required="true" /></div>
         <div><label htmlFor="qf-mobile" style={lbl}>Mobile *</label><input id="qf-mobile" style={inp} type="tel" value={form.mobile} onChange={set('mobile')} placeholder="+91 98765 43210" required aria-required="true" /></div>
@@ -438,17 +376,17 @@ function QuoteForm({ svc }) {
         <div>
           <label htmlFor="qf-state" style={lbl}>State *</label>
           <select id="qf-state" style={{ ...inp, height: 38, cursor: 'pointer' }} value={form.state} onChange={set('state')} required aria-required="true">
-            <option value="" style={{ background: '#0E1626', color: '#F1F5F9' }}>Select state…</option>
-            {STATES.map(s => <option key={s} value={s} style={{ background: '#0E1626', color: '#F1F5F9' }}>{s}</option>)}
+            <option value="" style={{ background: 'white', color: 'var(--ink)' }}>Select state…</option>
+            {STATES.map(s => <option key={s} value={s} style={{ background: 'white', color: 'var(--ink)' }}>{s}</option>)}
           </select>
         </div>
         <div><label htmlFor="qf-info" style={lbl}>Additional info <span style={{ fontWeight: 400 }}>(optional)</span></label><textarea id="qf-info" style={{ ...inp, height: 64, padding: '8px 12px', resize: 'vertical' }} value={form.info} onChange={set('info')} placeholder="Anything we should know?" /></div>
-        {err && <div role="alert" style={{ color: '#F87171', fontSize: 12.5, background: 'rgba(239, 68, 68, 0.12)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: 6, padding: '8px 10px' }}>{err}</div>}
-        <button type="submit" disabled={loading} style={{ height: 42, borderRadius: 9, background: 'linear-gradient(135deg, #1E6FFB 0%, #8B5CF6 100%)', color: '#fff', fontWeight: 700, fontSize: 14, border: 'none', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? .7 : 1, fontFamily: 'inherit', boxShadow: '0 4px 14px rgba(30, 111, 251, 0.35)' }}>
+        {err && <div role="alert" style={{ color: '#a51a12', fontSize: 12.5, background: 'rgba(239, 68, 68, 0.12)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: 6, padding: '8px 10px' }}>{err}</div>}
+        <button type="submit" disabled={loading} aria-busy={loading} style={{ height: 42, borderRadius: 9, background: 'var(--action)', color: '#fff', fontWeight: 700, fontSize: 14, border: 'none', cursor: loading ? 'not-allowed' : 'pointer', opacity: 1, fontFamily: 'inherit', boxShadow: '0 4px 14px rgba(30, 111, 251, 0.35)' }}>
           {loading ? 'Sending…' : 'Request Quote →'}
         </button>
-        <p style={{ fontSize: 11, color: '#94A3B8', textAlign: 'center', margin: 0 }}>
-          By submitting, you agree to our <Link to="/legal/privacy" style={{ color: '#38BDF8' }}>Privacy Policy</Link>.
+        <p style={{ fontSize: 11, color: 'var(--copy)', textAlign: 'center', margin: 0 }}>
+          By submitting, you agree to our <Link to="/legal/privacy" style={{ color: 'var(--action)', textDecoration: 'underline' }}>Privacy Policy</Link>.
         </p>
       </form>
     </div>
@@ -461,25 +399,20 @@ function BuyNowButton({ svc, priceCard }) {
   const location = useLocation()
   const [loading, setLoading] = useState(false)
   const [msg, setMsg] = useState('')
-  const [payEnabled, setPayEnabled] = useState(null)
 
   const rawPrice = priceCard?.price || ''
   const numericPrice = parseFloat(rawPrice.replace(/[₹,*]/g, ''))
   const hasPrice = !isNaN(numericPrice) && numericPrice > 0
 
-  useEffect(() => {
-    if (!hasPrice) return
-    fetch(`${API_BASE}/payments/config`)
-      .then(r => r.json())
-      .then(d => setPayEnabled(d.enabled))
-      .catch(() => setPayEnabled(false))
-  }, [hasPrice])
+  const payEnabled = usePaymentAvailability(hasPrice)
+  const waiting = loading || (isLoggedIn && payEnabled === null)
 
   if (!hasPrice) return null
 
   const btnLabel = loading ? 'Processing…' : isLoggedIn ? `Pay ₹${numericPrice.toLocaleString('en-IN')} →` : 'Login to Pay'
 
   async function handleBuy() {
+    if (waiting) return
     if (!isLoggedIn) { navigate('/user/login', { state: { from: location.pathname, tab: 'login' } }); return }
     if (payEnabled === null) return
     if (!payEnabled) { navigate('/company/contact'); return }
@@ -499,7 +432,7 @@ function BuyNowButton({ svc, priceCard }) {
   const isSuccess = msg.startsWith('✅'), isFail = msg.startsWith('❌')
   return (
     <div style={{ marginTop: 10 }}>
-      <button onClick={handleBuy} disabled={loading} aria-busy={loading} style={{ display: 'block', width: '100%', textAlign: 'center', padding: '12px', borderRadius: 10, background: loading ? '#94A3B8' : 'rgba(255,255,255,.15)', color: '#fff', fontWeight: 700, fontSize: 14, border: '1px solid rgba(255,255,255,.3)', cursor: loading ? 'not-allowed' : 'pointer', fontFamily: 'inherit', transition: 'background .15s' }}>
+      <button onClick={handleBuy} disabled={waiting} aria-busy={waiting} style={{ display: 'block', width: '100%', textAlign: 'center', padding: '12px', borderRadius: 10, background: loading ? 'var(--copy)' : 'var(--action)', color: '#fff', fontWeight: 700, fontSize: 14, border: '1px solid var(--edge)', cursor: loading ? 'not-allowed' : 'pointer', fontFamily: 'inherit', transition: 'background .15s' }}>
         {btnLabel}
       </button>
       {msg && <div role="status" aria-live="polite" style={{ marginTop: 10, padding: '10px 12px', borderRadius: 8, background: isSuccess ? '#DCFCE7' : isFail ? '#FEF2F2' : '#FEF9C3', border: `1px solid ${isSuccess ? '#BBF7D0' : isFail ? '#FECACA' : '#FDE68A'}`, fontSize: 12.5, color: isSuccess ? '#166534' : isFail ? '#DC2626' : '#854D0E', lineHeight: 1.5 }}>{msg}</div>}
@@ -594,10 +527,10 @@ function getServiceHighlights(svc) {
   if (!svc) return []
   // Try to grab items from sections.included or sections.benefits or sections.pricing
   if (svc.sections?.included?.items && svc.sections.included.items.length > 0) {
-    return svc.sections.included.items.slice(0, 4).map(it => it.replace(/<[^>]*>?/gm, '').split(/[\(\—\-]/)[0].trim())
+    return svc.sections.included.items.slice(0, 4).map(it => it.replace(/<[^>]*>?/gm, '').trim())
   }
   if (svc.sections?.benefits?.items && svc.sections.benefits.items.length > 0) {
-    return svc.sections.benefits.items.slice(0, 4).map(it => it.replace(/<[^>]*>?/gm, '').split(/[\(\—\-]/)[0].trim())
+    return svc.sections.benefits.items.slice(0, 4).map(it => it.replace(/<[^>]*>?/gm, '').trim())
   }
   return [
     'Dedicated Account Manager',
@@ -606,13 +539,6 @@ function getServiceHighlights(svc) {
     '100% Performance-Driven'
   ]
 }
-
-const EXCLUDED_GOVT_SERVICES = new Set([
-  'iso-certification',
-  'msme-registration',
-  'private-limited-company-registration',
-  'gst-registration',
-])
 
 /* ── Website Development packages (Static / Dynamic / E-commerce on one page) ── */
 const WEBSITE_PACKAGES = [
@@ -663,17 +589,17 @@ function WebsitePackages({ packages }) {
         <SectionHeading>Choose your website</SectionHeading>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {packages.map(pkg => (
-            <div key={pkg.slug} style={{ background: 'rgba(14, 22, 38, 0.70)', border: '1px solid rgba(255, 255, 255, 0.08)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderRadius: 14, padding: '18px 20px', boxShadow: '0 4px 20px rgba(0,0,0,.25)' }}>
+            <div key={pkg.slug} style={{ background: 'white', border: '1px solid var(--edge)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderRadius: 14, padding: '18px 20px', boxShadow: 'var(--lift)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
                 <div style={{ flex: '1 1 300px', minWidth: 0 }}>
-                  <h3 style={{ fontSize: 18, fontWeight: 800, color: '#F1F5F9', margin: '0 0 4px' }}>{pkg.title}</h3>
-                  <p style={{ fontSize: 14, color: '#94A3B8', margin: '0 0 6px', lineHeight: 1.6 }}>{pkg.desc}</p>
-                  <Link to={`/services/${pkg.slug}`} style={{ fontSize: 13.5, fontWeight: 700, color: '#38BDF8' }}>View details →</Link>
+                  <h3 style={{ fontSize: 18, fontWeight: 800, color: 'var(--ink)', margin: '0 0 4px' }}>{pkg.title}</h3>
+                  <p style={{ fontSize: 14, color: 'var(--copy)', margin: '0 0 6px', lineHeight: 1.6 }}>{pkg.desc}</p>
+                  <Link to={`/services/${pkg.slug}`} style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--action)' }}>View details →</Link>
                 </div>
                 <div style={{ textAlign: 'right', flex: '0 0 auto' }}>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '.08em' }}>Starts from</div>
-                  <div style={{ fontSize: 26, fontWeight: 900, color: '#F1F5F9', lineHeight: 1.2 }}>₹{pkg.amount.toLocaleString('en-IN')}</div>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: '#94A3B8' }}>+ GST</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--copy)', textTransform: 'uppercase', letterSpacing: '.08em' }}>Starts from</div>
+                  <div style={{ fontSize: 26, fontWeight: 900, color: 'var(--ink)', lineHeight: 1.2 }}>₹{pkg.amount.toLocaleString('en-IN')}</div>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--copy)' }}>+ GST</div>
                 </div>
                 <button type="button" onClick={() => pay(pkg)} disabled={loadingKey !== null} aria-busy={loadingKey === pkg.slug}
                   className="pricing-plan-btn" style={{ flex: '0 0 auto', width: 'auto', minWidth: 170, opacity: loadingKey !== null && loadingKey !== pkg.slug ? .7 : 1, cursor: loadingKey !== null ? 'not-allowed' : 'pointer' }}>
@@ -758,20 +684,20 @@ function ServiceAside({ priceCard, helpCard, svc }) {
           so repeating it here would just be duplicate "paying" content taking
           up space in this column. */}
       {!hasTieredPlans && (
-        <div style={{ background: 'linear-gradient(135deg, rgba(14, 22, 38, 0.85) 0%, rgba(20, 32, 56, 0.85) 100%)', border: '1px solid rgba(56, 189, 248, 0.25)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderRadius: 16, padding: '24px 20px', color: '#fff', marginBottom: 16, boxShadow: '0 8px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,0.1)' }}>
+        <div style={{ background: 'var(--paper)', border: '1px solid rgba(56, 189, 248, 0.25)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderRadius: 16, padding: '24px 20px', color: 'var(--ink)', marginBottom: 16, boxShadow: 'var(--lift)' }}>
           {isDM ? (
             <div style={{ marginBottom: 16 }}>
-              <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: '.12em', textTransform: 'uppercase', color: '#93C5FD', marginBottom: 4 }}>CHOOSE PLAN</div>
-              <div style={{ fontSize: 'clamp(20px,3.8vw,28px)', fontWeight: 900, color: '#fff', lineHeight: 1.2 }}>
+              <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--action)', marginBottom: 4 }}>CHOOSE PLAN</div>
+              <div style={{ fontSize: 'clamp(20px,3.8vw,28px)', fontWeight: 900, color: 'var(--ink)', lineHeight: 1.2 }}>
                 Choose your monthly plan below
               </div>
             </div>
           ) : (
             <>
-              <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,.6)', marginBottom: 8 }}>{boxLabel}</div>
+              <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--ink)', marginBottom: 8 }}>{boxLabel}</div>
               {hasPrice ? (
                 <>
-                  <div style={{ fontSize: 'clamp(24px,4.5vw,38px)', fontWeight: 900, color: '#fff', lineHeight: 1.15, marginBottom: (cleanSub || priceCard.govtFee) ? 4 : 16, wordBreak: 'break-word', overflowWrap: 'anywhere' }}>
+                  <div style={{ fontSize: 'clamp(24px,4.5vw,38px)', fontWeight: 900, color: 'var(--ink)', lineHeight: 1.15, marginBottom: (cleanSub || priceCard.govtFee) ? 4 : 16, wordBreak: 'break-word', overflowWrap: 'anywhere' }}>
                     {(() => {
                       const m = displayedPrice.match(/^(.*?)(\s*\+\s*.+)?$/)
                       const main = m?.[1] || displayedPrice
@@ -779,35 +705,35 @@ function ServiceAside({ priceCard, helpCard, svc }) {
                       return (
                         <>
                           {main}
-                          {suffix ? <span style={{ fontSize: '0.42em', fontWeight: 700, color: 'rgba(255,255,255,.72)', marginLeft: 6 }}>{suffix}</span> : null}
+                          {suffix ? <span style={{ fontSize: '0.42em', fontWeight: 700, color: 'var(--ink)', marginLeft: 6 }}>{suffix}</span> : null}
                         </>
                       )
                     })()}
                   </div>
                   {cleanSub ? (
-                    <div style={{ fontSize: 12.5, color: 'rgba(255,255,255,.65)', marginBottom: 16 }}>{cleanSub}</div>
+                    <div style={{ fontSize: 12.5, color: 'var(--ink)', marginBottom: 16 }}>{cleanSub}</div>
                   ) : null}
                   {/* Government fee: a quiet line under the price (trademark), so the card stays clean. */}
                   {priceCard.govtFee ? (
                     hasCheckoutPortal ? (
-                      <div style={{ margin: '0 0 18px', paddingBottom: 16, borderBottom: '1px solid rgba(255,255,255,.18)' }}>
-                        <div style={{ fontSize: 14, fontWeight: 700, color: 'rgba(255,255,255,.92)' }}>
-                          + Govt fee {priceCard.govtFee.amount} <span style={{ fontWeight: 600, color: 'rgba(255,255,255,.68)' }}>per class</span>
+                      <div style={{ margin: '0 0 18px', paddingBottom: 16, borderBottom: '1px solid var(--edge)' }}>
+                        <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--ink)' }}>
+                          + Govt fee {priceCard.govtFee.amount} <span style={{ fontWeight: 600, color: 'var(--ink)' }}>per class</span>
                         </div>
                         {otherGovtFee ? (
-                          <div style={{ fontSize: 12, color: 'rgba(255,255,255,.62)', marginTop: 2 }}>
+                          <div style={{ fontSize: 12, color: 'var(--ink)', marginTop: 2 }}>
                             ₹{otherGovtFee.toLocaleString('en-IN')} per class for other applicants
                           </div>
                         ) : null}
                       </div>
                     ) : (
-                      <div style={{ margin: '10px 0 16px', padding: '10px 12px', borderRadius: 10, background: 'rgba(255,255,255,.10)', border: '1px solid rgba(255,255,255,.18)' }}>
+                      <div style={{ margin: '10px 0 16px', padding: '10px 12px', borderRadius: 10, background: 'rgba(255,255,255,.10)', border: '1px solid var(--edge)' }}>
                         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 }}>
-                          <span style={{ fontSize: 13, fontWeight: 700, color: 'rgba(255,255,255,.9)' }}>+ Govt fee</span>
-                          <span style={{ fontSize: 18, fontWeight: 800, color: '#fff' }}>{priceCard.govtFee.amount}</span>
+                          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink)' }}>+ Govt fee</span>
+                          <span style={{ fontSize: 18, fontWeight: 800, color: 'var(--ink)' }}>{priceCard.govtFee.amount}</span>
                         </div>
                         {priceCard.govtFee.note ? (
-                          <div style={{ fontSize: 12, lineHeight: 1.5, color: 'rgba(255,255,255,.7)', marginTop: 4 }}>{priceCard.govtFee.note}</div>
+                          <div style={{ fontSize: 12, lineHeight: 1.5, color: 'var(--ink)', marginTop: 4 }}>{priceCard.govtFee.note}</div>
                         ) : null}
                       </div>
                     )
@@ -815,18 +741,18 @@ function ServiceAside({ priceCard, helpCard, svc }) {
                 </>
               ) : (
                 <>
-                  <div style={{ fontSize: 28, fontWeight: 900, color: '#fff', lineHeight: 1, marginBottom: cleanSub ? 4 : 16 }}>Custom Quote</div>
+                  <div style={{ fontSize: 28, fontWeight: 900, color: 'var(--ink)', lineHeight: 1, marginBottom: cleanSub ? 4 : 16 }}>Custom Quote</div>
                   {cleanSub ? (
-                    <div style={{ fontSize: 12.5, color: 'rgba(255,255,255,.65)', marginBottom: 16 }}>{cleanSub}</div>
+                    <div style={{ fontSize: 12.5, color: 'var(--ink)', marginBottom: 16 }}>{cleanSub}</div>
                   ) : null}
                 </>
               )}
             </>
           )}
-          <Link to="/company/contact" style={{ display: 'block', textAlign: 'center', padding: '12px', borderRadius: 10, background: 'linear-gradient(135deg, #1E6FFB 0%, #8B5CF6 100%)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', marginBottom: 10, boxShadow: '0 4px 14px rgba(30, 111, 251, 0.35)' }}>
+          <Link to="/company/contact" style={{ display: 'block', textAlign: 'center', padding: '12px', borderRadius: 10, background: 'var(--action)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', marginBottom: 10, boxShadow: '0 4px 14px rgba(30, 111, 251, 0.35)' }}>
             Talk to Our Expert →
           </Link>
-          <a href={`https://wa.me/918548854859?text=${waMsg}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp us about ${svc.title}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '11px', borderRadius: 10, background: '#25D366', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', marginBottom: 4 }}>
+          <a href={`https://wa.me/918548854859?text=${waMsg}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp us about ${svc.title}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '11px', borderRadius: 10, background: '#087943', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', marginBottom: 4 }}>
             <svg viewBox="0 0 32 32" width={18} height={18} fill="currentColor" aria-hidden="true"><path d={WA_PATH} /></svg>
             WhatsApp Us
           </a>
@@ -837,14 +763,14 @@ function ServiceAside({ priceCard, helpCard, svc }) {
                 style={{
                   display: 'block', width: '100%', textAlign: 'center',
                   padding: '12px', borderRadius: 10,
-                  background: 'rgba(255,255,255,.15)',
+                  background: 'var(--action)',
                   color: '#fff', fontWeight: 700, fontSize: 14,
-                  border: '1px solid rgba(255,255,255,.3)',
+                  border: '1px solid var(--edge)',
                   cursor: 'pointer', fontFamily: 'inherit',
                   transition: 'background .15s'
                 }}
-                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,.25)' }}
-                onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,.15)' }}
+                onMouseEnter={e => { e.currentTarget.style.background = 'var(--pressed)' }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'var(--action)' }}
               >
                 Monthly Plans
               </button>
@@ -854,7 +780,7 @@ function ServiceAside({ priceCard, helpCard, svc }) {
                 <div style={{
                   marginTop: 16,
                   paddingTop: 14,
-                  borderTop: '1px solid rgba(255,255,255,.18)'
+                  borderTop: '1px solid var(--edge)'
                 }}>
                   <div style={{
                     fontSize: 11,
@@ -862,7 +788,7 @@ function ServiceAside({ priceCard, helpCard, svc }) {
                     fontWeight: 800,
                     letterSpacing: '.12em',
                     textTransform: 'uppercase',
-                    color: 'rgba(255,255,255,.7)',
+                    color: 'var(--copy)',
                     marginBottom: 10
                   }}>
                     Key Service Highlights:
@@ -881,10 +807,10 @@ function ServiceAside({ priceCard, helpCard, svc }) {
                         alignItems: 'flex-start',
                         gap: 8,
                         fontSize: 12.5,
-                        color: 'rgba(255,255,255,.9)',
+                        color: 'var(--ink)',
                         lineHeight: 1.45
                       }}>
-                        <svg style={{ width: 14, height: 14, stroke: '#38BDF8', fill: 'none', strokeWidth: 2.5, flex: 'none', marginTop: 2 }} viewBox="0 0 24 24">
+                        <svg style={{ width: 14, height: 14, stroke: 'var(--action)', fill: 'none', strokeWidth: 2.5, flex: 'none', marginTop: 2 }} viewBox="0 0 24 24">
                           <path d="M20 6 9 17l-5-5" />
                         </svg>
                         <span>{pt}</span>
@@ -899,7 +825,7 @@ function ServiceAside({ priceCard, helpCard, svc }) {
               type="button"
               onClick={() => setShowFeeModal(true)}
               aria-haspopup="dialog"
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, width: '100%', marginTop: 10, padding: '12px', borderRadius: 10, background: 'linear-gradient(135deg, #1E6FFB 0%, #8B5CF6 100%)', color: '#fff', fontWeight: 800, fontSize: 14, border: 0, cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 16px rgba(30, 111, 251, 0.4)', transition: 'transform .15s' }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, width: '100%', marginTop: 10, padding: '12px', borderRadius: 10, background: 'var(--action)', color: '#fff', fontWeight: 800, fontSize: 14, border: 0, cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 16px rgba(30, 111, 251, 0.4)', transition: 'transform .15s' }}
               onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)' }}
               onMouseLeave={e => { e.currentTarget.style.transform = 'none' }}
             >
@@ -916,7 +842,7 @@ function ServiceAside({ priceCard, helpCard, svc }) {
       )}
       {!hideQuoteForm && <div style={{ marginBottom: 16 }}><QuoteForm svc={svc} /></div>}
       <div className="help-card">
-        <h4>{helpCard.title}</h4>
+        <h3>{helpCard.title}</h3>
         <p>{helpCard.body}</p>
         <button className="btn btn-soft" data-open-ai="true" style={{ width: '100%', marginBottom: 8, justifyContent: 'center' }}>Ask Sneha</button>
         <Link to="/company/contact" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>Talk to Our Expert</Link>
@@ -928,153 +854,29 @@ function ServiceAside({ priceCard, helpCard, svc }) {
 
 
 /* ── Dynamic Category Icon Selector for Service Subsections ── */
-function getServiceSubIcon(category = '', title = '') {
-  const t = `${category} ${title}`.toLowerCase()
-  if (t.includes('seo') || t.includes('marketing') || t.includes('growth') || t.includes('ads') || t.includes('content') || t.includes('social')) {
-    // Trend / Growth icon
-    return (
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-        <polyline points="17 6 23 6 23 12" />
-      </svg>
-    )
-  }
-  if (t.includes('web') || t.includes('app') || t.includes('software') || t.includes('tech') || t.includes('saas') || t.includes('automate') || t.includes('email') || t.includes('hosting')) {
-    // Device / Web icon
-    return (
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-        <line x1="8" y1="21" x2="16" y2="21" />
-        <line x1="12" y1="17" x2="12" y2="21" />
-      </svg>
-    )
-  }
-  if (t.includes('trademark') || t.includes('patent') || t.includes('copyright') || t.includes('legal') || t.includes('ip') || t.includes('agreement') || t.includes('iso')) {
-    // Shield / Legal icon
-    return (
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      </svg>
-    )
-  }
-  if (t.includes('tax') || t.includes('gst') || t.includes('accounting') || t.includes('payroll') || t.includes('roc') || t.includes('compliance') || t.includes('audit') || t.includes('income')) {
-    // Document / Compliance icon
-    return (
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-        <line x1="16" y1="13" x2="8" y2="13" />
-        <line x1="16" y1="17" x2="8" y2="17" />
-      </svg>
-    )
-  }
-  // Company / Startup setup icon
-  return (
-    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 21h18M6 21V7l6-4 6 4v14M10 9h4M10 13h4" />
-    </svg>
-  )
+const specialtyArt = {
+  'startup-india-dpiit': 'formation',
+  'branding-logo-design': 'design',
+  'ad-creative-design': 'design',
+  'packaging-design': 'design',
+  'marketing-collaterals': 'design',
+  'social-media-design': 'design',
+  hrms: 'profile',
 }
 
-/* ── Service-specific animated related content showcase ── */
-function ServiceHeroVisual({ svc }) {
-  const { title, eyebrow, crumbCategory, related, sections, priceCard } = svc
-  const relItems = related && related.length > 0 ? related.slice(0, 3) : []
-
-  // Extract clean deliverable highlight pills from service data or sensible defaults
-  const deliverablePills = sections?.included?.items && sections.included.items.length > 0
-    ? sections.included.items.slice(0, 3).map(it => {
-        const clean = it.replace(/<[^>]*>?/gm, '').split(/[\(\—\-]/)[0].trim()
-        return clean.length > 28 ? `${clean.slice(0, 26)}…` : clean
-      })
-    : ['Dedicated RM', '100% Digital Process', 'Transparent SLA']
-
-  return (
-    <div className="svc-hero-visual reveal-up in" aria-label={`${title} related ecosystem`}>
-      <div className="svc-visual-glow" aria-hidden="true" />
-
-      <div className="svc-visual-card">
-        {/* Header with live pulse */}
-        <div className="svc-visual-header">
-          <div className="svc-visual-badge" title={eyebrow || `${crumbCategory} Solution`}>
-            <span className="svc-visual-live-dot" aria-hidden="true" />
-            <span>{eyebrow || `${crumbCategory} Solution`}</span>
-          </div>
-          <span className="svc-visual-meta">Verified Service</span>
-        </div>
-
-        {/* Section title */}
-        <div className="svc-visual-section-label">
-          <span>Connected Solutions</span>
-          <span>{relItems.length} Related</span>
-        </div>
-
-        {/* List of related solutions tailored to this content */}
-        <div className="svc-rel-list">
-          {relItems.map((item, idx) => (
-            <Link key={item.href || idx} to={item.href} className="svc-rel-card" title={item.label}>
-              <div className="svc-rel-left">
-                <div className="svc-rel-icon" aria-hidden="true">
-                  {getServiceSubIcon(crumbCategory, item.label)}
-                </div>
-                <div className="svc-rel-info">
-                  <div className="svc-rel-title">{item.label}</div>
-                  <div className="svc-rel-note">{item.note || 'Explore connected solutions'}</div>
-                </div>
-              </div>
-              <svg className="svc-rel-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </Link>
-          ))}
-        </div>
-
-        {/* Key deliverables footer */}
-        <div className="svc-deliv-wrap">
-          {deliverablePills.map((pill, idx) => (
-            <span key={idx} className="svc-deliv-pill">
-              ✓ {pill}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Floating accent badge bottom-left */}
-      <div className="svc-float-badge svc-float-badge--bot">
-        {svc?.slug === 'iso-certification' ? (
-          <>
-            <span style={{ color: '#10B981' }}>🛡️</span>
-            <span>Accredited & ISO Certified</span>
-          </>
-        ) : EXCLUDED_GOVT_SERVICES.has(svc?.slug) ? (
-          <>
-            <span style={{ color: '#10B981' }}>🛡️</span>
-            <span>100% Verified & Secure</span>
-          </>
-        ) : isRegistrationService(svc) ? (
-          <>
-            <span style={{ color: '#10B981' }}>🛡️</span>
-            <span>100% Compliant & Secure</span>
-          </>
-        ) : isITService(svc) ? (
-          <>
-            <span style={{ color: '#10B981' }}>⚡</span>
-            <span>Modern & High Performance</span>
-          </>
-        ) : isDigitalMarketingService(svc) ? (
-          <>
-            <span style={{ color: '#10B981' }}>📈</span>
-            <span>Targeted & Results Driven</span>
-          </>
-        ) : (
-          <>
-            <span style={{ color: '#10B981' }}>🛡️</span>
-            <span>Verified & Reliable</span>
-          </>
-        )}
-      </div>
-    </div>
-  )
+function topicForService({ title, crumbCategory, slug }) {
+  if (/seo|search optimization|llm visibility/i.test(title)) return 'search'
+  if (/mobile app/i.test(title)) return 'mobile'
+  if (/automation|ai powered|ai-powered|ai voice|chatbot/i.test(title)) return 'automation'
+  if (/accounting|payroll/i.test(title)) return 'finance'
+  if (specialtyArt[slug]) return specialtyArt[slug]
+  if (/gst|tax|filing|compliance|accounting|payroll|licen[cs]e|iso|msme/i.test(title)) return 'filing'
+  if (/agreement|legal|trademark|documentation|copyright|patent/i.test(title)) return 'agreement'
+  if (/registration|incorporation|business setup|company|partnership/i.test(title)) return 'formation'
+  if (/whatsapp|chatbot|voice|sms|email/i.test(title)) return 'contact'
+  if (/website|software|development|crm|technical|automation/i.test(title)) return 'tech'
+  if (/marketing|advertis|seo|ads|social|growth|fundraising/i.test(title) || crumbCategory === 'GROW') return 'growth'
+  return 'network'
 }
 
 // Promotional starting prices specifically for the floating advertisement card
@@ -1125,9 +927,9 @@ export default function ServicePage({ svc }) {
       <SEO title={svc.metaTitle?.replace(' | LauncherDesk', '') || title} description={svc.metaDesc} canonical={`/services/${slug}`} jsonLd={schemas} />
 
       {/* ── Hero ── */}
-      <header className="page-hero" style={{
-        background: 'linear-gradient(180deg, rgba(12, 28, 52, 0.50) 0%, rgba(7, 17, 29, 0.80) 100%)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+      <header className="page-hero service-intro" style={{
+        background: 'var(--paper)',
+        borderBottom: '1px solid var(--edge)',
         paddingTop: 'clamp(36px,4.5vw,56px)',
         paddingBottom: 'clamp(36px,4.5vw,56px)',
         position: 'relative', overflow: 'hidden',
@@ -1147,9 +949,9 @@ export default function ServicePage({ svc }) {
               </nav>
               {/* Eyebrow — CSS ::before on .page-hero .eyebrow adds the dot automatically */}
               <span className="eyebrow reveal-up in" style={{ marginBottom: 16 }}>{eyebrow}</span>
-              <h1 className="reveal-up in" style={{ fontSize: 'clamp(23px, 4.8vw, 48px)', fontWeight: 900, letterSpacing: '-.04em', lineHeight: 1.08, color: '#FFFFFF', margin: '14px 0 16px', maxWidth: 640, overflowWrap: 'break-word', wordBreak: 'normal' }}>
+              <h1 className="reveal-up in" style={{ fontSize: 'clamp(29px, 3.45vw, 50px)', fontWeight: 750, letterSpacing: '-.04em', lineHeight: 1.08, color: 'var(--ink)', margin: '0 0 16px', maxWidth: 640, overflowWrap: 'break-word', wordBreak: 'normal' }}>
                 {title}
-                {svc.titleSuffix && <> <span style={{ color: 'var(--blue)', whiteSpace: 'nowrap' }}>{svc.titleSuffix}</span></>}
+                {svc.titleSuffix && <> <span style={{ color: 'var(--blue)', whiteSpace: 'normal' }}>{svc.titleSuffix}</span></>}
               </h1>
               <p className="reveal-up in" style={{ fontSize: 'clamp(14px,1.5vw,16px)', color: 'var(--text-2)', lineHeight: 1.7, maxWidth: 560, marginBottom: 24 }}>
                 {lead}
@@ -1167,11 +969,12 @@ export default function ServicePage({ svc }) {
               </div>
             </div>
             <div className="svc-hero-visual-col">
-              <ServiceHeroVisual svc={svc} />
+              <TopicArt kind={topicForService(svc)} />
             </div>
           </div>
         </div>
       </header>
+      {related?.length > 0 && <RelatedServices items={related} />}
 
       {PACKAGE_PAGES[svc?.slug] && <WebsitePackages packages={PACKAGE_PAGES[svc.slug]} />}
 
@@ -1239,8 +1042,8 @@ export default function ServicePage({ svc }) {
                 return rendered
               })}
               {isRegistrationService(svc) && svc?.slug !== 'iso-certification' && (
-                <div style={{ marginTop: 28, padding: '12px 16px', borderRadius: 10, background: 'rgba(14, 22, 38, 0.60)', border: '1px solid rgba(255, 255, 255, 0.08)', fontSize: 12.5, color: '#94A3B8', lineHeight: 1.6 }}>
-                  <strong style={{ color: '#F1F5F9' }}>Please note:</strong> LauncherDesk assists with preparation and submission. Final approval depends on the government authority and may vary by document completeness and workload.
+                <div style={{ marginTop: 28, padding: '12px 16px', borderRadius: 10, background: 'white', border: '1px solid var(--edge)', fontSize: 12.5, color: 'var(--copy)', lineHeight: 1.6 }}>
+                  <strong style={{ color: 'var(--ink)' }}>Please note:</strong> LauncherDesk assists with preparation and submission. Final approval depends on the government authority and may vary by document completeness and workload.
                 </div>
               )}
               <WhyChooseGrid />
@@ -1250,7 +1053,7 @@ export default function ServicePage({ svc }) {
         </div>
       </section>
 
-      {related && related.length > 0 && <RelatedServices items={related} />}
+
 
       <StickyServiceCta
         title={title}

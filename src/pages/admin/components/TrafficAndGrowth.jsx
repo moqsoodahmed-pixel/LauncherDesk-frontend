@@ -172,7 +172,7 @@ export default function TrafficAndGrowth() {
               </div>
 
               {socialChartData.length === 0 ? (
-                <div style={{ padding: '24px 8px', textAlign: 'center', color: '#94A3B8', fontSize: 13.5 }}>
+                <div style={{ padding: '24px 8px', textAlign: 'center', color: 'var(--copy)', fontSize: 13.5 }}>
                   No follower data yet — click "Add Entry" to start tracking growth.
                 </div>
               ) : (

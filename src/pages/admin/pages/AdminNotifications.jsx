@@ -69,7 +69,7 @@ function EmailLogTab() {
             <div style={{ fontSize: 13, color: '#64748B', marginBottom: 10 }}><strong>Subject:</strong> {detail.subject}</div>
             <div style={{ fontSize: 13, color: '#64748B', marginBottom: 14 }}><strong>To:</strong> {detail.recipientEmail} &nbsp;·&nbsp; <strong>Status:</strong> {detail.status}</div>
             <div style={{ border: '1px solid #E2E8F0', borderRadius: 10, overflow: 'hidden' }}>
-              <iframe title="email preview" srcDoc={detail.html || '<p style="font-family:sans-serif;color:#94A3B8;padding:20px">No HTML stored for this notification.</p>'} style={{ width: '100%', height: 420, border: 'none' }} />
+              <iframe title="email preview" srcDoc={detail.html || '<p style="font-family:sans-serif;color:var(--copy);padding:20px">No HTML stored for this notification.</p>'} style={{ width: '100%', height: 420, border: 'none' }} />
             </div>
           </div>
         )}
@@ -123,7 +123,7 @@ function TemplatesTab() {
               <Td>{t.name}{t.isSystem && <span style={{ marginLeft: 6, fontSize: 10, color: '#DC2626', fontWeight: 700 }}>SYSTEM</span>}</Td>
               <Td style={{ color: '#64748B', fontSize: 12 }}>{t.triggerEvent}</Td>
               <Td><Badge type={t.active ? 'success' : 'neutral'}>{t.active ? 'Active' : 'Inactive'}</Badge></Td>
-              <Td>{t.customised ? <Badge type="info">Edited</Badge> : <span style={{ color: '#94A3B8', fontSize: 12 }}>Default</span>}</Td>
+              <Td>{t.customised ? <Badge type="info">Edited</Badge> : <span style={{ color: 'var(--copy)', fontSize: 12 }}>Default</span>}</Td>
               <Td><Btn size="sm" variant="outline" onClick={() => openEdit(t)}>Edit</Btn></Td>
             </tr>
           ))}
@@ -183,7 +183,7 @@ function SettingsTab() {
     <div>
       <label style={lbl}>{label}</label>
       <input type="number" value={s[key] ?? ''} onChange={e => setS({ ...s, [key]: Number(e.target.value) })} style={inp} />
-      {hint && <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 4 }}>{hint}</div>}
+      {hint && <div style={{ fontSize: 11, color: 'var(--copy)', marginTop: 4 }}>{hint}</div>}
     </div>
   )
 
@@ -230,7 +230,7 @@ function SettingsTab() {
 
       <Card><div style={{ padding: 20 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: '#1C2434', marginBottom: 6 }}>Status-change emails</div>
-        <div style={{ fontSize: 12, color: '#94A3B8', marginBottom: 14 }}>Toggle which internal status changes also email the customer.</div>
+        <div style={{ fontSize: 12, color: 'var(--copy)', marginBottom: 14 }}>Toggle which internal status changes also email the customer.</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
           {Object.keys(s.statusEmailEnabled || {}).map(k => (
             <label key={k} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 12.5, background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 8, padding: '7px 12px', cursor: 'pointer' }}>

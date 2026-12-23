@@ -341,7 +341,7 @@ export default function AdminOrders() {
             {rows.map(o => (
               <tr key={o._id}>
                 <Td>{o.orderNumber || o._id.slice(-6)}</Td>
-                <Td>{o.user?.name}<div style={{ fontSize: 11.5, color: '#94A3B8' }}>{o.user?.email}</div></Td>
+                <Td>{o.user?.name}<div style={{ fontSize: 11.5, color: 'var(--copy)' }}>{o.user?.email}</div></Td>
                 <Td>{o.serviceTitle}</Td>
                 <Td><Badge type={STATUS_BADGE[o.status] || 'neutral'}>{o.status}</Badge></Td>
                 <Td>{rs(o.totalAmount)}</Td>

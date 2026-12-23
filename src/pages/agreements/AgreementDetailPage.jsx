@@ -1,3 +1,4 @@
+import TopicArt from '../../components/TopicArt'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import SEO from '../../components/SEO'
@@ -23,29 +24,29 @@ const CSS = `
 .agd-hero { background:var(--bg-primary, #0A0E14); padding:clamp(28px,4vw,48px) 0 clamp(36px,5vw,56px); border-bottom:1px solid var(--line); }
 .agd-eyebrow { display:inline-block; margin:0 0 14px; padding:5px 14px; border-radius:99px; background:rgba(33, 150, 243, 0.12); color:var(--blue, #2196F3);
   font-size:12px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; border:1px solid rgba(33, 150, 243, 0.25); }
-.agd-hero h1 { font-size:clamp(28px,3.6vw,40px); line-height:1.2; letter-spacing:-.03em; font-weight:800; margin:0 0 12px; color:#FFFFFF; }
+.agd-hero h1 { font-size:clamp(28px,3.6vw,40px); line-height:1.2; letter-spacing:-.03em; font-weight:800; margin:0 0 12px; color:var(--ink); }
 .agd-hero p { font-size:16px; line-height:1.6; color:var(--text-2, #B9C2CF); max-width:62ch; margin:0 0 20px; }
 .agd-badges { display:flex; flex-wrap:wrap; gap:10px; }
-.agd-badge { padding:6px 14px; border-radius:99px; background:rgba(255, 255, 255, 0.05); color:#FFFFFF; font-size:13px; font-weight:700; border:1px solid var(--line); }
+.agd-badge { padding:6px 14px; border-radius:99px; background:rgba(255, 255, 255, 0.05); color:var(--ink); font-size:13px; font-weight:700; border:1px solid var(--line); }
 
 .agd-body { padding:clamp(32px,4vw,48px) 0 clamp(48px,6vw,72px); }
 .agd-body.has-draft .agd-wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,500px); gap:clamp(24px,3vw,40px); align-items:start; }
 
 .agd-sec { margin-bottom:clamp(32px,4vw,44px); }
 .agd-sec:last-child { margin-bottom:0; }
-.agd-sec h2 { font-size:clamp(20px,2.4vw,26px); color:#FFFFFF; margin:0 0 20px; font-weight:800; letter-spacing:-.02em; }
+.agd-sec h2 { font-size:clamp(20px,2.4vw,26px); color:var(--ink); margin:0 0 20px; font-weight:800; letter-spacing:-.02em; }
 
 .agd-tiers { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
 .agd-tier { border:1.5px solid var(--line); border-radius:16px; padding:22px; background:var(--card); backdrop-filter:blur(16px); text-align:left; cursor:pointer;
-  font-family:inherit; width:100%; display:block; transition:border-color .15s, background .15s; color:#FFFFFF; }
+  font-family:inherit; width:100%; display:block; transition:border-color .15s, background .15s; color:var(--ink); }
 .agd-tier:hover { border-color:var(--blue, #2196F3); }
 .agd-tier[aria-pressed="true"] { border-color:var(--blue, #2196F3); background:rgba(33, 150, 243, 0.12); box-shadow:0 0 0 3px rgba(33, 150, 243, 0.18); }
-.agd-tier h3 { margin:0 0 6px; font-size:17px; color:#FFFFFF; display:flex; align-items:center; gap:8px; }
+.agd-tier h3 { margin:0 0 6px; font-size:17px; color:var(--ink); display:flex; align-items:center; gap:8px; }
 .agd-tier .sel-dot { width:18px; height:18px; border-radius:50%; border:2px solid var(--line); flex:none; display:grid; place-items:center; }
 .agd-tier[aria-pressed="true"] .sel-dot { border-color:var(--blue, #2196F3); background:var(--blue, #2196F3); }
 .agd-tier[aria-pressed="true"] .sel-dot::after { content:''; width:7px; height:7px; border-radius:50%; background:#fff; }
 .agd-tier .docval { font-size:13px; color:var(--text-3); margin:0 0 14px; }
-.agd-tier .price { font-size:30px; font-weight:800; color:#FFFFFF; letter-spacing:-.02em; }
+.agd-tier .price { font-size:30px; font-weight:800; color:var(--ink); letter-spacing:-.02em; }
 .agd-tier .price span { font-size:14px; font-weight:600; color:var(--text-3); }
 .agd-tier ul { list-style:none; margin:16px 0 0; padding:0; display:grid; gap:9px; }
 .agd-tier li { font-size:14px; color:var(--text-2, #B9C2CF); display:flex; gap:8px; }
@@ -56,9 +57,9 @@ const CSS = `
 
 .agd-cta { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; border-radius:22px;
   padding:clamp(24px,3vw,32px); background:var(--card-glass, rgba(22, 27, 34, 0.78)); backdrop-filter:blur(24px); border:1px solid var(--line); }
-.agd-cta h3 { margin:0 0 4px; font-size:clamp(18px,2.2vw,22px); color:#FFFFFF; letter-spacing:-.02em; }
+.agd-cta h3 { margin:0 0 4px; font-size:clamp(18px,2.2vw,22px); color:var(--ink); letter-spacing:-.02em; }
 .agd-cta p { margin:0; font-size:13.5px; color:var(--text-2, #B9C2CF); }
-.agd-cta a { background:linear-gradient(135deg, #1E88E5 0%, #7C4DFF 100%); color:#fff; font-weight:800; padding:14px 24px; border-radius:11px; text-decoration:none; white-space:nowrap; box-shadow:0 4px 16px rgba(30,136,229,0.35); }
+.agd-cta a { background:var(--grad); color:#fff; font-weight:800; padding:14px 24px; border-radius:11px; text-decoration:none; white-space:nowrap; box-shadow:0 4px 16px rgba(30,136,229,0.35); }
 .agd-cta a:hover { transform:translateY(-1px); }
 
 /* White Paper e-Stamp + Agreement Draft — sticky, internally scrollable, anti-screenshot & anti-copy protected */
@@ -67,8 +68,8 @@ const CSS = `
 .agd-paper-shell {
   position:relative; border-radius:14px; overflow:hidden;
   background:#FFFFFF;
-  border:1px solid rgba(255,255,255,0.25);
-  box-shadow:0 24px 64px rgba(0,0,0,0.55), 0 0 0 1px rgba(15,23,42,0.08);
+  border:1px solid var(--edge);
+  box-shadow:var(--lift);
   user-select:none; -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none;
   -webkit-touch-callout:none; -webkit-user-drag:none;
 }
@@ -99,14 +100,14 @@ const CSS = `
 /* Privacy shield overlay shown immediately on PrintScreen / shortcut keys / focus loss */
 .agd-privacy-shield {
   position:absolute; inset:0; z-index:20;
-  background:#0B0F17;
+  background:var(--paper);
   display:none; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; padding:24px; color:#F8FAFC;
+  text-align:center; padding:24px; color:var(--ink);
 }
 .agd-draft-col.is-shielded .agd-privacy-shield { display:flex; }
-.agd-privacy-shield svg { width:34px; height:34px; stroke:#38BDF8; margin-bottom:10px; }
-.agd-privacy-shield strong { font-family:'Manrope', system-ui, sans-serif; font-size:14.5px; font-weight:800; margin-bottom:6px; color:#FFFFFF; }
-.agd-privacy-shield span { font-family:'Manrope', system-ui, sans-serif; font-size:12.5px; color:#94A3B8; max-width:30ch; line-height:1.5; }
+.agd-privacy-shield svg { width:34px; height:34px; stroke:var(--action); margin-bottom:10px; }
+.agd-privacy-shield strong { font-family:'Manrope', system-ui, sans-serif; font-size:14.5px; font-weight:800; margin-bottom:6px; color:var(--ink); }
+.agd-privacy-shield span { font-family:'Manrope', system-ui, sans-serif; font-size:12.5px; color:var(--copy); max-width:30ch; line-height:1.5; }
 
 .agd-print-blocked { display:none; padding:24px; text-align:center; color:#0F172A; font-weight:700; }
 
@@ -126,11 +127,11 @@ const CSS = `
 .agd-process li { position:relative; padding:0; }
 .agd-process li::before { counter-increment:agdstep; content:counter(agdstep); display:grid; place-items:center; width:36px; height:36px; margin:0 0 10px;
   border-radius:50%; background:rgba(8, 17, 29, 0.9); border:2px solid var(--blue); color:var(--blue); font-weight:800; font-size:14px; }
-.agd-process b { display:block; font-size:14.5px; color:#FFFFFF; margin-bottom:4px; }
+.agd-process b { display:block; font-size:14.5px; color:var(--ink); margin-bottom:4px; }
 .agd-process span { display:block; font-size:13px; color:var(--text-2); line-height:1.5; }
 .agd-related { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px; }
 .agd-related a { display:inline-flex; align-items:center; padding:10px 16px; border-radius:10px; border:1px solid var(--line);
-  color:#FFFFFF; font-weight:700; font-size:14px; text-decoration:none; background:var(--card); }
+  color:var(--ink); font-weight:700; font-size:14px; text-decoration:none; background:var(--card); }
 .agd-related a:hover { border-color:var(--blue); background:rgba(47, 128, 255, 0.12); color:var(--blue); }
 
 @media (max-width:700px) { .agd-process { grid-template-columns:1fr 1fr; } }
@@ -139,12 +140,12 @@ const CSS = `
 .agd-steps li { display:flex; gap:14px; align-items:flex-start; }
 .agd-steps .n { flex:none; width:32px; height:32px; border-radius:50%; background:rgba(47, 128, 255, 0.12); border:1.5px solid rgba(47, 128, 255, 0.25);
   color:var(--blue); font-weight:800; font-size:14px; display:grid; place-items:center; }
-.agd-steps b { display:block; font-size:14.5px; color:#FFFFFF; margin-bottom:3px; }
+.agd-steps b { display:block; font-size:14.5px; color:var(--ink); margin-bottom:3px; }
 .agd-steps span { display:block; font-size:13.5px; color:var(--text-2); line-height:1.5; }
 
 .agd-support { display:flex; gap:12px; flex-wrap:wrap; }
 .agd-support a { display:inline-flex; align-items:center; padding:10px 18px; border-radius:10px; border:1.5px solid var(--line);
-  color:#FFFFFF; font-weight:700; font-size:14px; text-decoration:none; background:rgba(255, 255, 255, 0.05); }
+  color:var(--ink); font-weight:700; font-size:14px; text-decoration:none; background:rgba(255, 255, 255, 0.05); }
 .agd-support a:hover { border-color:var(--blue); background:rgba(47, 128, 255, 0.12); color:var(--blue); }
 `
 
@@ -278,13 +279,18 @@ export default function AgreementDetailPage() {
 
       <section className="agd-hero">
         <div className="agd-wrap">
-          <span className="agd-eyebrow">{sectionTitle}</span>
-          <h1>{title}</h1>
-          <p>Our documentation team drafts your {title.toLowerCase()}, reviewed for accuracy before it reaches you.</p>
-          <div className="agd-badges">
-            <span className="agd-badge">Doorstep delivery</span>
-            <span className="agd-badge">Secure legal draft</span>
-            <span className="agd-badge">Fast turnaround</span>
+          <div className="topic-frame">
+            <div className="topic-copy">
+              <span className="agd-eyebrow">{sectionTitle}</span>
+              <h1>{title}</h1>
+              <p>Our documentation team drafts your {title.toLowerCase()}, reviewed for accuracy before it reaches you.</p>
+              <div className="agd-badges">
+                <span className="agd-badge">Doorstep delivery</span>
+                <span className="agd-badge">Secure legal draft</span>
+                <span className="agd-badge">Fast turnaround</span>
+              </div>
+            </div>
+            <TopicArt kind="agreement" />
           </div>
         </div>
       </section>
@@ -399,7 +405,7 @@ export default function AgreementDetailPage() {
               <h2>Support &amp; Contact</h2>
               <p className="lead">Questions before you proceed? Our documentation team is available on WhatsApp and will reply within business hours.</p>
               <div className="agd-support">
-                <a href={waLink} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+                <a className="btn-wa" href={waLink} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
                 <a href="tel:+918548854859">Call +91 85488 54859</a>
               </div>
             </div>
@@ -411,7 +417,7 @@ export default function AgreementDetailPage() {
                   <p>{selected.label} package selected — {inr(selected.price)} + GST</p>
                 </div>
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                  <a href={waLink} target="_blank" rel="noopener noreferrer" style={{ background: 'rgba(255, 255, 255, 0.05)', color: '#FFFFFF', border: '1.5px solid rgba(255, 255, 255, 0.12)' }}>Ask a question</a>
+                  <a className="btn-wa" href={waLink} target="_blank" rel="noopener noreferrer">Ask a question</a>
                   <a href={`/agreements/${slug}/checkout?tier=${tier}`} onClick={e => { e.preventDefault(); navigate(`/agreements/${slug}/checkout?tier=${tier}`) }}>Proceed to Purchase</a>
                 </div>
               </div>

@@ -9,6 +9,8 @@ import { useNavigate } from 'react-router-dom';
 export default function StatCard({ label, value, to, color, icon, trend, trendUp }) {
   const navigate = useNavigate();
   const clickable = Boolean(to);
+  // Keep the accent on decorative edges and deepen it for text on white.
+  const foreground = color ? `color-mix(in srgb, ${color} 50%, var(--ink))` : 'var(--ink)';
 
   return (
     <div
@@ -34,7 +36,7 @@ export default function StatCard({ label, value, to, color, icon, trend, trendUp
               background: color ? `${color}18` : 'rgba(30, 111, 251, 0.12)',
               border: `1px solid ${color ? `${color}30` : 'rgba(56, 189, 248, 0.25)'}`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 17, color: color || 'var(--ld-gold)',
+              fontSize: 17, color: foreground,
             }}>
               {icon}
             </div>
@@ -46,7 +48,7 @@ export default function StatCard({ label, value, to, color, icon, trend, trendUp
               background: trendUp === false
                 ? 'rgba(244,63,94,0.10)'
                 : 'rgba(16,185,129,0.10)',
-              color: trendUp === false ? '#e11d48' : '#059669',
+              color: trendUp === false ? 'var(--error-text)' : 'var(--success-text)',
               border: `1px solid ${trendUp === false ? 'rgba(244,63,94,0.20)' : 'rgba(16,185,129,0.20)'}`,
             }}>
               {trend}
@@ -56,7 +58,7 @@ export default function StatCard({ label, value, to, color, icon, trend, trendUp
       )}
 
       <div className="ld-card-label">{label}</div>
-      <div className="ld-card-value" style={color ? { color } : undefined}>{value ?? '—'}</div>
+      <div className="ld-card-value" style={{ color: foreground }}>{value ?? '—'}</div>
       {clickable && <div className="ld-card-arrow">→</div>}
     </div>
   );

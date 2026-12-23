@@ -19,7 +19,7 @@ export default function UserProfile() {
       <SEO title="My Profile" noindex={true}/>
       <div className="ud-page-head"><div><h1 className="ud-h1">Profile</h1><p style={{fontSize:13,color:'#64748B'}}>Your account information</p></div></div>
       {loading ? (
-        <div style={{textAlign:'center',padding:'60px 0',color:'#94A3B8'}}><style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style><div style={{width:32,height:32,border:'3px solid #E2E8F0',borderTopColor:'#1D6FE0',borderRadius:'50%',animation:'spin 1s linear infinite',margin:'0 auto'}}/></div>
+        <div style={{textAlign:'center',padding:'60px 0',color:'var(--copy)'}}><style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style><div style={{width:32,height:32,border:'3px solid #E2E8F0',borderTopColor:'#1D6FE0',borderRadius:'50%',animation:'spin 1s linear infinite',margin:'0 auto'}}/></div>
       ) : (
         <div style={{maxWidth:640}}>
           <div className="ud-card ud-pad" style={{marginBottom:16,display:'flex',alignItems:'center',gap:16,flexWrap:'wrap'}}>
@@ -27,7 +27,7 @@ export default function UserProfile() {
             <div className="ud-break" style={{minWidth:0,flex:'1 1 180px'}}>
               <div style={{fontSize:18,fontWeight:800,color:'#1A2F4E'}}>{data?.name}</div>
               <div style={{fontSize:13,color:'#64748B',marginTop:2}}>{data?.email}</div>
-              <div style={{fontSize:12,color:'#94A3B8',marginTop:4}}>Member since {data?.createdAt?new Date(data.createdAt).toLocaleDateString('en-IN',{month:'long',year:'numeric'}):'—'}</div>
+              <div style={{fontSize:12,color:'var(--copy)',marginTop:4}}>Member since {data?.createdAt?new Date(data.createdAt).toLocaleDateString('en-IN',{month:'long',year:'numeric'}):'—'}</div>
             </div>
           </div>
           <div className="ud-card ud-pad" style={{marginBottom:16}}>

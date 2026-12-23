@@ -91,14 +91,14 @@ export default function AdminLeads() {
                   </Td>
                   <Td>
                     <div style={{ fontSize:13 }}>{l.email}</div>
-                    <div style={{ fontSize:11.5,color:'#94A3B8' }}>{l.mobile||'—'}</div>
+                    <div style={{ fontSize:11.5,color:'var(--copy)' }}>{l.mobile||'—'}</div>
                   </Td>
                   <Td style={{ fontSize:13,color:'#64748B' }}>{l.businessType||'—'}</Td>
                   <Td><span style={{ fontSize:11.5,background:'#EEF2FF',color:'#3B5BDB',padding:'2px 9px',borderRadius:6,fontWeight:600 }}>{l.serviceInterest||'General'}</span></Td>
                   <Td style={{ fontSize:13,color:'#64748B' }}>{l.state||'—'}</Td>
                   <Td style={{ fontSize:13,color:'#64748B' }}>{l.source||'website'}</Td>
                   <Td><StatusBadge s={l.status}/></Td>
-                  <Td style={{ fontSize:12,color:'#94A3B8' }}>{fmt(l.createdAt)}</Td>
+                  <Td style={{ fontSize:12,color:'var(--copy)' }}>{fmt(l.createdAt)}</Td>
                   <Td>
                     <Btn variant="outline" size="sm" onClick={()=>openDetail(l)}>
                       <Ic d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8|M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6" size={12}/>
@@ -124,7 +124,7 @@ export default function AdminLeads() {
             ]}/>
             {selected.message && (
               <div style={{ background:'#F8FAFC',borderRadius:8,padding:'12px 14px' }}>
-                <div style={{ fontSize:11,fontWeight:600,color:'#94A3B8',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:5 }}>Message</div>
+                <div style={{ fontSize:11,fontWeight:600,color:'var(--copy)',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:5 }}>Message</div>
                 <p style={{ fontSize:13.5,color:'#1C2434',lineHeight:1.6 }}>{selected.message}</p>
               </div>
             )}

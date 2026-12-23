@@ -1,6 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { activateWorkspaceStyles, workspaceForPath } from './styles/workspaceStyles'
+import './styles/corporate.css'
+import './styles/motion.css'
 import App from './App.jsx'
 
 // Apply the right workspace stylesheet before the first paint (no flash of the wrong design);

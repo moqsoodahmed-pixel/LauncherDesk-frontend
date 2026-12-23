@@ -1,3 +1,4 @@
+import { WorkspacePhoto } from '../../components/TopicArt'
 const CHEV = 'm9 18 6-6-6-6'
 
 export default function AboutPage() {
@@ -5,13 +6,18 @@ export default function AboutPage() {
     <>
       <header className="page-hero">
         <div className="wrap">
-          <nav className="crumb reveal-up in">
-            <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
-            <span className="cur">About Us</span>
-          </nav>
-          <span className="eyebrow reveal-up in" style={{marginTop:16,display:'block'}}>About LauncherDesk</span>
-          <h1 className="reveal-up in">Your Complete <span className="grad-text">360°</span> Business Solution Partner</h1>
-          <p className="lead reveal-up in">LauncherDesk is a business services facilitation platform designed to support startups, founders and growing companies by coordinating with independent third-party professionals and service providers across incorporation, compliance, documentation, finance, HR, technology and operations.</p>
+          <div className="topic-frame">
+            <div className="topic-copy">
+              <nav className="crumb reveal-up in">
+                <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
+                <span className="cur">About Us</span>
+              </nav>
+              <span className="eyebrow reveal-up in" style={{marginTop:16,display:'block'}}>About LauncherDesk</span>
+              <h1 className="reveal-up in">Your Complete <span className="grad-text">360°</span> Business Solution Partner</h1>
+              <p className="lead reveal-up in">LauncherDesk is a business services facilitation platform designed to support startups, founders and growing companies by coordinating with independent third-party professionals and service providers across incorporation, compliance, documentation, finance, HR, technology and operations.</p>
+            </div>
+            <WorkspacePhoto variant="about" />
+          </div>
         </div>
       </header>
 
@@ -88,19 +94,19 @@ export default function AboutPage() {
             <p className="mut reveal-up" style={{fontSize:15.5,lineHeight:1.75}}>LauncherDesk is a product of DutyLaunch Solutions Private Limited, based in Koramangala, Bengaluru. We serve founders, startups, small businesses and growing companies across India.</p>
             <div className="reveal-up" style={{marginTop:20,display:'flex',flexDirection:'column',gap:10}}>
               <div style={{display:'flex',gap:12,alignItems:'center',fontSize:14.5,color:'var(--text-2)'}}>
-                <strong style={{color:'#FFFFFF',minWidth:60}}>CIN:</strong>
+                <strong style={{color:'var(--ink)',minWidth:60}}>CIN:</strong>
                 <span>U62099KA2025PTC211509</span>
               </div>
               <div style={{display:'flex',gap:12,alignItems:'flex-start',fontSize:14.5,color:'var(--text-2)'}}>
-                <strong style={{color:'#FFFFFF',minWidth:60}}>Address:</strong>
+                <strong style={{color:'var(--ink)',minWidth:60}}>Address:</strong>
                 <span>472/7, 20th L Cross Road, 4th Block, Koramangala, Bengaluru, 560095, Karnataka, India</span>
               </div>
               <div style={{display:'flex',gap:12,alignItems:'center',fontSize:14.5,color:'var(--text-2)'}}>
-                <strong style={{color:'#FFFFFF',minWidth:60}}>Phone:</strong>
+                <strong style={{color:'var(--ink)',minWidth:60}}>Phone:</strong>
                 <a href="tel:+918548854859" style={{color:'var(--text-2)'}}>+91 85488 54859</a>
               </div>
               <div style={{display:'flex',gap:12,alignItems:'center',fontSize:14.5,color:'var(--text-2)'}}>
-                <strong style={{color:'#FFFFFF',minWidth:60}}>Email:</strong>
+                <strong style={{color:'var(--ink)',minWidth:60}}>Email:</strong>
                 <a href="mailto:contact@launcherdesk.com" style={{color:'var(--text-2)'}}>contact@launcherdesk.com</a>
               </div>
             </div>

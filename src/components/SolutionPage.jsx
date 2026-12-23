@@ -1,3 +1,4 @@
+import TopicArt from './TopicArt'
 const CHEV = 'm9 18 6-6-6-6'
 
 function ChevSvg() {
@@ -12,17 +13,22 @@ export default function SolutionPage({ sol }) {
       {/* Hero */}
       <header className="page-hero">
         <div className="wrap">
-          <nav className="crumb reveal-up in">
-            <a href="/">Home</a><ChevSvg />
-            <a href="/solutions">Solutions</a><ChevSvg />
-            <span className="cur">{title}</span>
-          </nav>
-          <span className="eyebrow reveal-up in" style={{ marginTop: 16, display: 'block' }}>Solution</span>
-          <h1 className="reveal-up in">{title}</h1>
-          <p className="lead reveal-up in">{lead}</p>
-          <div className="hero-cta reveal-up in">
-            <a href="/company/contact" className="btn btn-primary">Get Started</a>
-            <a href="/company/contact" className="btn btn-soft">Talk to Our Expert</a>
+          <div className="topic-frame">
+            <div className="topic-copy">
+              <nav className="crumb reveal-up in">
+                <a href="/">Home</a><ChevSvg />
+                <a href="/solutions">Solutions</a><ChevSvg />
+                <span className="cur">{title}</span>
+              </nav>
+              <span className="eyebrow reveal-up in" style={{ marginTop: 16, display: 'block' }}>Solution</span>
+              <h1 className="reveal-up in">{title}</h1>
+              <p className="lead reveal-up in">{lead}</p>
+              <div className="hero-cta reveal-up in">
+                <a href="/company/contact" className="btn btn-primary">Get Started</a>
+                <a href="/company/contact" className="btn btn-soft">Talk to Our Expert</a>
+              </div>
+            </div>
+            <TopicArt kind={/compliance/i.test(title) ? 'filing' : /growth/i.test(title) ? 'growth' : /automation/i.test(title) ? 'automation' : /setup/i.test(title) ? 'formation' : 'contact'} />
           </div>
         </div>
       </header>

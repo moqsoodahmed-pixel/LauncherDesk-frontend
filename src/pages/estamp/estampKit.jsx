@@ -1,3 +1,4 @@
+import './estampKit.css'
 import { useState } from 'react'
 
 /** Small shared component kit for the e-Stamp module (Button/Card/Accordion/Steps/Badge). */

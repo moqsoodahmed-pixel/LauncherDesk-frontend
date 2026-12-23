@@ -75,8 +75,8 @@ export default function SalesQuotes() {
               </tr>
             </thead>
             <tbody>
-              {loading ? <tr><td colSpan={7} style={{padding:'40px',textAlign:'center',color:'#94A3B8'}}>Loading…</td></tr>
-              : quotes.length===0 ? <tr><td colSpan={7} style={{padding:'40px',textAlign:'center',color:'#94A3B8'}}>No quotes found</td></tr>
+              {loading ? <tr><td colSpan={7} style={{padding:'40px',textAlign:'center',color:'var(--copy)'}}>Loading…</td></tr>
+              : quotes.length===0 ? <tr><td colSpan={7} style={{padding:'40px',textAlign:'center',color:'var(--copy)'}}>No quotes found</td></tr>
               : quotes.map(q => (
                 <tr key={q._id} style={{borderTop:'1px solid #F1F5F9'}} onMouseEnter={e=>e.currentTarget.style.background='#FAFBFF'} onMouseLeave={e=>e.currentTarget.style.background=''}>
                   <td style={{padding:'12px 16px'}}>
@@ -121,7 +121,7 @@ export default function SalesQuotes() {
             <div style={{padding:'20px 24px',display:'flex',flexDirection:'column',gap:14}}>
               <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10,background:'#F8FAFC',borderRadius:10,padding:14}}>
                 {[['Mobile',selected.mobile],['Email',selected.email],['State',selected.state||'—'],['Business',selected.businessType||'—']].map(([k,v])=>(
-                  <div key={k}><div style={{fontSize:11,fontWeight:700,color:'#94A3B8',marginBottom:2}}>{k}</div><div style={{fontSize:13,fontWeight:600,color:'#0A2540'}}>{v}</div></div>
+                  <div key={k}><div style={{fontSize:11,fontWeight:700,color:'var(--copy)',marginBottom:2}}>{k}</div><div style={{fontSize:13,fontWeight:600,color:'#0A2540'}}>{v}</div></div>
                 ))}
               </div>
               {selected.additionalInfo && <div style={{background:'#FFF9C4',borderRadius:8,padding:'10px 12px',fontSize:13,color:'#854D0E'}}><b>Info:</b> {selected.additionalInfo}</div>}

@@ -1,3 +1,5 @@
+import ServiceObject from '../../components/ServiceObject'
+import TopicArt from '../../components/TopicArt'
 const CHEV = 'm9 18 6-6-6-6'
 
 const CARDS = [
@@ -18,13 +20,18 @@ export default function ResourcesIndex() {
     <>
       <header className="page-hero">
         <div className="wrap">
-          <nav className="crumb reveal-up in">
-            <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
-            <span className="cur">Resources</span>
-          </nav>
-          <span className="eyebrow reveal-up in" style={{marginTop:16,display:'block'}}>Knowledge hub</span>
-          <h1 className="reveal-up in">Guides, articles and tools for founders.</h1>
-          <p className="lead reveal-up in">Straight answers on registration, compliance and growth — written to actually help, not to pad a content calendar.</p>
+          <div className="topic-frame">
+            <div className="topic-copy">
+              <nav className="crumb reveal-up in">
+                <a href="/">Home</a><svg viewBox="0 0 24 24"><path d={CHEV}/></svg>
+                <span className="cur">Resources</span>
+              </nav>
+              <span className="eyebrow reveal-up in" style={{marginTop:16,display:'block'}}>Knowledge hub</span>
+              <h1 className="reveal-up in">Guides, articles and tools for founders.</h1>
+              <p className="lead reveal-up in">Straight answers on registration, compliance and growth — written to actually help, not to pad a content calendar.</p>
+            </div>
+            <TopicArt kind="library" />
+          </div>
         </div>
       </header>
 
@@ -60,7 +67,9 @@ export default function ResourcesIndex() {
           <div className="art-grid reveal-up" style={{marginTop:26}}>
             {FEATURED.map((a, i) => (
               <a key={i} href="/resources/blog" className="art" style={{textDecoration:'none'}}>
-                <div className="thumb" style={{background:'linear-gradient(135deg,#1E3A6A,#1D6FE0)'}}></div>
+                <div className="thumb reading-cover">
+                  <ServiceObject type={/GST|tax|account/i.test(a.cat) ? 'finance' : /compliance|licen/i.test(a.cat) ? 'licence' : /legal|agreement/i.test(a.cat) ? 'deed' : i % 2 ? 'deed' : 'formation'} />
+                </div>
                 <div className="body">
                   <span className="cat">{a.cat}</span>
                   <h3>{a.title}</h3>

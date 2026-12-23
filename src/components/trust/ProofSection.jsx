@@ -289,11 +289,11 @@ const CLIENTS_CSS = `
   flex-direction: column;
   justify-content: space-between;
   width: 100%;
-  background: rgba(14, 22, 38, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: white;
+  border: 1px solid var(--edge);
   border-radius: 20px;
   padding: 24px 22px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow:var(--lift);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
@@ -303,7 +303,7 @@ const CLIENTS_CSS = `
 .proof-corporate-card:hover {
   transform: translateY(-4px);
   border-color: rgba(56, 189, 248, 0.40);
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65), 0 0 28px rgba(30, 111, 251, 0.22);
+  box-shadow:var(--lift);
 }
 .pcc-top {
   display: flex;
@@ -318,7 +318,7 @@ const CLIENTS_CSS = `
   display: grid;
   place-items: center;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 1px solid var(--edge);
   border-radius: 12px;
   padding: 8px 10px;
   box-sizing: border-box;
@@ -335,7 +335,7 @@ const CLIENTS_CSS = `
 .pcc-badge {
   font-size: 11px;
   font-weight: 700;
-  color: #38BDF8;
+  color: var(--action);
   background: rgba(56, 189, 248, 0.10);
   border: 1px solid rgba(56, 189, 248, 0.22);
   border-radius: 99px;
@@ -351,7 +351,7 @@ const CLIENTS_CSS = `
 .pcc-name {
   font-size: 16.5px;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--ink);
   margin: 0 0 4px;
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -359,14 +359,14 @@ const CLIENTS_CSS = `
 .pcc-biz-profile {
   font-size: 12px;
   font-weight: 600;
-  color: #38BDF8;
+  color: var(--action);
   margin: 0;
   line-height: 1.35;
   letter-spacing: 0.01em;
 }
 .pcc-scope-box {
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--edge);
   border-radius: 12px;
   padding: 12px 14px;
   margin-bottom: 14px;
@@ -374,7 +374,7 @@ const CLIENTS_CSS = `
 .pcc-scope-label {
   font-size: 10.5px;
   font-weight: 800;
-  color: #38BDF8;
+  color: var(--action);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 5px;
@@ -385,12 +385,12 @@ const CLIENTS_CSS = `
 .pcc-scope-text {
   font-size: 12.5px;
   line-height: 1.5;
-  color: #CBD5E1;
+  color: var(--copy);
   margin: 0;
 }
 .pcc-highlights-box {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--edge);
   border-radius: 12px;
   padding: 12px 14px 10px;
   margin-bottom: 14px;
@@ -399,7 +399,7 @@ const CLIENTS_CSS = `
 .pcc-hl-label {
   font-size: 10.5px;
   font-weight: 800;
-  color: #CBD5E1;
+  color: var(--copy);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 8px;
@@ -408,7 +408,7 @@ const CLIENTS_CSS = `
   gap: 6px;
 }
 .pcc-hl-label svg {
-  color: #38BDF8;
+  color: var(--action);
 }
 .pcc-hl-list {
   list-style: none;
@@ -422,7 +422,7 @@ const CLIENTS_CSS = `
   align-items: center;
   gap: 7px;
   font-size: 12px;
-  color: #F1F5F9;
+  color: var(--ink);
   font-weight: 600;
   line-height: 1.35;
 }
@@ -437,7 +437,7 @@ const CLIENTS_CSS = `
   align-items: center;
   gap: 8px;
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--edge);
   border-radius: 10px;
   padding: 8px 12px;
   margin-bottom: 14px;
@@ -452,13 +452,13 @@ const CLIENTS_CSS = `
 }
 .pcc-status-text {
   font-size: 11.5px;
-  color: #94A3B8;
+  color: var(--copy);
   font-weight: 500;
   line-height: 1.35;
 }
 .pcc-footer {
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--edge);
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -469,12 +469,12 @@ const CLIENTS_CSS = `
   gap: 6px;
   font-size: 12px;
   font-weight: 700;
-  color: #38BDF8;
+  color: var(--action);
   text-decoration: none;
   transition: color 0.18s ease, transform 0.18s ease;
 }
 .pcc-link:hover {
-  color: #60A5FA;
+  color: var(--action);
   transform: translateX(2px);
 }
 .pcc-tag-pending {
@@ -483,9 +483,9 @@ const CLIENTS_CSS = `
   gap: 6px;
   font-size: 11px;
   font-weight: 600;
-  color: #94A3B8;
+  color: var(--copy);
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--edge);
   border-radius: 99px;
   padding: 3px 9px;
 }

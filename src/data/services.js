@@ -1370,20 +1370,20 @@ export const SERVICES = {
       },
       types: {
         heading: 'Types of websites', content: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0">
-        <div style="padding:20px;border:1px solid rgba(255, 255, 255, 0.08);border-radius:14px;background:rgba(22, 27, 34, 0.78)">
-          <b style="font-size:15px;color:#FFFFFF;display:block;margin-bottom:6px">Business / Company Website</b>
+        <div style="padding:20px;border:1px solid var(--edge);border-radius:14px;background:var(--paper)">
+          <b style="font-size:15px;color:var(--ink);display:block;margin-bottom:6px">Business / Company Website</b>
           <p style="font-size:14px;color:var(--text-2);line-height:1.6;margin:0">For professionals, consultants and service businesses. Clean, fast, credibility-building.</p>
         </div>
-        <div style="padding:20px;border:1px solid rgba(255, 255, 255, 0.08);border-radius:14px;background:rgba(22, 27, 34, 0.78)">
-          <b style="font-size:15px;color:#FFFFFF;display:block;margin-bottom:6px">Startup / Product Website</b>
+        <div style="padding:20px;border:1px solid var(--edge);border-radius:14px;background:var(--paper)">
+          <b style="font-size:15px;color:var(--ink);display:block;margin-bottom:6px">Startup / Product Website</b>
           <p style="font-size:14px;color:var(--text-2);line-height:1.6;margin:0">For tech, SaaS or product-based startups. Built to capture leads and communicate value.</p>
         </div>
-        <div style="padding:20px;border:1px solid rgba(255, 255, 255, 0.08);border-radius:14px;background:rgba(22, 27, 34, 0.78)">
-          <b style="font-size:15px;color:#FFFFFF;display:block;margin-bottom:6px">E-commerce Website</b>
+        <div style="padding:20px;border:1px solid var(--edge);border-radius:14px;background:var(--paper)">
+          <b style="font-size:15px;color:var(--ink);display:block;margin-bottom:6px">E-commerce Website</b>
           <p style="font-size:14px;color:var(--text-2);line-height:1.6;margin:0">For businesses selling products online. Includes product catalogue, cart and payment integration.</p>
         </div>
-        <div style="padding:20px;border:1px solid rgba(255, 255, 255, 0.08);border-radius:14px;background:rgba(22, 27, 34, 0.78)">
-          <b style="font-size:15px;color:#FFFFFF;display:block;margin-bottom:6px">CRM / Customer Portal</b>
+        <div style="padding:20px;border:1px solid var(--edge);border-radius:14px;background:var(--paper)">
+          <b style="font-size:15px;color:var(--ink);display:block;margin-bottom:6px">CRM / Customer Portal</b>
           <p style="font-size:14px;color:var(--text-2);line-height:1.6;margin:0">For businesses needing login-based dashboards or client portals.</p>
         </div>
       </div>` },

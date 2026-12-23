@@ -1,0 +1,74 @@
+body:has([data-site-footer]) { padding-bottom: 0 }
+[data-site-footer] {
+  --footer-tint: #f5f8fc;
+  color: var(--ink);
+  background: var(--site-surface);
+  border-top: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+}
+.footer-main { width: var(--measure); margin: auto; padding-top: clamp(32px,4vw,56px) }
+.footer-grid, .footer-contactbar { display: grid; gap: 28px clamp(20px,3vw,48px) }
+.footer-grid { grid-template-columns: 1.55fr repeat(3,1fr) }
+.footer-main h2 { font-size: 15px; font-weight: 700; margin: 0 0 14px; color: var(--ink) }
+.footer-logo { display: inline-block; margin-bottom: 14px }
+.footer-logo img { display: block; width: min(204px,100%); height: auto }
+.footer-main a {
+  color: var(--action);
+  text-decoration: none;
+  text-underline-offset: 4px;
+  transition: color 150ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.footer-main a:not(.footer-btn,.footer-social,.footer-logo):hover { text-decoration: underline }
+.footer-main a.footer-nav-link { display: block; width: fit-content; color: var(--copy); font-size: 14px; margin-bottom: 10px }
+.footer-main a.footer-nav-link:hover { color: var(--action) }
+.footer-main a:not(.footer-btn):active { color: var(--pressed); text-decoration-thickness: 2px }
+.footer-main .footer-social {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  border: 1px solid var(--edge); border-radius: 10px; background: var(--site-surface);
+}
+.footer-social svg { width: 18px; height: 18px }
+.footer-main .footer-social:hover { background: var(--footer-tint); border-color: var(--control-edge); box-shadow: var(--lift) }
+.footer-main .footer-social:active { background: var(--brand-100); box-shadow: none }
+.footer-contactbar {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin-top: 32px; padding-block: 26px; border-block: 1px solid var(--edge);
+}
+.footer-contactbar > div { display: flex; flex-direction: column; align-items: flex-start }
+.footer-contactbar a[target]:not(.footer-btn) { margin-top: auto }
+.footer-contact-link, .footer-actions, .footer-main .footer-btn { display: flex; gap: 8px; align-items: center }
+.footer-contact-link { font-size: 14px; margin-bottom: 10px }
+.footer-contact-link svg { flex: none }
+.footer-actions { margin-top: 6px; flex-wrap: wrap }
+.footer-main .footer-btn {
+  padding: 9px 13px; min-height: 40px; border-radius: 8px; font-size: 13px; font-weight: 600;
+  background: var(--action); color: white;
+}
+.footer-main .footer-btn:hover { background: var(--pressed) }
+.footer-main .footer-btn:active { background: var(--ink); color: white }
+.footer-bottom { padding-top: 20px }
+.footer-cert { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--edge); display: grid; place-items: center; min-height: 52px }
+.footer-notice { display: flex; gap: 10px; padding: 18px; background: var(--footer-tint); border: 1px solid var(--edge); border-radius: 12px }
+.footer-copyright { font-size: 12px; color: var(--hint); padding: 22px 64px; min-height: 76px; text-align: center; display: grid; align-items: center }
+
+/* Dock in the copyright gutters while the footer is visible. */
+.support-anchor { position: relative }
+.support-anchor .fab-dock-container.fab-dock--footer,
+.support-anchor .scroll-top-btn.scroll-top-btn--lift { position: absolute; bottom: 12px; transition: opacity 160ms ease }
+.support-anchor .scroll-top-btn.scroll-top-btn--lift { bottom: 17px; border: 1px solid var(--control-edge); color: var(--action); background: white; box-shadow: var(--lift) }
+.support-anchor .fab-dock--footer .fab-launcher-trigger { box-shadow: 0 0 0 2px white, 0 2px 12px #12345b40 }
+.support-anchor .fab-dock-menu { max-height: calc(100dvh - 130px); overflow-y: auto }
+.support-anchor .fab-dock-menu--open { transition-property: opacity, transform }
+.support-anchor [role=menuitemcheckbox] { justify-content: space-between }
+@media(max-width:1000px) {
+  .footer-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .footer-brand-col { grid-column: 1/-1 }
+  .footer-contactbar { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .footer-contactbar > div:first-child { grid-column: 1/-1 }
+}
+@media(max-width:620px) {
+  .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .footer-contactbar { grid-template-columns: 1fr }
+  .footer-notice { padding: 12px; gap: 7px }
+  .footer-grid { row-gap: 20px }
+  .footer-contactbar { margin-top: 18px }
+}

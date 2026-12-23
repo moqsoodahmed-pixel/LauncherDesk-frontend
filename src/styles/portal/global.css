@@ -1,5 +1,5 @@
 /* ============================================================
-   AURELIUS | Premium Royal Gold Matrix — LauncherDesk Design System
+   Portal — LauncherDesk Design System
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap');
@@ -92,55 +92,55 @@
 /* ---- Tokens ---- */
 :root {
   /* Brand */
-  --ld-gold: #42D9FF;
-  --ld-gold-light: #7C4DFF;
-  --ld-gold-border: rgba(255, 255, 255, 0.08);
+  --ld-gold: var(--action);
+  --ld-gold-light: var(--action);
+  --ld-gold-border: var(--edge);
   --ld-gold-glow: rgba(33, 150, 243, 0.25);
   --ld-gold-hover: rgba(33, 150, 243, 0.12);
 
   /* Semantic colors */
-  --ld-primary: #2196F3;
-  --ld-primary-dark: #1E88E5;
+  --ld-primary: var(--action);
+  --ld-primary-dark: var(--action);
   --ld-success: #10B981;
   --ld-warning: #F59E0B;
   --ld-danger: #EF4444;
-  --ld-info: #42D9FF;
+  --ld-info: var(--action);
 
   /* Backgrounds — Unified Dark Corporate Theme */
-  --ld-bg: #0A0E14;
-  --ld-bg-page: radial-gradient(1000px 600px at 80% 20%, rgba(33, 150, 243, 0.08) 0%, transparent 60%), #0A0E14;
-  --ld-surface: rgba(22, 27, 34, 0.78);
-  --ld-surface-solid: #161B22;
-  --ld-surface-hover: rgba(30, 38, 48, 0.88);
+  --ld-bg: var(--paper);
+  --ld-bg-page: var(--paper);
+  --ld-surface: white;
+  --ld-surface-solid: white;
+  --ld-surface-hover: var(--paper);
 
   /* Borders */
-  --ld-border: rgba(255, 255, 255, 0.08);
+  --ld-border: var(--edge);
 
   /* Text — High Contrast Luxury Typography */
-  --ld-text: #FFFFFF;
-  --ld-text-muted: #B9C2CF;
-  --ld-text-light: #8B95A5;
+  --ld-text: var(--ink);
+  --ld-text-muted: var(--copy);
+  --ld-text-light: var(--copy);
 
   /* Radius */
-  --ld-radius: 12px;
-  --ld-radius-lg: 18px;
-  --ld-radius-xl: 24px;
-  --ld-radius-2xl: 36px;
+  --ld-radius: var(--corner);
+  --ld-radius-lg: var(--corner);
+  --ld-radius-xl: var(--corner);
+  --ld-radius-2xl: var(--corner);
 
   /* Shadows */
-  --ld-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
-  --ld-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.55);
-  --ld-shadow-lg: 0 24px 60px -12px rgba(0, 0, 0, 0.7);
-  --ld-shadow-glow: 0 0 25px rgba(33, 150, 243, 0.3);
+  --ld-shadow-sm: var(--lift);
+  --ld-shadow: var(--lift);
+  --ld-shadow-lg: var(--lift);
+  --ld-shadow-glow: var(--lift);
 
   /* Layout */
   --ld-sidebar-width: 280px;
   --ld-header-height: 68px;
 
   /* Glass */
-  --ld-glass-blur: blur(24px);
-  --ld-glass-bg: rgba(22, 27, 34, 0.78);
-  --ld-glass-border: 1px solid rgba(255, 255, 255, 0.08);
+  --ld-glass-blur: none;
+  --ld-glass-bg: white;
+  --ld-glass-border: 1px solid var(--edge);
 }
 
 /* ---- Reset ---- */
@@ -186,7 +186,7 @@ body {
 .ld-app-shell {
   display: flex;
   min-height: 100vh;
-  background: #0A0D14;
+  background: white;
   position: relative;
   overflow-x: hidden;
 }
@@ -233,11 +233,11 @@ body {
   z-index: 100;
   overflow-y: auto;
   /* Glassmorphism */
-  background: rgba(11, 15, 25, 0.88);
+  background: white;
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 4px 0 32px rgba(0, 0, 0, 0.5);
+  border-right: 1px solid var(--edge);
+  box-shadow:var(--lift);
 }
 
 /* Custom scrollbar inside sidebar */
@@ -259,7 +259,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 16px 12px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--edge);
   margin-bottom: 8px;
   background: transparent;
 }
@@ -267,7 +267,7 @@ body {
 .ld-brand-icon {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, #1E6FFB, #8B5CF6);
+  background: var(--grad);
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -279,7 +279,7 @@ body {
 }
 
 .ld-brand-text-accent {
-  background: linear-gradient(90deg, #38BDF8, #A855F7);
+  background: var(--grad);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -320,12 +320,12 @@ body {
 
 .ld-nav-link:hover {
   background: rgba(255, 255, 255, 0.05);
-  color: #38BDF8;
+  color: var(--action);
 }
 
 .ld-nav-link.active {
   background: rgba(30, 111, 251, 0.15);
-  color: #FFFFFF;
+  color: var(--ink);
   border-left-color: #38BDF8;
   font-weight: 700;
   box-shadow: inset 0 0 12px rgba(30, 111, 251, 0.12);
@@ -344,7 +344,7 @@ body {
 
 .ld-sidebar-footer {
   padding: 14px 12px 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--edge);
   margin-top: auto;
 }
 
@@ -355,7 +355,7 @@ body {
   padding: 10px 12px;
   border-radius: var(--ld-radius);
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--edge);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -369,7 +369,7 @@ body {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #1E6FFB, #8B5CF6);
+  background: var(--grad);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -383,7 +383,7 @@ body {
 .ld-sidebar-user-name {
   font-size: 12px;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -391,7 +391,7 @@ body {
 
 .ld-sidebar-user-role {
   font-size: 10px;
-  color: #38BDF8;
+  color: var(--action);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -412,10 +412,10 @@ body {
 /* ---- Header ---- */
 .ld-header {
   height: var(--ld-header-height);
-  background: rgba(11, 15, 25, 0.82);
+  background: white;
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--edge);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -428,7 +428,7 @@ body {
 .ld-header-title {
   font-size: 15px;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--ink);
   letter-spacing: 0.01em;
 }
 
@@ -441,7 +441,7 @@ body {
 
 .ld-badge-role {
   background: rgba(30, 111, 251, 0.15);
-  color: #38BDF8;
+  color: var(--action);
   border: 1px solid rgba(56, 189, 248, 0.3);
   padding: 3px 10px;
   border-radius: 999px;
@@ -452,14 +452,14 @@ body {
 }
 
 .ld-logout-btn {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--edge);
   background: rgba(255, 255, 255, 0.05);
   padding: 7px 14px;
   border-radius: var(--ld-radius);
   cursor: pointer;
   font-size: 12px;
   font-weight: 600;
-  color: #CBD5E1;
+  color: var(--copy);
   transition: all 0.2s;
   backdrop-filter: blur(8px);
 }
@@ -613,15 +613,15 @@ body {
 }
 
 .ld-login-card {
-  background: rgba(18, 26, 44, 0.85);
+  background: white;
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--edge);
   border-radius: var(--ld-radius-xl);
   padding: 40px;
   width: 100%;
   max-width: 420px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 32px rgba(30, 111, 251, 0.2);
+  box-shadow:var(--lift);
   position: relative;
   z-index: 1;
 }
@@ -630,12 +630,12 @@ body {
   font-size: 26px;
   font-weight: 900;
   margin-bottom: 2px;
-  color: #FFFFFF;
+  color: var(--ink);
   letter-spacing: -0.03em;
 }
 
 .ld-login-subtitle {
-  color: #94A3B8;
+  color: var(--copy);
   font-size: 13px;
   margin-bottom: 28px;
 }
@@ -650,7 +650,7 @@ body {
   font-size: 12px;
   font-weight: 700;
   margin-bottom: 6px;
-  color: #CBD5E1;
+  color: var(--copy);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -658,14 +658,14 @@ body {
 .ld-form-input {
   width: 100%;
   padding: 11px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--control-edge);
   border-radius: var(--ld-radius);
   font-size: 14px;
   font-family: inherit;
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #F8FAFC;
+  color: var(--ink);
   transition: all 0.25s;
 }
 
@@ -677,7 +677,7 @@ body {
 }
 
 .ld-form-input::placeholder {
-  color: #64748B;
+  color: var(--hint);
 }
 
 .ld-form-error {
@@ -697,14 +697,14 @@ body {
   border: 1px solid rgba(56, 189, 248, 0.2);
   border-radius: var(--ld-radius);
   font-size: 12px;
-  color: #94A3B8;
+  color: var(--copy);
   line-height: 1.6;
 }
 
 /* ---- Buttons ---- */
 .ld-btn-primary {
   width: 100%;
-  background: linear-gradient(135deg, #1E6FFB 0%, #8B5CF6 100%);
+  background: var(--grad);
   color: #fff;
   border: none;
   padding: 12px;
@@ -733,8 +733,8 @@ body {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #F8FAFC;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+  border: 1px solid var(--edge);
   padding: 9px 18px;
   border-radius: var(--ld-radius);
   font-size: 13px;
@@ -746,7 +746,7 @@ body {
 .ld-btn-secondary:hover {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(56, 189, 248, 0.35);
-  color: #38BDF8;
+  color: var(--action);
 }
 
 .ld-btn-secondary:disabled {
@@ -788,7 +788,7 @@ body {
 .ld-toolbar .ld-form-input,
 .ld-toolbar select {
   padding: 9px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--edge);
   border-radius: var(--ld-radius);
   font-size: 13px;
   background: rgba(255, 255, 255, 0.05);
@@ -840,12 +840,12 @@ body {
 .ld-table th {
   text-align: left;
   padding: 12px 16px;
-  color: #38BDF8;
+  color: var(--action);
   font-weight: 800;
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--edge);
   white-space: nowrap;
   background: rgba(255, 255, 255, 0.04);
   position: sticky;
@@ -855,7 +855,7 @@ body {
 
 .ld-table td {
   padding: 11px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--edge);
   vertical-align: middle;
   color: var(--ld-text);
 }
@@ -1001,18 +1001,18 @@ body {
 }
 
 .ld-modal {
-  background: rgba(18, 26, 44, 0.92);
+  background: white;
   backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--edge);
   border-radius: var(--ld-radius-xl);
   padding: 28px;
   width: 100%;
   max-width: 500px;
   max-height: 88vh;
   overflow-y: auto;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 32px rgba(30, 111, 251, 0.2);
-  color: #FFFFFF;
+  box-shadow:var(--lift);
+  color: var(--ink);
 }
 
 .ld-modal-title {
@@ -1141,14 +1141,14 @@ body {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #1E6FFB, #8B5CF6);
+  background: var(--grad);
   z-index: 9999;
   animation: ld-progress-slide 1.2s ease infinite;
 }
 
 /* ---- Utility: gold gradient text ---- */
 .ld-gold-text {
-  background: linear-gradient(90deg, #38BDF8, #A855F7);
+  background: var(--grad);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -1264,7 +1264,7 @@ body {
   width: 36px;
   height: 36px;
   background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--edge);
   border-radius: 50%;
   color: #fff;
   font-size: 14px;

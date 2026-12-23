@@ -1,3 +1,4 @@
+import TopicArt from '../../components/TopicArt'
 import { useState, useEffect } from 'react'
 import { API_BASE as API } from '../../config/api'
 
@@ -18,52 +19,52 @@ const orStyles = `
 @media (prefers-reduced-motion: reduce){.or-hero::before{animation:none}}
 .or-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative}
 .or-eyebrow{font-family:var(--font);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue, #2196F3);margin-bottom:14px}
-.or-hero h1{font-size:clamp(36px,4.8vw,62px);font-weight:800;letter-spacing:-.03em;line-height:1.04;color:#FFFFFF;margin-bottom:20px}
-.or-hero h1 span{background:linear-gradient(118deg,#2196F3,#7C4DFF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.or-hero h1{font-size:clamp(36px,4.8vw,62px);font-weight:800;letter-spacing:-.03em;line-height:1.04;color:var(--ink);margin-bottom:20px}
+.or-hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .or-hero p{font-size:17px;color:var(--text-2, #B9C2CF);line-height:1.7;max-width:500px;margin-bottom:32px}
 .or-hero-badges{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px}
 .or-badge{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text-2, #B9C2CF)}
 .or-badge svg{width:16px;height:16px;stroke:var(--blue, #2196F3);fill:none;stroke-width:2;flex:none}
-.or-hero-visual-inner{background:var(--card-glass, rgba(22, 27, 34, 0.78));border:1px solid rgba(255, 255, 255, 0.08);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:20px;padding:28px;box-shadow:0 24px 64px rgba(0,0,0,0.4)}
+.or-hero-visual-inner{background:var(--card-glass, rgba(22, 27, 34, 0.78));border:1px solid var(--edge);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:20px;padding:28px;box-shadow:0 24px 64px rgba(0,0,0,0.4)}
 .or-stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;margin-bottom:20px}
 .or-stat{background:rgba(255, 255, 255, 0.03);padding:16px;text-align:center}
-.or-stat .n{font-family:var(--font);font-weight:800;font-size:26px;color:#FFFFFF;letter-spacing:-.02em}
+.or-stat .n{font-family:var(--font);font-weight:800;font-size:26px;color:var(--ink);letter-spacing:-.02em}
 .or-stat .l{font-size:11px;color:var(--blue, #2196F3);margin-top:2px;text-transform:uppercase;letter-spacing:.06em}
 .or-mini-items{display:flex;flex-direction:column;gap:8px}
-.or-mini-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px 14px}
+.or-mini-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.03);border:1px solid var(--edge);border-radius:10px;padding:10px 14px}
 .or-mini-ic{width:32px;height:32px;border-radius:8px;background:rgba(33,150,243,0.12);border:1px solid rgba(33,150,243,0.25);display:grid;place-items:center;flex:none}
 .or-mini-ic svg{width:16px;height:16px;stroke:var(--blue, #2196F3);fill:none;stroke-width:2}
-.or-mini-txt b{font-family:var(--font);font-size:13.5px;color:#FFFFFF;display:block;font-weight:600}
+.or-mini-txt b{font-family:var(--font);font-size:13.5px;color:var(--ink);display:block;font-weight:600}
 .or-mini-txt span{font-size:11.5px;color:var(--text-3, #8B95A5)}
 .or-cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.or-cat{background:var(--card-glass, rgba(22, 27, 34, 0.78));border-radius:18px;border:1px solid rgba(255, 255, 255, 0.08);overflow:hidden;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transition:transform .2s,box-shadow .2s}
+.or-cat{background:var(--card-glass, rgba(22, 27, 34, 0.78));border-radius:18px;border:1px solid var(--edge);overflow:hidden;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transition:transform .2s,box-shadow .2s}
 .or-cat:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(33,150,243,0.15);border-color:rgba(33,150,243,0.3)}
 .or-cat-vis{height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.or-cat-label{position:absolute;top:12px;left:12px;font-family:var(--font);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(22, 27, 34, 0.9);color:var(--blue, #2196F3);border:1px solid rgba(255,255,255,0.08);padding:4px 10px;border-radius:99px}
+.or-cat-label{position:absolute;top:12px;left:12px;font-family:var(--font);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:white;color:var(--blue, #2196F3);border:1px solid var(--edge);padding:4px 10px;border-radius:99px}
 .or-cat-body{padding:22px}
-.or-cat-body h3{font-size:18px;margin-bottom:6px;color:#FFFFFF}
+.or-cat-body h3{font-size:18px;margin-bottom:6px;color:var(--ink)}
 .or-cat-body p{font-size:13.5px;color:var(--text-2, #B9C2CF);line-height:1.6;margin-bottom:14px}
 .or-cat-specs{display:flex;flex-direction:column;gap:5px}
 .or-cat-spec{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text-2, #B9C2CF)}
 .or-cat-spec svg{width:14px;height:14px;stroke:#10B981;fill:none;stroke-width:2.5;flex:none;margin-top:2px}
 .or-planner-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:start}
-.or-form-card{background:var(--card-glass, rgba(22, 27, 34, 0.78));border:1px solid rgba(255, 255, 255, 0.08);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:20px;padding:32px;box-shadow:0 24px 64px rgba(0,0,0,0.4)}
-.or-form-card h3{font-size:22px;margin-bottom:6px;color:#FFFFFF}
+.or-form-card{background:var(--card-glass, rgba(22, 27, 34, 0.78));border:1px solid var(--edge);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:20px;padding:32px;box-shadow:0 24px 64px rgba(0,0,0,0.4)}
+.or-form-card h3{font-size:22px;margin-bottom:6px;color:var(--ink)}
 .or-form-card .sub{font-size:14px;color:var(--text-2, #B9C2CF);margin-bottom:26px}
 .or-field{margin-bottom:20px}
-.or-field label{font-family:var(--font);font-weight:600;font-size:13px;color:#FFFFFF;display:block;margin-bottom:9px}
+.or-field label{font-family:var(--font);font-weight:600;font-size:13px;color:var(--ink);display:block;margin-bottom:9px}
 .or-field label .req{color:var(--blue, #2196F3);margin-left:2px}
 .or-select-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.or-sel-btn{border:1px solid rgba(255, 255, 255, 0.12);background:rgba(255, 255, 255, 0.04);border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;font-family:var(--font);font-weight:600;font-size:13px;color:#FFFFFF;transition:.14s;line-height:1.2;width:100%}
+.or-sel-btn{border:1px solid var(--edge);background:rgba(255, 255, 255, 0.04);border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;font-family:var(--font);font-weight:600;font-size:13px;color:var(--ink);transition:.14s;line-height:1.2;width:100%}
 .or-sel-btn:hover{border-color:var(--blue, #2196F3);background:rgba(33, 150, 243, 0.12);color:var(--blue, #2196F3)}
 .or-sel-btn.on{border-color:var(--blue, #2196F3);background:rgba(33, 150, 243, 0.16);color:var(--blue, #2196F3)}
-.or-input{width:100%;height:48px;border:1px solid rgba(255, 255, 255, 0.12);border-radius:11px;padding:0 14px;font-family:var(--font-body);font-size:14.5px;color:#FFFFFF;outline:none;background:rgba(255, 255, 255, 0.05);transition:.15s}
+.or-input{width:100%;height:48px;border:1px solid var(--edge);border-radius:11px;padding:0 14px;font-family:var(--font-body);font-size:14.5px;color:var(--ink);outline:none;background:rgba(255, 255, 255, 0.05);transition:.15s}
 .or-input:focus{border-color:var(--blue, #2196F3);background:rgba(255, 255, 255, 0.08);box-shadow:0 0 0 3px rgba(33,150,243,0.2)}
 .or-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.or-check{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid rgba(255, 255, 255, 0.12);border-radius:10px;cursor:pointer;transition:.14s;background:rgba(255, 255, 255, 0.04)}
+.or-check{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--edge);border-radius:10px;cursor:pointer;transition:.14s;background:rgba(255, 255, 255, 0.04)}
 .or-check:hover{border-color:var(--blue, #2196F3);background:rgba(33, 150, 243, 0.08)}
 .or-check.on{border-color:var(--blue, #2196F3);background:rgba(33, 150, 243, 0.12)}
-.or-check-box{width:18px;height:18px;border-radius:5px;border:1px solid rgba(255, 255, 255, 0.2);display:grid;place-items:center;flex:none;transition:.14s;background:rgba(255, 255, 255, 0.05)}
+.or-check-box{width:18px;height:18px;border-radius:5px;border:1px solid var(--edge);display:grid;place-items:center;flex:none;transition:.14s;background:rgba(255, 255, 255, 0.05)}
 .or-check.on .or-check-box{background:var(--blue, #2196F3);border-color:var(--blue, #2196F3)}
 .or-check-box svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:3}
 .or-check span:last-child{font-family:var(--font);font-size:13px;font-weight:500;color:var(--text-2, #B9C2CF)}
@@ -73,10 +74,10 @@ const orStyles = `
 .or-wa-consent label{font-size:13px;color:var(--text-2, #B9C2CF);line-height:1.5;cursor:pointer}
 .or-submit{width:100%;margin-top:22px}
 .or-submit-disc{text-align:center;font-size:12px;color:var(--text-3, #8B95A5);margin-top:10px}
-.or-summary{background:var(--card-glass, rgba(22, 27, 34, 0.88));border:1px solid rgba(255, 255, 255, 0.08);backdrop-filter:blur(24px);border-radius:20px;padding:28px;position:sticky;top:90px;color:#fff}
+.or-summary{background:var(--card-glass, rgba(22, 27, 34, 0.88));border:1px solid var(--edge);backdrop-filter:blur(24px);border-radius:20px;padding:28px;position:sticky;top:90px;color:#fff}
 .or-summary h4{font-size:17px;color:#fff;margin-bottom:6px}
 .or-summary .sub{font-size:13px;color:var(--text-2, #B9C2CF);margin-bottom:24px}
-.or-sum-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.07)}
+.or-sum-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--edge)}
 .or-sum-row:last-of-type{border-bottom:0}
 .or-sum-row .k{font-size:13px;color:var(--text-2, #B9C2CF)}
 .or-sum-row .v{font-family:var(--font);font-weight:700;font-size:14px;color:#fff}
@@ -90,8 +91,8 @@ const orStyles = `
 .or-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
 .or-flow::before{content:"";position:absolute;top:28px;left:calc(12.5%);right:calc(12.5%);height:2px;background:linear-gradient(90deg,var(--blue, #2196F3),var(--purple, #7C4DFF));opacity:.3;z-index:0}
 .or-step{text-align:center;padding:0 16px;position:relative;z-index:1}
-.or-step-num{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg, #1E88E5 0%, #7C4DFF 100%);color:#fff;display:grid;place-items:center;margin:0 auto 18px;font-family:var(--font);font-weight:800;font-size:20px;box-shadow:0 8px 24px rgba(30,136,229,0.35)}
-.or-step h4{font-size:17px;margin-bottom:8px;color:#FFFFFF}
+.or-step-num{width:56px;height:56px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;margin:0 auto 18px;font-family:var(--font);font-weight:800;font-size:20px;box-shadow:0 8px 24px rgba(30,136,229,0.35)}
+.or-step h4{font-size:17px;margin-bottom:8px;color:var(--ink)}
 .or-step p{font-size:13.5px;color:var(--text-2, #B9C2CF);line-height:1.6}
 .or-success{text-align:center;padding:48px 24px}
 .or-success-ic{width:72px;height:72px;border-radius:50%;background:rgba(16,185,129,0.12);display:grid;place-items:center;margin:0 auto 20px}
@@ -280,29 +281,32 @@ export default function OfficeRestorePage() {
             </div>
             <div className="reveal-up in">
               <div className="or-hero-visual-inner">
+                <TopicArt kind="workspace" />
                 <div className="or-stat-row">
                   <div className="or-stat"><div className="n">15+</div><div className="l">Projects</div></div>
                   <div className="or-stat"><div className="n">20+</div><div className="l">States</div></div>
                   <div className="or-stat"><div className="n">Free</div><div className="l">Layout</div></div>
-                </div>
-                <div className="or-mini-items">
-                  {[
-                    { icon: 'M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6M4 11h16M6 11v7h12v-7M9 18v3M15 18v3', title: 'Workstations & Seating', sub: 'Ergonomic, durable, pro-grade' },
-                    { icon: 'M3 21h18M5 21V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14M9 21v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4', title: 'Storage & Cabinets', sub: 'Heavy-duty, custom configurations' },
-                    { icon: 'M3 3h18v18H3zM9 3v18M3 9h6M3 15h6', title: 'Conference & Reception', sub: 'Lobby to boardroom, complete' },
-                    { icon: 'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.5M22 12A10 10 0 0 0 12 2v10z', title: 'Floor Mats & Partitions', sub: 'Carpet tiles, dividers, full setup' },
-                  ].map(item => (
-                    <div key={item.title} className="or-mini-item">
-                      <div className="or-mini-ic"><svg viewBox="0 0 24 24"><path d={item.icon}/></svg></div>
-                      <div className="or-mini-txt"><b>{item.title}</b><span>{item.sub}</span></div>
-                    </div>
-                  ))}
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+      <div className="wrap or-hero-details">
+        <div className="or-mini-items">
+          {[
+            { icon: 'M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6M4 11h16M6 11v7h12v-7M9 18v3M15 18v3', title: 'Workstations & Seating', sub: 'Ergonomic, durable, pro-grade' },
+            { icon: 'M3 21h18M5 21V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14M9 21v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4', title: 'Storage & Cabinets', sub: 'Heavy-duty, custom configurations' },
+            { icon: 'M3 3h18v18H3zM9 3v18M3 9h6M3 15h6', title: 'Conference & Reception', sub: 'Lobby to boardroom, complete' },
+            { icon: 'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.5M22 12A10 10 0 0 0 12 2v10z', title: 'Floor Mats & Partitions', sub: 'Carpet tiles, dividers, full setup' },
+          ].map(item => (
+            <div key={item.title} className="or-mini-item">
+              <div className="or-mini-ic"><svg viewBox="0 0 24 24"><path d={item.icon}/></svg></div>
+              <div className="or-mini-txt"><b>{item.title}</b><span>{item.sub}</span></div>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* CATALOGUE */}
       <section className="section-sm" style={{background:"var(--sec-b)"}}>
@@ -327,7 +331,7 @@ export default function OfficeRestorePage() {
                   <h3>{cat.title}</h3>
                   {cat.price && (
                     <div style={{ display:'flex', alignItems:'baseline', gap:8, flexWrap:'wrap', margin:'2px 0 10px' }}>
-                      <span style={{ fontSize:22, fontWeight:900, color:'#FFFFFF' }}>₹{cat.price.toLocaleString('en-IN')}</span>
+                      <span style={{ fontSize:22, fontWeight:900, color:'var(--ink)' }}>₹{cat.price.toLocaleString('en-IN')}</span>
                       {cat.mrp > cat.price && <>
                         <span style={{ fontSize:14, color:'var(--text-3)', textDecoration:'line-through' }}>₹{cat.mrp.toLocaleString('en-IN')}</span>
                         <span style={{ fontSize:11.5, fontWeight:800, color:'#fff', background:'#DC2626', borderRadius:6, padding:'2px 7px' }}>{Math.floor((1 - cat.price / cat.mrp) * 100)}% OFF</span>

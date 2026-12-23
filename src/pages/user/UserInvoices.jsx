@@ -31,7 +31,7 @@ function InvoiceRow({ inv }) {
       <div className="ud-inv-right">
         <div style={{ textAlign: 'right' }}>
           <div style={{ fontSize: 14, fontWeight: 800, color: '#1A2F4E' }}>{fmtRs(inv.totalAmount)}</div>
-          <div style={{ fontSize: 11, color: '#94A3B8' }}>incl. GST {fmtRs(inv.gstAmount)}</div>
+          <div style={{ fontSize: 11, color: 'var(--copy)' }}>incl. GST {fmtRs(inv.gstAmount)}</div>
         </div>
         <button onClick={download} disabled={downloading} style={{
           height: 36, padding: '0 16px', borderRadius: 8, border: 'none', background: '#1D6FE0', color: '#fff',
@@ -74,13 +74,13 @@ export default function UserInvoices() {
         {invoices === null ? (
           <div style={{ textAlign: 'center', padding: '60px 0', color: '#8A98AA' }}>
             <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
-            <div style={{ width: 32, height: 32, border: '3px solid rgba(255, 255, 255, 0.12)', borderTopColor: '#2F80FF', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 12px' }} />
+            <div style={{ width: 32, height: 32, border: '3px solid var(--edge)', borderTopColor: '#2F80FF', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 12px' }} />
             Loading…
           </div>
         ) : invoices.length === 0 ? (
           <div style={{ padding: '56px 24px', textAlign: 'center' }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>🧾</div>
-            <h3 style={{ fontSize: 16, fontWeight: 700, color: '#FFFFFF', marginBottom: 8 }}>No invoices yet</h3>
+            <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--ink)', marginBottom: 8 }}>No invoices yet</h3>
             <p style={{ fontSize: 14, color: '#8A98AA' }}>A tax invoice appears here automatically as soon as a payment is confirmed.</p>
           </div>
         ) : (

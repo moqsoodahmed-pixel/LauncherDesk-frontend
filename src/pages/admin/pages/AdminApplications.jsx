@@ -89,17 +89,17 @@ export default function AdminApplications() {
                   </Td>
                   <Td>
                     <div style={{ fontSize:13 }}>{a.email}</div>
-                    <div style={{ fontSize:11.5,color:'#94A3B8' }}>{a.mobile}</div>
+                    <div style={{ fontSize:11.5,color:'var(--copy)' }}>{a.mobile}</div>
                   </Td>
                   <Td><span style={{ fontSize:11.5,background:'#EEF2FF',color:'#3B5BDB',padding:'2px 9px',borderRadius:6,fontWeight:600 }}>{a.role||'General'}</span></Td>
                   <Td>
                     {a.resumeUrl
                       ? <Btn variant="outline" size="sm" href={`http://localhost:5000${a.resumeUrl}`} target="_blank"><Ic d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4|M7 10l5 5 5-5|M12 15V3" size={12}/>View</Btn>
-                      : <span style={{ color:'#94A3B8',fontSize:12 }}>No resume</span>
+                      : <span style={{ color:'var(--copy)',fontSize:12 }}>No resume</span>
                     }
                   </Td>
                   <Td><StatusBadge s={a.status}/></Td>
-                  <Td style={{ fontSize:12,color:'#94A3B8' }}>{fmt(a.createdAt)}</Td>
+                  <Td style={{ fontSize:12,color:'var(--copy)' }}>{fmt(a.createdAt)}</Td>
                   <Td>
                     <Btn variant="outline" size="sm" onClick={()=>openDetail(a)}>
                       <Ic d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7|M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" size={12}/>
@@ -124,7 +124,7 @@ export default function AdminApplications() {
             ]}/>
             {selected.message && (
               <div style={{ background:'#F8FAFC',borderRadius:8,padding:'12px 14px' }}>
-                <div style={{ fontSize:11,fontWeight:600,color:'#94A3B8',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:5 }}>Cover Message</div>
+                <div style={{ fontSize:11,fontWeight:600,color:'var(--copy)',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:5 }}>Cover Message</div>
                 <p style={{ fontSize:13.5,color:'#1C2434',lineHeight:1.6 }}>{selected.message}</p>
               </div>
             )}

@@ -1,3 +1,4 @@
+import TopicArt from './TopicArt'
 const CHEV = 'm9 18 6-6-6-6'
 const ARROW = 'M5 12h14M13 6l6 6-6 6'
 
@@ -13,22 +14,27 @@ export default function BusinessTypePage({ bt }) {
       {/* Hero */}
       <header className="page-hero">
         <div className="wrap">
-          <nav className="crumb reveal-up in">
-            <a href="/">Home</a><ChevSvg />
-            <a href="/business-types">Business Types</a><ChevSvg />
-            <span className="cur">{crumbLabel}</span>
-          </nav>
-          <span className="eyebrow reveal-up in" style={{ marginTop: 16, display: 'block' }}>Business type</span>
-          <h1 className="reveal-up in">{h1}</h1>
-          <p className="lead reveal-up in">{lead}</p>
-          <div className="hero-cta reveal-up in">
-            <a href="/company/contact" className="btn btn-primary">
-              Get Started{' '}
-              <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d={ARROW} />
-              </svg>
-            </a>
-            <a href="/services#finder" className="btn btn-soft">Use the Service Finder</a>
+          <div className="topic-frame">
+            <div className="topic-copy">
+              <nav className="crumb reveal-up in">
+                <a href="/">Home</a><ChevSvg />
+                <a href="/business-types">Business Types</a><ChevSvg />
+                <span className="cur">{crumbLabel}</span>
+              </nav>
+              <span className="eyebrow reveal-up in" style={{ marginTop: 16, display: 'block' }}>Business type</span>
+              <h1 className="reveal-up in">{h1}</h1>
+              <p className="lead reveal-up in">{lead}</p>
+              <div className="hero-cta reveal-up in">
+                <a href="/company/contact" className="btn btn-primary">
+                  Get Started{' '}
+                  <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d={ARROW} />
+                  </svg>
+                </a>
+                <a href="/services#finder" className="btn btn-soft">Use the Service Finder</a>
+              </div>
+            </div>
+            <TopicArt kind={/tech|commerce/i.test(crumbLabel) ? 'tech' : /consult/i.test(crumbLabel) ? 'contact' : /manufactur/i.test(crumbLabel) ? 'workspace' : 'formation'} />
           </div>
         </div>
       </header>

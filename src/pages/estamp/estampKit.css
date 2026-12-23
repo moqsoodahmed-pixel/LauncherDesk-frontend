@@ -5,9 +5,9 @@
 .ek-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:12px;
   font-family:inherit; font-weight:800; font-size:15.5px; height:50px; padding:0 24px; cursor:pointer;
   text-decoration:none; white-space:nowrap; }
-.ek-btn:focus-visible { outline:3px solid var(--brand-200); outline-offset:2px; }
+.ek-btn:focus-visible { outline:3px solid var(--action); outline-offset:2px; }
 .ek-btn.primary { background:var(--blue); color:#fff; }
-.ek-btn.primary:hover { background:var(--blue-dark); }
+.ek-btn.primary:enabled:hover, a.ek-btn.primary:hover { background:var(--pressed); color:white; }
 .ek-btn.primary:disabled { opacity:.6; cursor:not-allowed; }
 .ek-btn.secondary { background:rgba(255, 255, 255, 0.08); color:#fff; border:1px solid var(--line); }
 .ek-btn.secondary:hover { background:rgba(255, 255, 255, 0.12); }
@@ -31,19 +31,19 @@
 .ek-badge.soft { background:rgba(47, 128, 255, 0.08); color:var(--blue); }
 
 .ek-acc {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--edge);
   border-radius: 12px;
-  background: rgba(14, 22, 38, 0.70);
+  background: white;
   margin-bottom: 10px;
   padding: 0 18px;
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color var(--feedback), border-color var(--feedback), transform var(--feedback);
   overflow: hidden;
   cursor: pointer;
 }
 .ek-acc:hover {
-  background: rgba(22, 34, 58, 0.88);
+  background: var(--paper);
   border-color: rgba(56, 189, 248, 0.35);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  box-shadow:var(--lift);
 }
 .ek-acc[data-open="true"] {
   background: rgba(30, 111, 251, 0.12);
@@ -62,12 +62,12 @@
   text-align: left;
   font-weight: 700;
   font-size: 16px;
-  color: #FFFFFF;
+  color: var(--ink);
   font-family: inherit;
   transition: color 0.2s ease;
 }
-.ek-acc:hover .ek-acc-q { color: #38BDF8; }
-.ek-acc[data-open="true"] .ek-acc-q { color: #38BDF8; }
+.ek-acc:hover .ek-acc-q { color: var(--action); }
+.ek-acc[data-open="true"] .ek-acc-q { color: var(--action); }
 .ek-acc-q:focus-visible { outline: 2px solid #38BDF8; outline-offset: 2px; border-radius: 6px; }
 .ek-acc-ic {
   flex: none;
@@ -75,7 +75,7 @@
   height: 28px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--edge);
   display: grid;
   place-items: center;
   font-size: 18px;
@@ -86,16 +86,16 @@
 .ek-acc:hover .ek-acc-ic {
   transform: rotate(20deg) scale(1.08);
   background: rgba(30, 111, 251, 0.25);
-  color: #38BDF8;
+  color: var(--action);
 }
 .ek-acc[data-open="true"] .ek-acc-ic {
   transform: rotate(45deg);
   background: #1E6FFB;
-  color: #FFFFFF;
+  color: var(--ink);
 }
 .ek-acc-a {
   margin: 0 0 18px;
-  color: #CBD5E1;
+  color: var(--copy);
   line-height: 1.7;
   font-size: 14.5px;
   max-width: 70ch;

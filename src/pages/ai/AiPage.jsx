@@ -1,3 +1,4 @@
+import TopicArt from '../../components/TopicArt'
 import { useEffect } from 'react'
 
 const SPARK = 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z'
@@ -41,20 +42,19 @@ export default function AiPage() {
 
   return (
     <>
-      {/* Dark hero — no page-hero class, uses section-dark like the original */}
-      <section className="section-dark" style={{padding:'52px 0 80px'}}>
+      <section className="ai-intro surface-tint" style={{padding:'40px 0 44px'}}>
         <div className="wrap">
-          <nav className="crumb reveal-up in" style={{color:'#9ab5d4'}}>
-            <a href="/" style={{color:'#9ab5d4'}}>Home</a>
+          <nav className="crumb reveal-up in" style={{color:'var(--copy)'}}>
+            <a href="/" style={{color:'var(--copy)'}}>Home</a>
             <svg viewBox="0 0 24 24" style={{stroke:'#6da8e0'}}><path d={CHEV}/></svg>
-            <span className="cur" style={{color:'#fff'}}>LauncherDesk AI</span>
+            <span className="cur" style={{color:'var(--copy)'}}>LauncherDesk AI</span>
           </nav>
 
           <div className="ai-hero" style={{marginTop:22}}>
             <div className="reveal-up in">
-              <span className="eyebrow" style={{color:'#6da8e0'}}>LauncherDesk AI</span>
-              <h1 style={{color:'#fff',fontSize:'clamp(34px,4.4vw,56px)',marginTop:14}}>Smart guidance for your business.</h1>
-              <p style={{color:'#9ab5d4',fontSize:18,marginTop:18,maxWidth:520}}>LauncherDesk brings expert guidance and AI assistance together. Ask anything about starting, managing and growing your business — a qualified LauncherDesk professional reviews and acts on your specific situation.</p>
+              <span className="eyebrow" style={{color:'var(--copy)'}}>LauncherDesk AI</span>
+              <h1 style={{color:'var(--copy)',fontSize:'clamp(34px,4.4vw,56px)',marginTop:14}}>Smart guidance for your business.</h1>
+              <p style={{color:'var(--copy)',fontSize:18,marginTop:18,maxWidth:520}}>LauncherDesk brings expert guidance and AI assistance together. Ask anything about starting, managing and growing your business — a qualified LauncherDesk professional reviews and acts on your specific situation.</p>
               <div className="hero-cta" style={{marginTop:26}}>
                 <button className="btn btn-light" data-open-ai="true">
                   Ask a question{' '}
@@ -64,6 +64,13 @@ export default function AiPage() {
               </div>
             </div>
 
+            <TopicArt kind="automation" />
+          </div>
+        </div>
+      </section>
+      <section aria-label="Example conversation">
+        <div className="wrap">
+          <div className="ai-example">
             {/* Chat mockup */}
             <div className="ai-chat reveal-up in">
               <div className="head">
@@ -85,7 +92,7 @@ export default function AiPage() {
                   <div><span className="sn">04</span> Trademark your store name</div>
                   <div><span className="sn">05</span> Current account &amp; payment gateway</div>
                 </div>
-                <div style={{marginTop:12,fontSize:12,color:'#7494b8'}}>General information — a LauncherDesk professional will confirm the specifics for your case.</div>
+                <div style={{marginTop:12,fontSize:12,color:'var(--copy)'}}>General information — a LauncherDesk professional will confirm the specifics for your case.</div>
               </div>
             </div>
           </div>

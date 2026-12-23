@@ -452,7 +452,7 @@ export default function KycListPage() {
       {/* Bulk reject modal */}
       {bulkRejectOpen && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 200 }} onClick={() => setBulkRejectOpen(false)}>
-          <div style={{ background: 'var(--ld-surface)', borderRadius: 'var(--ld-radius)', padding: 28, width: 440, maxWidth: '90vw', boxShadow: '0 20px 60px rgba(0,0,0,0.25)' }} onClick={(e) => e.stopPropagation()}>
+          <div style={{ background: 'var(--ld-surface)', borderRadius: 'var(--ld-radius)', padding: 28, width: 440, maxWidth: '90vw', boxShadow: 'var(--lift)' }} onClick={(e) => e.stopPropagation()}>
             <h3 style={{ margin: '0 0 8px', fontSize: 16 }}>Bulk Reject {selectedIds.length} Document(s)</h3>
             <label style={{ fontSize: 13, fontWeight: 600, display: 'block', margin: '12px 0 6px' }}>
               Rejection reason <span style={{ color: 'var(--ld-danger)' }}>*</span>
@@ -478,7 +478,7 @@ export default function KycListPage() {
       {/* Approve confirm */}
       {approveTarget && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 200 }} onClick={() => setApproveTarget(null)}>
-          <div style={{ background: 'var(--ld-surface)', borderRadius: 'var(--ld-radius)', padding: 28, width: 380, maxWidth: '90vw', boxShadow: '0 20px 60px rgba(0,0,0,0.25)' }} onClick={(e) => e.stopPropagation()}>
+          <div style={{ background: 'var(--ld-surface)', borderRadius: 'var(--ld-radius)', padding: 28, width: 380, maxWidth: '90vw', boxShadow: 'var(--lift)' }} onClick={(e) => e.stopPropagation()}>
             <h3 style={{ margin: '0 0 8px', fontSize: 16 }}>Approve KYC Document?</h3>
             <p style={{ margin: '0 0 20px', fontSize: 13, color: 'var(--ld-text-muted)' }}>
               Approve <strong>{formatDocType(approveTarget.documentType)}</strong> for <strong>{approveTarget.clientName}</strong>?
@@ -496,7 +496,7 @@ export default function KycListPage() {
       {/* Reject modal */}
       {rejectTarget && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 200 }} onClick={() => setRejectTarget(null)}>
-          <div style={{ background: 'var(--ld-surface)', borderRadius: 'var(--ld-radius)', padding: 28, width: 440, maxWidth: '90vw', boxShadow: '0 20px 60px rgba(0,0,0,0.25)' }} onClick={(e) => e.stopPropagation()}>
+          <div style={{ background: 'var(--ld-surface)', borderRadius: 'var(--ld-radius)', padding: 28, width: 440, maxWidth: '90vw', boxShadow: 'var(--lift)' }} onClick={(e) => e.stopPropagation()}>
             <h3 style={{ margin: '0 0 8px', fontSize: 16 }}>Reject KYC Document</h3>
             <p style={{ margin: '0 0 16px', fontSize: 13, color: 'var(--ld-text-muted)' }}>
               Rejecting <strong>{formatDocType(rejectTarget.documentType)}</strong> for <strong>{rejectTarget.clientName}</strong>.
