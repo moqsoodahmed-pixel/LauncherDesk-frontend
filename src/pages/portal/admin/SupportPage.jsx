@@ -18,13 +18,12 @@ const PRIORITY_COLORS = {
 
 const STATUS_COLORS = {
   OPEN:        { bg: '#fef9c3', color: '#a16207' },
-  IN_PROGRESS: { bg: '#dbeafe', color: '#1d4ed8' },
   WAITING:     { bg: '#f3e8ff', color: '#7c3aed' },
   RESOLVED:    { bg: '#dcfce7', color: '#15803d' },
   CLOSED:      { bg: '#f3f4f6', color: '#6b7280' },
 };
 
-const STATUSES   = ['OPEN', 'IN_PROGRESS', 'WAITING', 'RESOLVED', 'CLOSED'];
+const STATUSES   = ['OPEN', 'WAITING', 'RESOLVED', 'CLOSED'];
 const PRIORITIES = ['URGENT', 'HIGH', 'MEDIUM', 'LOW'];
 
 function Badge({ label, cfg }) {
@@ -61,10 +60,17 @@ export default function SupportPage() {
       if (status)   params.status   = status;
       if (priority) params.priority = priority;
       const { data } = await apiClient.get('/support/admin/tickets', { params });
-      const items = Array.isArray(data.data?.items) ? data.data.items
-                  : Array.isArray(data.data)        ? data.data : [];
-      setTickets(items);
-      setMeta(data.data?.meta || null);
+      const result = data.data
+      const items = result?.tickets ?? result?.items ?? result
+      if (!Array.isArray(items)) throw new Error('Invalid ticket list')
+      setTickets(items.map(ticket => ({
+        ...ticket,
+        _id: ticket.id ?? ticket._id,
+        clientName: ticket.clientName ?? ticket.client?.name,
+      })))
+      setMeta(result.meta ?? (result.pages != null
+        ? { page: result.page, total: result.total, totalPages: result.pages }
+        : null))
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to load tickets.');
     } finally {
@@ -77,7 +83,7 @@ export default function SupportPage() {
   function setParam(k, v) {
     const next = new URLSearchParams(searchParams);
     if (v) next.set(k, v); else next.delete(k);
-    next.delete('page');
+    if (k !== 'page') next.delete('page');
     setSearchParams(next);
   }
 
@@ -95,7 +101,7 @@ export default function SupportPage() {
   }
 
   function nextStatus(current) {
-    const flow = { OPEN: 'IN_PROGRESS', IN_PROGRESS: 'RESOLVED', WAITING: 'IN_PROGRESS' };
+    const flow = { OPEN: 'WAITING', WAITING: 'RESOLVED' };
     return flow[current] || null;
   }
 
@@ -140,8 +146,8 @@ export default function SupportPage() {
                   padding: '14px 18px',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-                  <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
+                  <div style={{ flex: '1 1 230px', minWidth: 0, overflowWrap: 'anywhere' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
                       <Badge label={ticket.priority} cfg={PRIORITY_COLORS[ticket.priority]} />
                       <Badge label={ticket.status?.replace(/_/g, ' ')} cfg={STATUS_COLORS[ticket.status]} />
@@ -154,13 +160,14 @@ export default function SupportPage() {
                     )}
                     <div style={{ display: 'flex', gap: 16, fontSize: 11, color: 'var(--ld-text-muted)', flexWrap: 'wrap' }}>
                       {ticket.ticketCode && <span style={{ fontFamily: 'monospace', fontWeight: 700, color: 'var(--ld-primary)' }}>{ticket.ticketCode}</span>}
-                      {ticket.client?.name && <span>Client: {ticket.client.name}</span>}
+                      {ticket.clientName && <span>Client: {ticket.clientName}</span>}
                       <span>{formatRelativeTime(ticket.createdAt)}</span>
                     </div>
                   </div>
                   {next && (
                     <button
                       className="ld-btn-primary ld-btn-sm"
+                      style={{ width: 'auto', flexShrink: 0 }}
                       disabled={updating === ticket._id}
                       onClick={(e) => { e.stopPropagation(); updateStatus(ticket, next); }}
                     >
