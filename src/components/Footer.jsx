@@ -61,7 +61,7 @@ function IndiaFlag({ width = 24, height = 16, style = {} }) {
   )
 }
 
-const corporateAddress = 'Total Mall, Police Station, opposite to Madiwala, Sidharata Colony, Santhosapuram, Koramangala 2nd Block, Koramangala, Bengaluru, Karnataka 560068'
+const corporateAddress = 'Startup Park, Police Station, opposite to Madiwala, Sidharata Colony, Santhosapuram, Koramangala 2nd Block, Koramangala, Bengaluru, Karnataka 560068'
 
 export default function Footer() {
   const year = new Date().getFullYear()
