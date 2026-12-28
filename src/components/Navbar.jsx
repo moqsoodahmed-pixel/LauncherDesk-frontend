@@ -592,9 +592,7 @@ export default function Navbar({ activePage = '' }) {
   const navRef = useRef(null)
   const [searchOpen, setSearchOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
-  // Highlight the group containing the current service.
   const location = useLocation()
-  const registration = activePage === 'services' && /registration|incorporation|compliance|filing|startup-india-dpiit|iso-certification/.test(location.pathname)
 
   useEffect(() => { setSearchOpen(false); setDrawerOpen(false) }, [location.pathname])
 
@@ -731,7 +729,7 @@ export default function Navbar({ activePage = '' }) {
 
           <nav className="main-nav" id="mainNav" aria-label="Main">
             <div
-              className={`nav-item${registration || ['home','registrations','business-types'].includes(activePage) ? ' active' : ''} nav-item--reg`}
+              className="nav-item nav-item--reg"
               data-drop="true"
               style={{ position: 'relative' }}
             >
@@ -742,7 +740,7 @@ export default function Navbar({ activePage = '' }) {
             </div>
 
             <div
-              className={`nav-item${!registration && ['services','it-services'].includes(activePage) ? ' active' : ''} nav-item--wide nav-item--it`}
+              className="nav-item nav-item--wide nav-item--it"
               data-drop="true"
               style={{ position: 'relative' }}
             >

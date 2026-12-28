@@ -144,7 +144,7 @@ body .site-header .nav-item::after {
   background:var(--action); border-radius:3px; transform:scaleX(0);
   transition:transform var(--feedback); pointer-events:none;
 }
-body .site-header .nav-item:is(.active,.open,:hover,:focus-within)::after { transform:scaleX(1) }
+body .site-header .nav-item:is(.active,:hover,:has(:focus-visible))::after { transform:scaleX(1) }
 body .site-header .nav-item > button svg { transition:transform var(--feedback) }
 body .drawer:not(.open) { transition:transform var(--panel), visibility 0s 240ms }
 body .drawer.open { transition:transform var(--panel) }

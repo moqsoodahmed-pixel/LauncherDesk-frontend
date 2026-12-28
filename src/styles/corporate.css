@@ -96,7 +96,7 @@ body .site-header .nav-item > :is(button,a) {
   padding: 14px .32vw !important;
   box-shadow: none !important;
 }
-body .main-nav .nav-item:is(.active,.open,:hover) > :is(button,a) {
+body .main-nav .nav-item:is(.active,:hover,:has(:focus-visible)) > :is(button,a) {
   box-shadow: inset 0 -3px var(--action) !important;
   color: var(--action) !important;
 }
