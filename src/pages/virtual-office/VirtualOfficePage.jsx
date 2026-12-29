@@ -688,7 +688,7 @@ export default function VirtualOfficePage() {
                 <div className="vo-addr-label">Your Business Address</div>
               </div>
               <div className="vo-addr-name">Prime Location</div>
-              <div className="vo-addr-loc">#63, Office No. 224 & 225, 2nd Floor, The Plazzo Mall, Ibrahim Sahib St, Off Commercial Street, Bangalore, 560001</div>
+              <div className="vo-addr-loc">472/7, 20th L Cross Rd, 4th Block, Koramangala, Bengaluru, 560095</div>
               <div className="vo-addr-chips">
                 {['GST Ready','ROC Accepted','Bank Approved','Court Valid'].map(c=>(
                   <span key={c} className="vo-addr-chip">{c}</span>

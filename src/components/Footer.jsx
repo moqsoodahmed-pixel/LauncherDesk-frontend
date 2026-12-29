@@ -166,7 +166,7 @@ export default function Footer() {
           {/* Registered address */}
           <div>
             <h2>Registered Office</h2>
-            <div style={{ display:'flex',gap:10,alignItems:'flex-start',marginBottom:10 }}>
+            <div style={{ display:'flex',gap:10,alignItems:'flex-start',marginBottom:10,padding:'10px 12px',borderRadius:10,background:'rgba(33, 150, 243, 0.05)',border:'1px solid rgba(33, 150, 243, 0.14)' }}>
               <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="var(--action)" strokeWidth={2} style={{ flexShrink:0, marginTop:2 }}><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               <span style={{ fontSize:13,color:'var(--copy)',lineHeight:1.7 }}>
                 <span style={{ fontWeight:700, color:'var(--ink)', display:'block' }}>Aspire Coworks - Koramangala</span>
@@ -184,7 +184,7 @@ export default function Footer() {
           {/* Corporate address */}
           <div>
             <h2>Corporate Office</h2>
-            <div style={{ display:'flex',gap:10,alignItems:'flex-start',marginBottom:10 }}>
+            <div style={{ display:'flex',gap:10,alignItems:'flex-start',marginBottom:10,padding:'10px 12px',borderRadius:10,background:'rgba(33, 150, 243, 0.05)',border:'1px solid rgba(33, 150, 243, 0.14)' }}>
               <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="var(--action)" strokeWidth={2} style={{ flexShrink:0, marginTop:2 }}><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               <span style={{ fontSize:13,color:'var(--copy)',lineHeight:1.7 }}>
                 {corporateAddress}
